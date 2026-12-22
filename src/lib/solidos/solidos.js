@@ -18,6 +18,11 @@ const cono = (a, b, c, r, h) => {
 const aro = (a, b, c, R, r) => (x, y, z) => hypot(hypot(x - a, y - b) - R, z - c) - r;
 
 const capsula = (a, b, c, r, h) => (x, y, z) => hypot(x - a, y - b - max(-h, min(h, y - b)), z - c) - r;
+// Tramo recto de tubo entre dos puntos del plano z = 0.
+const tubo = (a, b, c, d, r) => (x, y, z) => {
+  const t = max(0, min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2)));
+  return hypot(x - a - t * (c - a), y - b - t * (d - b), z) - r;
+};
 // Gira una figura sobre el eje vertical para ponerla de cara a la cámara.
 const girada = (figura, ang) => (x, y, z) => figura(x * cos(ang) - z * sin(ang), y, x * sin(ang) + z * cos(ang));
 
@@ -26,7 +31,14 @@ export const ESCENAS = {
   1: [cilindro(0, 0.35, 0, 1.25, 0.35), esfera(0, 1.6, 0, 0.9), cilindro(-2, 0.75, 0.3, 0.26, 0.75)],
   2: [girada(aro(0, 1.02, 0, 0.85, 0.2), 0.42), girada(capsula(0, 2.7, 0, 0.21, 0.18), 0.42)], // logo de Chiclin
   3: [aro(-0.1, 1.15, 0, 0.85, 0.3), esfera(1.75, 0.42, 0.5, 0.42), caja(-1.8, 0.3, 0.2, 0.3, 0.3, 0.7)],
-  4: [caja(-1.2, 1.05, 0, 0.55, 1.05, 0.75), caja(-0.1, 0.65, 0, 0.55, 0.65, 0.75), caja(1, 0.27, 0, 0.55, 0.27, 0.75), esfera(1, 0.92, 0, 0.38)],
+  // Flujo: una entrada, un nodo que reparte y tres salidas.
+  4: [
+    aro(-2.35, 1.3, 0, 0.34, 0.14), tubo(-1.95, 1.3, -1.35, 1.3, 0.12),
+    aro(-0.95, 1.3, 0, 0.34, 0.14), tubo(-0.55, 1.3, 1.15, 1.3, 0.12),
+    tubo(0, 1.3, 0.65, 2.35, 0.12), tubo(0.65, 2.35, 1.15, 2.35, 0.12), aro(1.55, 2.35, 0, 0.34, 0.14),
+    aro(1.55, 1.3, 0, 0.34, 0.14),
+    tubo(0, 1.3, 0.65, 0.25, 0.12), tubo(0.65, 0.25, 1.15, 0.25, 0.12), aro(1.55, 0.25, 0, 0.34, 0.14),
+  ].map((figura) => girada(figura, 0.42)),
 };
 
 // Cámara ortográfica: 0.46 rad de inclinación y 0.5 rad de giro.
