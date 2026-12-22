@@ -1,0 +1,85 @@
+// Dibuja una composición de sólidos en matriz de puntos y devuelve el atributo `d` de un <path>.
+// viewBox del SVG: 0 0 960 560. luz: { x: -1.3…1.3, y: 0.6…1.45 }
+const { hypot, max, min, abs, sin, cos } = Math;
+
+const esfera = (a, b, c, r) => (x, y, z) => hypot(x - a, y - b, z - c) - r;
+const caja = (a, b, c, w, h, d) => (x, y, z) => {
+  const p = abs(x - a) - w, q = abs(y - b) - h, s = abs(z - c) - d;
+  return hypot(max(p, 0), max(q, 0), max(s, 0)) + min(max(p, q, s), 0);
+};
+const cilindro = (a, b, c, r, h) => (x, y, z) => {
+  const p = hypot(x - a, z - c) - r, q = abs(y - b) - h;
+  return hypot(max(p, 0), max(q, 0)) + min(max(p, q), 0);
+};
+const cono = (a, b, c, r, h) => {
+  const k = h / hypot(h, r);
+  return (x, y, z) => max((hypot(x - a, z - c) - r * (1 - (y - b) / h)) * k, b - y, y - b - h);
+};
+const aro = (a, b, c, R, r) => (x, y, z) => hypot(hypot(x - a, y - b) - R, z - c) - r;
+
+// Una composición por proyecto. Para añadir otra, basta con otra entrada.
+export const ESCENAS = {
+  1: [cilindro(0, 0.35, 0, 1.25, 0.35), esfera(0, 1.6, 0, 0.9), cilindro(-2, 0.75, 0.3, 0.26, 0.75)],
+  2: [cono(-0.75, 0, 0.1, 0.95, 2.35), caja(1.05, 0.55, 0.1, 0.55, 0.55, 0.55), esfera(1.05, 1.48, 0.1, 0.38)],
+  3: [aro(-0.1, 1.15, 0, 0.85, 0.3), esfera(1.75, 0.42, 0.5, 0.42), caja(-1.8, 0.3, 0.2, 0.3, 0.3, 0.7)],
+  4: [caja(-1.2, 1.05, 0, 0.55, 1.05, 0.75), caja(-0.1, 0.65, 0, 0.55, 0.65, 0.75), caja(1, 0.27, 0, 0.55, 0.27, 0.75), esfera(1, 0.92, 0, 0.38)],
+};
+
+// Cámara ortográfica: 0.46 rad de inclinación y 0.5 rad de giro.
+const ce = cos(0.46), se = sin(0.46), cy = cos(0.5), sy = sin(0.5);
+const R = [cy, 0, -sy], U = [-se * sy, ce, -se * cy], D = [-ce * sy, -se, -ce * cy];
+const cache = new Map();
+
+// Qué superficie ve cada punto de la matriz. Es lo caro y no depende de la luz: se calcula una vez.
+function trazar(id, paso) {
+  const clave = `${id}/${paso}`;
+  if (cache.has(clave)) return cache.get(clave);
+  const f = (x, y, z) => ESCENAS[id].reduce((m, s) => min(m, s(x, y, z)), 9);
+  const puntos = [], e = 0.002;
+  for (let j = paso / 2; j < 560; j += paso) for (let i = paso / 2; i < 960; i += paso) {
+    const u = (i - 480) / 138, v = (290 - j) / 138;
+    const o = [0, 1, 2].map((k) => R[k] * u + U[k] * v - D[k] * 14 + (k === 1 ? 1 : 0));
+    const suelo = -o[1] / D[1];
+    let t = 8, toca = false;
+    for (let s = 0; s < 70 && t < suelo; s++) {
+      const d = f(o[0] + D[0] * t, o[1] + D[1] * t, o[2] + D[2] * t);
+      if (d < 0.004) { toca = true; break; }
+      t += d;
+    }
+    if (!toca) t = suelo;
+    const x = o[0] + D[0] * t, y = o[1] + D[1] * t, z = o[2] + D[2] * t;
+    let n = [0, 1, 0];
+    if (toca) {
+      const a = f(x + e, y, z) - f(x - e, y, z), b = f(x, y + e, z) - f(x, y - e, z), c = f(x, y, z + e) - f(x, y, z - e);
+      const l = hypot(a, b, c) || 1;
+      n = [a / l, b / l, c / l];
+    }
+    puntos.push([i, j, x, y, z, ...n, toca]);
+  }
+  const r = { puntos, f };
+  cache.set(clave, r);
+  return r;
+}
+
+export function dibujarSolido(id, luz = { x: -0.95, y: 0.95 }, paso = 10) {
+  const { puntos, f } = trazar(id, paso);
+  let L = [R[0] * luz.x - D[0] * 0.55, luz.y, R[2] * luz.x - D[2] * 0.55];
+  const l = hypot(...L);
+  L = L.map((k) => k / l);
+  let d = '';
+  for (const [i, j, x, y, z, a, b, c, toca] of puntos) {
+    const nl = a * L[0] + b * L[1] + c * L[2];
+    let lit = 1;
+    if (nl > 0) for (let k = 0, t = 0.05; k < 26 && t < 5; k++) {
+      const s = f(x + a * 0.02 + L[0] * t, y + b * 0.02 + L[1] * t, z + c * 0.02 + L[2] * t);
+      if (s < 0.004) { lit = 0; break; }
+      t += max(s, 0.03);
+    }
+    const g = max(0, nl) * lit;
+    const rebote = (1 - min(1, g * 2)) * (0.24 * max(0, b) + 0.2 * max(0, a * R[0] + c * R[2]) ** 3);
+    const tono = toca ? 0.94 - 0.76 * g - rebote : lit ? 0.17 : 0.6; // sólido · suelo con luz · suelo en sombra
+    const w = paso * tono, q = w.toFixed(1);
+    d += `M${(i - w / 2).toFixed(1)} ${(j - w / 2).toFixed(1)}h${q}v${q}h-${q}z`;
+  }
+  return d;
+}

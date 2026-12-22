@@ -2,6 +2,7 @@
   "order": 2,
   "solid": 2,
   "title": { "es": "d-Portfolio.", "en": "d-Portfolio." },
+  "tag": { "es": "Web", "en": "Web" },
   "client": "DK.",
   "year": 2026,
   "service": { "es": "Diseño y desarrollo web", "en": "Web design and development" },

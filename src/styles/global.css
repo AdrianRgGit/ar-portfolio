@@ -8,6 +8,9 @@
   --color-slot-light: #d1d5cb;
   --color-slot-dark: #b9beb1;
 
+  --breakpoint-wide: 60rem;
+  --breakpoint-detail: 65rem;
+
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Archivo Black", "Arial Black", sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;

@@ -2,6 +2,7 @@
   "order": 1,
   "solid": 1,
   "title": { "es": "Ombra.", "en": "Ombra." },
+  "tag": { "es": "Producto", "en": "Product" },
   "year": 2026,
   "service": { "es": "Diseño de producto y desarrollo", "en": "Product design and development" },
   "technology": ["Next.js", "React", "TypeScript", "PostgreSQL", "n8n", "Docker"],

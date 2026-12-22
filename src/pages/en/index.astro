@@ -1,10 +1,5 @@
 ---
-import { UI } from "@/data/ui";
-import BaseLayout from "@/layouts/BaseLayout.astro";
+import HomeView from "@/components/home/homeView/HomeView.astro";
 ---
 
-<BaseLayout lang="en" title={UI.en.home}>
-  <main id="main-content" class="p-8">
-    <h1 class="font-display text-6xl">Adrián.</h1>
-  </main>
-</BaseLayout>
+<HomeView lang="en" />

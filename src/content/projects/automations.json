@@ -2,6 +2,7 @@
   "order": 4,
   "solid": 4,
   "title": { "es": "Automatizaciones.", "en": "Automations." },
+  "tag": { "es": "Procesos", "en": "Process" },
   "service": { "es": "Automatización de procesos", "en": "Process automation" },
   "technology": ["n8n", "Power Automate"],
   "cases": [
