@@ -1,0 +1,64 @@
+---
+import { FULL_NAME, UI } from "@/data/ui";
+import { LANGS, alternatePath, pathFor, type Lang, type RouteKey } from "@/lib/i18n/routes";
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+}
+
+const { lang, route } = Astro.props;
+const t = UI[lang];
+const section = route === "about" ? "about" : "home";
+const menu = [
+  { key: "home", label: t.works },
+  { key: "about", label: t.bio },
+] as const;
+---
+
+<header class="border-ink flex flex-wrap items-center justify-between gap-x-6 border-b px-8 py-2 sm:min-h-18">
+  <a href={pathFor("home", lang)} class="font-display flex min-h-11 items-center text-2xl">
+    {FULL_NAME.split(" ")[0]}.
+  </a>
+  <p class="font-mono text-sm sm:text-base">
+    [VALENCIA]<span data-clock></span>
+  </p>
+  <div class="flex w-full flex-wrap items-center gap-x-8 sm:w-auto">
+    <nav aria-label={t.mainNav} class="flex gap-6 font-bold">
+      {menu.map((item) => (
+        <a
+          href={pathFor(item.key, lang)}
+          aria-current={section === item.key ? "page" : undefined}
+          class="group flex min-h-11 min-w-11 items-center gap-2 underline-offset-4 hover:underline"
+        >
+          <span class="bg-accent hidden size-3 group-aria-[current=page]:block" />
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <nav aria-label={t.langNav} class="flex gap-1 font-mono text-sm">
+      {LANGS.map((option) => (
+        <a
+          href={option === lang ? pathFor(route, lang) : alternatePath(route, lang)}
+          hreflang={option}
+          lang={option}
+          aria-current={option === lang ? "true" : undefined}
+          class="flex min-h-11 min-w-11 items-center justify-center uppercase underline-offset-4 aria-current:underline"
+        >
+          {option}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { formatClock } from "@/lib/time/formatClock";
+
+  const clock = document.querySelector("[data-clock]");
+  const tick = () => {
+    if (clock) clock.textContent = `[${formatClock(new Date())}]`;
+  };
+  tick();
+  setInterval(tick, 1000);
+</script>

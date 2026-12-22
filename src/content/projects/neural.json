@@ -2,6 +2,7 @@
   "order": 3,
   "solid": 3,
   "title": { "es": "Neural.", "en": "Neural." },
+  "tag": { "es": "Web", "en": "Web" },
   "client": "Neural",
   "year": 2025,
   "service": { "es": "Diseño y desarrollo web", "en": "Web design and development" },
