@@ -5,6 +5,7 @@ import "@fontsource/dm-mono/500.css";
 import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/700.css";
 
+import PageTransition from "@/components/common/pageTransition/PageTransition.astro";
 import Seo from "@/components/common/seo/Seo.astro";
 import { UI } from "@/data/ui";
 import type { Lang, RouteKey } from "@/lib/i18n/routes";
@@ -31,6 +32,7 @@ const { lang, title, description = UI[lang].description, route } = Astro.props;
     <script is:inline>
       document.documentElement.classList.add("js");
     </script>
+    <PageTransition />
   </head>
   <body>
     <a

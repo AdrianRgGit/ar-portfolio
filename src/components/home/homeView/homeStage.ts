@@ -34,19 +34,38 @@ export function initHomeStage() {
   };
 
   const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const band = document.querySelector<HTMLElement>("[data-stage-band]");
+  const root = document.documentElement;
+  let latest = 0;
+
+  // El título nuevo empuja al anterior: hacia delante en la lista entra por la derecha.
+  const change = (row: HTMLElement) => {
+    const current = rows.findIndex((other) => other.dataset["open"] === "true");
+    const next = rows.indexOf(row);
+    if (next === current) return;
+    if (still.matches || !band || !document.startViewTransition) {
+      select(row);
+      return;
+    }
+    const turn = ++latest;
+    root.dataset["step"] = next > current ? "left" : "right";
+    band.style.viewTransitionName = "stage-title";
+    title.style.viewTransitionName = "none";
+    void document
+      .startViewTransition(() => select(row))
+      .finished.finally(() => {
+        // Con clics seguidos solo limpia la última transición.
+        if (turn !== latest) return;
+        delete root.dataset["step"];
+        band.style.viewTransitionName = "";
+        title.style.viewTransitionName = "";
+      });
+  };
+
   for (const row of rows) {
     // Sin JavaScript todo está abierto: aquí se anuncia el estado real.
     row.querySelector("button")?.setAttribute("aria-expanded", row.dataset["open"] ?? "false");
-    row.querySelector("button")?.addEventListener("click", () => {
-      if (still.matches || !document.startViewTransition) select(row);
-      else {
-        // Al cambiar de proyecto el título nuevo se descubre; el viejo no se cruza con él.
-        title.style.viewTransitionName = "stage-title";
-        void document
-          .startViewTransition(() => select(row))
-          .finished.finally(() => (title.style.viewTransitionName = ""));
-      }
-    });
+    row.querySelector("button")?.addEventListener("click", () => change(row));
   }
 
   // Al volver de una ficha se abre el proyecto que se estaba viendo.
