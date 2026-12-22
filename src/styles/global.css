@@ -67,7 +67,57 @@
     animation: none;
   }
 
-  /* La caja cambia de proporción por el camino: se rellena sin deformar el sólido. */
+  /* La lista y los detalles se relevan por la izquierda: primero sale uno y luego entra el otro. */
+  html[data-travel]::view-transition-old(index),
+  html[data-travel]::view-transition-old(details) {
+    animation: leave-left 0.35s cubic-bezier(0.7, 0, 0.2, 1) both;
+    mix-blend-mode: normal;
+  }
+
+  html[data-travel]::view-transition-new(index),
+  html[data-travel]::view-transition-new(details) {
+    animation: enter-left 0.4s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    mix-blend-mode: normal;
+  }
+
+  /* El título de la portada se hunde en su hueco y vuelve a salir de él. */
+  ::view-transition-group(stage-title) {
+    overflow: clip;
+  }
+
+  html[data-travel]::view-transition-old(stage-title) {
+    animation: leave-down 0.35s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+
+  html[data-travel]::view-transition-new(stage-title) {
+    animation: enter-down 0.4s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes leave-left {
+    to {
+      translate: -100%;
+    }
+  }
+
+  @keyframes enter-left {
+    from {
+      translate: -100%;
+    }
+  }
+
+  @keyframes leave-down {
+    to {
+      translate: 0 100%;
+    }
+  }
+
+  @keyframes enter-down {
+    from {
+      translate: 0 100%;
+    }
+  }
+
+  /* Si la caja del sólido cambia al redimensionar, se rellena sin deformarlo. */
   ::view-transition-group(solid) {
     overflow: clip;
   }
