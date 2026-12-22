@@ -18,11 +18,15 @@ const setUpPage = () => {
   initHomeStage();
 };
 
-/** -1, 0 o 1: hacia dónde queda la página de destino en el menú. */
+/** Portada, ficha y Bio, de izquierda a derecha: hacia dónde queda la página de destino. */
 const pushStep = (from: URL, to: URL) => {
-  const bio = document.querySelector<HTMLMetaElement>('meta[name="bio-paths"]')?.content ?? "";
-  const position = (url: URL) => (bio.split(" ").includes(url.pathname) ? 1 : 0);
-  return position(to) - position(from);
+  const paths = (name: string) =>
+    document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)?.content.split(" ") ?? [];
+  const home = paths("home-paths");
+  const bio = paths("bio-paths");
+  const position = (url: URL) =>
+    bio.includes(url.pathname) ? 2 : home.includes(url.pathname) ? 0 : 1;
+  return Math.sign(position(to) - position(from));
 };
 
 /** Espera a las imágenes de la página que llega (como mucho 1,5 s) para que no aparezcan tarde. */

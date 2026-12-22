@@ -3,12 +3,14 @@ import { ClientRouter } from "astro:transitions";
 
 import { LANGS, pathFor } from "@/lib/i18n/routes";
 
-// Bio está a la derecha de Trabajos en el menú: la página empuja hacia donde va la marca.
+// Portada, ficha y Bio, de izquierda a derecha: la página empuja hacia donde se va.
+const homePaths = LANGS.map((lang) => pathFor("home", lang)).join(" ");
 const bioPaths = LANGS.map((lang) => pathFor("about", lang)).join(" ");
 ---
 
 {/* Cambia de página sin recargar el documento: no hay parpadeo. */}
 <ClientRouter />
+<meta name="home-paths" content={homePaths} />
 <meta name="bio-paths" content={bioPaths} />
 
 <script>

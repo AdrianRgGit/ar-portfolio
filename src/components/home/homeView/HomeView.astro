@@ -21,7 +21,7 @@ const first = projects[0]!.data;
 <BaseLayout lang={lang} title={t.home} route="home">
   <div class="flex h-dvh flex-col overflow-hidden">
     <Header lang={lang} route="home" />
-    <main id="main-content" class="flex min-h-0 flex-1 flex-col overflow-y-auto">
+    <main id="main-content" class="relative flex min-h-0 flex-1 flex-col overflow-y-auto">
       <div class="border-ink flex flex-wrap items-center justify-between gap-x-6 border-b px-8 py-1">
         <h1 class="font-bold">
           {FULL_NAME}. <span class="font-medium">{t.role}.</span>
@@ -33,26 +33,28 @@ const first = projects[0]!.data;
           {t.write}
         </a>
       </div>
-      <div class="wide:grid wide:grid-cols-[25rem_minmax(0,1fr)] wide:grid-rows-[minmax(0,1fr)] flex min-h-0 flex-1 flex-col">
-        <div class="wide:order-1 wide:min-h-0 wide:overflow-y-auto wide:border-r border-ink order-2 min-w-0 shrink-0">
+      <div class="wide:grid wide:grid-cols-[25rem_minmax(0,1fr)] wide:grid-rows-[minmax(0,1fr)_auto] flex min-h-0 flex-1 flex-col">
+        <div class="wide:col-start-1 wide:row-span-2 wide:row-start-1 wide:grid wide:min-h-0 wide:grid-rows-subgrid wide:border-r border-ink order-2 min-w-0 shrink-0">
           <ProjectIndex lang={lang} projects={projects} />
         </div>
-        <div class="wide:order-2 wide:border-b-0 border-ink order-1 flex min-h-0 min-w-0 flex-1 flex-col border-b">
-          <div class="relative min-h-16 flex-1 [view-transition-name:solid]" data-stage>
+        <div class="wide:col-start-2 wide:row-span-2 wide:row-start-1 wide:grid wide:min-h-0 wide:grid-rows-subgrid wide:border-b-0 border-ink order-1 flex min-w-0 flex-1 flex-col border-b">
+          <div
+            class="wide:min-h-0 wide:border-b border-ink relative min-h-24 flex-1 overflow-hidden"
+            data-stage
+          >
             <Solid id={first.solid} class="absolute inset-0 size-full" />
           </div>
           <div
             data-stage-band
-            class="border-ink tiny:hidden short:py-1 @container border-t px-8 py-4"
+            class="border-ink wide:border-t-0 tiny:hidden short:py-1 @container relative overflow-hidden border-t px-8 py-2 wide:py-4"
           >
             {/* Alto fijo (el del título más corto) para que el sólido no cambie de tamaño. */}
             <h2
               aria-live="polite"
-              class="font-display flex h-[min(8.5rem,31cqw,12dvh)] items-end pb-[0.12em] text-[min(6.75rem,calc(100cqw/(var(--chars)*0.68)),10dvh)] tracking-[-0.045em] whitespace-nowrap"
+              class="font-display flex max-wide:short:h-[min(31cqw,8dvh)] max-wide:short:text-[min(7dvh,calc(100cqw/(var(--chars)*0.68)))] h-[min(8.5rem,31cqw,12dvh)] items-end pb-[0.12em] text-[min(6.75rem,calc(100cqw/(var(--chars)*0.68)),10dvh)] tracking-[-0.045em] whitespace-nowrap"
               style={`--chars:${first.title[lang].length}`}
             >
-              {/* La caja ciñe el texto para que el título escale sin doblarse al cambiar de vista. */}
-              <span data-stage-title class="block w-fit leading-none [view-transition-name:title]">
+              <span data-stage-title class="block w-fit leading-none">
                 {first.title[lang]}
               </span>
             </h2>
