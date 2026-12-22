@@ -13,7 +13,7 @@ Un portfolio en español e inglés, con español por defecto, con el diseño de 
 
 ## Criterio de éxito
 
-Que le escriban. Se cuentan los mensajes sobre ofertas de empleo que llegan a través del portfolio. El valor esperado está pendiente (ver Preguntas abiertas).
+Que le escriban. Se cuentan los mensajes sobre ofertas de empleo que llegan a través del portfolio. Valor esperado: al menos uno en los tres meses siguientes a publicar.
 
 ## Usuarios y sistemas afectados
 
@@ -24,8 +24,8 @@ Que le escriban. Se cuentan los mensajes sobre ofertas de empleo que llegan a tr
 
 Imprescindible:
 
-1. Ver los proyectos: Ombra, d-Portfolio y Neural.
-2. Saber quién es Adrián y qué hace, incluidas las automatizaciones.
+1. Ver cuatro proyectos: Ombra, d-Portfolio, Neural y Automatizaciones. El cuarto se ve igual que los demás y cuenta varias automatizaciones distintas.
+2. Saber quién es Adrián y qué hace, desde Valencia, España.
 3. Contactar con él.
 4. Cambiar entre español e inglés.
 
@@ -45,14 +45,8 @@ Se publican el nombre, el retrato, la ciudad, el correo y los enlaces profesiona
 
 - 2026-12-22: el objetivo principal es conseguir empleo.
 - 2026-12-22: español por defecto e inglés.
-- 2026-12-22: se muestran Ombra, d-Portfolio, Neural y las automatizaciones; estas últimas no son un proyecto concreto.
-
-## Preguntas abiertas
-
-1. ¿Qué valor marca el éxito? Propuesta: al menos un mensaje sobre una oferta en los tres meses siguientes a publicar.
-2. ¿Dónde se muestran las automatizaciones? Propuesta: como área en Bio, junto a producto y desarrollo, y no como cuarto proyecto.
-3. ¿Qué ciudad se muestra? El diseño pone Madrid y el portfolio anterior, Valencia.
-4. ¿Chiclin queda fuera? Está en el portfolio anterior y no en la lista.
+- 2026-12-22: se muestran Ombra, d-Portfolio, Neural y Automatizaciones, esta última como cuarto proyecto. Chiclin no se muestra.
+- 2026-12-22: la ciudad que se muestra es Valencia, España.
 
 ## Fuera de alcance
 
