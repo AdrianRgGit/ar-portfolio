@@ -38,7 +38,7 @@ const girada = (figura, ang) => (x, y, z) => figura(x * cos(ang) - z * sin(ang),
 export const ESCENAS = {
   1: [cilindro(0, 0.35, 0, 1.25, 0.35), esfera(0, 1.6, 0, 0.9), cilindro(-2, 0.75, 0.3, 0.26, 0.75)],
   2: [girada(aro(0, 1.02, 0, 0.85, 0.2), 0.42), girada(capsula(0, 2.7, 0, 0.21, 0.18), 0.42)], // logo de Chiclin
-  3: [girada(arco(1.2, 0.82, 0.24, 0.23, 0), 0.5)], // la «n» de Neural
+  3: [girada(arco(1.2, 0.82, 0.24, 0.23, 0), 0.3)], // la «n» de Neural
   // El flujo de n8n, con sus proporciones: dos nodos en línea y una bifurcación a otros dos.
   4: [
     aro(-1.91, 1.3, 0, 0.37, 0.13), ...linea([[-1.5, 1.3], [-1.09, 1.3]], 0.12),
