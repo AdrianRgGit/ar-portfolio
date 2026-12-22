@@ -22,7 +22,7 @@
 ### Bio y navegación
 
 - **R8. Bio:** retrato, una frase, ciudad, contacto (correo, LinkedIn y GitHub) y tres áreas (D6).
-- **R9. Cabecera:** nombre, `[VALENCIA]` con la hora de `Europe/Madrid`, menú y cambio de idioma. La hora se pinta solo en el navegador.
+- **R9. Cabecera:** logo AR (también es el favicon y va en la imagen para compartir), `[VALENCIA]` con la hora de `Europe/Madrid`, menú y cambio de idioma. La hora se pinta solo en el navegador.
 - **R10. Español e inglés.** Español sin prefijo e inglés en `/en/`. Aceptación: el cambio lleva a la página equivalente y la compilación falla si falta una traducción.
 
 - **R17. Movimiento:** las líneas y los contenidos se desplazan, siempre opacos: nunca se desvanecen y reaparecen. Entre Trabajos y Bio la página nueva empuja a la anterior. De la portada a una ficha (y al volver) no hay empuje: el sólido y el título viajan, el sólido se vuelve naranja y el resto cambia sin fundido. La cabecera se queda quieta. En la portada, las filas cambian de alto sin que se mueva el final de la lista; el título y la marca naranja del número nuevos empujan a los anteriores según el orden de la lista, y la imagen no se mueve: la anterior se desvanece y la nueva se pinta en cuadros del centro hacia fuera (vale para sólidos y fotos); en dos columnas, la última línea de la lista coincide con la que separa el sólido del título. La página no se recarga al navegar (enrutador de cliente de Astro, sin más librerías); sin JavaScript los enlaces cargan como siempre. Aceptación: con movimiento reducido no hay ninguna animación.
