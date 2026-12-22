@@ -30,6 +30,7 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
 
 <BaseLayout
   lang={lang}
+  route={id as RouteKey}
   title={`${title.replace(/\.$/, "")} · ${FULL_NAME}`}
   description={data.summary?.[lang] ?? data.cases?.[0]?.[lang] ?? t.description}
 >

@@ -22,7 +22,12 @@ const contacts = [
 ];
 ---
 
-<BaseLayout lang={lang} title={`${UI[lang].bio} · ${FULL_NAME}`} description={copy.phrase}>
+<BaseLayout
+  lang={lang}
+  route="about"
+  title={`${UI[lang].bio} · ${FULL_NAME}`}
+  description={copy.phrase}
+>
   <div class="flex min-h-dvh flex-col">
     <Header lang={lang} route="about" />
     <main id="main-content" class="flex grow flex-col">

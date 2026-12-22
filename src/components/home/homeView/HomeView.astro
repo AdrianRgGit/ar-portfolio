@@ -18,7 +18,7 @@ const projects = await getProjects();
 const first = projects[0]!.data;
 ---
 
-<BaseLayout lang={lang} title={t.home}>
+<BaseLayout lang={lang} title={t.home} route="home">
   <div class="flex min-h-dvh flex-col">
     <Header lang={lang} route="home" />
     <main id="main-content" class="flex grow flex-col">
