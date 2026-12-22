@@ -17,7 +17,7 @@ test("los cuatro proyectos cumplen el esquema, en orden", () => {
     .sort((a, b) => a.data.order - b.data.order);
   assert.deepEqual(
     all.map((project) => project.id),
-    ["ombra", "d-portfolio", "neural", "automations"],
+    ["ombra", "chiclin", "neural", "automations"],
   );
   assert.deepEqual(
     all.map((project) => project.data.solid),

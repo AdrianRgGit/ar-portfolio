@@ -25,5 +25,5 @@ test("el cambio de idioma lleva a la página equivalente", () => {
 test("el segmento de cada proyecto sale de su ruta", () => {
   assert.equal(slugFor("automations", "es"), "automatizaciones");
   assert.equal(slugFor("automations", "en"), "automations");
-  assert.equal(slugFor("d-portfolio", "en"), "d-portfolio");
+  assert.equal(slugFor("chiclin", "en"), "chiclin");
 });

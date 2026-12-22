@@ -19,7 +19,6 @@ Sigue la skill `convenciones-web`. Excepciones:
 ## Datos
 
 - El repo es público. Sin secretos ni `.env`.
-- El nombre de la clienta de d-Portfolio no se escribe en ningún archivo, test ni commit: es «DK.».
 - Las imágenes de terceros entran solo con su permiso confirmado.
 
 ## Verificación

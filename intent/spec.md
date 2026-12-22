@@ -8,7 +8,7 @@
 
 ### Portada
 
-- **R1. Índice de cuatro proyectos** (Ombra, d-Portfolio, Neural, Automatizaciones), con uno siempre abierto. Aceptación: cada fila es un botón con `aria-expanded`, funciona con teclado y al abrirla cambian el sólido y el titular. El desplegable lleva solo las tecnologías entre corchetes y «Ver proyecto».
+- **R1. Índice de cuatro proyectos** (Ombra, Chiclin, Neural, Automatizaciones), con uno siempre abierto. Aceptación: cada fila es un botón con `aria-expanded`, funciona con teclado y al abrirla cambian el sólido y el titular. El desplegable lleva solo las tecnologías entre corchetes y «Ver proyecto».
 - **R2. Sólido en matriz de puntos,** uno por proyecto, con la luz siguiendo al cursor. Aceptación: el sólido inicial llega en el HTML y se ve entero, con el fondo de puntos hasta los bordes; la luz solo se mueve con ratón y sin movimiento reducido.
 - **R3. Identidad y contacto a la vista** (D5): nombre completo, rol, «Escríbeme» y cambio de idioma. «Escríbeme» es un enlace de correo con asunto prefijado en el idioma de la página. Aceptación: se ven sin desplazarse a 1440 y a 390 px.
 - **R4. Móvil:** sólido y titular encima del índice, con el sólido ocupando el alto que sobre.
@@ -16,7 +16,7 @@
 ### Proyecto
 
 - **R5. Una página por proyecto** con titular, ficha (cliente, año, servicio, tecnología), dos frases e imágenes. Una fila de la ficha sin dato no se pinta. Aceptación: la ficha queda fija desde 1040 px.
-- **R6. Imágenes:** la ficha se ve completa con las que haya (D3), sin huecos vacíos y sin metadatos EXIF. Ninguna muestra caras (salvo la portada de Neural). El nombre de la clienta de d-Portfolio no aparece en imágenes, textos, `alt`, nombres de archivo, URL, metadatos, tests ni historial de git.
+- **R6. Imágenes:** la ficha se ve completa con las que haya (D3), sin huecos vacíos y sin metadatos EXIF. Ninguna muestra caras (salvo la portada de Neural).
 - **R7. Automatizaciones** usa la misma página, con tres casos de una o dos frases en lugar de las dos frases. Donde los demás llevan imagen, usa su sólido.
 
 ### Bio y navegación
@@ -49,11 +49,9 @@
 | Español | Inglés |
 |---|---|
 | `/` | `/en/` |
-| `/ombra/`, `/d-portfolio/`, `/neural/` | `/en/ombra/`, `/en/d-portfolio/`, `/en/neural/` |
+| `/ombra/`, `/chiclin/`, `/neural/` | `/en/ombra/`, `/en/chiclin/`, `/en/neural/` |
 | `/automatizaciones/` | `/en/automations/` |
 | `/sobre-mi/` | `/en/about/` |
-
-`/chiclin/` y `/en/chiclin/` redirigen a la portada.
 
 ### 2.2 Interfaz
 
@@ -64,7 +62,7 @@ El diseño de referencia, con los cambios de R3, R4, R9 y R15.
 | Proyecto | Cliente | Año | Tecnología | Imágenes disponibles |
 |---|---|---|---|---|
 | Ombra | Por confirmar | 2026 | Next.js, React, TypeScript, PostgreSQL, n8n, Docker | Portada de marca |
-| d-Portfolio | DK. | 2026 | Astro, React, Tailwind, GSAP, Lenis, Vercel | Portada, capturas de la web y fotos de sus proyectos |
+| Chiclin | Producto propio | 2026 | Next.js, React, Tailwind, Supabase, PostgreSQL, Gemini | Pantalla de inicio |
 | Neural | Neural | 2025 | Next.js, Salesforce (leads) | Fotografías; sin capturas de la web |
 | Automatizaciones | Por confirmar | Por confirmar | n8n, Power Automate | Ninguna |
 
@@ -87,7 +85,6 @@ Automatizaciones:
 |---|---|
 | Dirección estable | D2 |
 | Sin métricas ni responsabilidades inventadas | Textos tomados del portfolio anterior y de lo que confirme Adrián |
-| Clienta solo como «DK.» | R6, D4 |
 | Sin caras | R6 |
 | Solo se reutiliza `solidos.js` | 2.1 |
 
@@ -95,21 +92,19 @@ Automatizaciones:
 
 | # | Preocupación | Propuesta | ¿Bloquea publicar? |
 |---|---|---|---|
-| C1 | Una captura de d-Portfolio muestra el nombre completo de la clienta | Recortarla antes de que entre en el repo | Sí |
-| C2 | Ombra y d-Portfolio tienen repos privados y este es público | Contar solo lo que ve un visitante y la tecnología general | No |
+| C2 | Ombra tiene el repo privado y este es público | Contar solo lo que ve un visitante y la tecnología general | No |
 | C3 | Automatizaciones no tiene imágenes | Publicarlo solo con sólido, ficha y texto | No |
 | C4 | Faltan las fuentes DM Mono y Manrope 500 y 700 | Añadirlas en local con su licencia | Sí |
 | C5 | Sin analítica no se sabe qué mensajes llegan del portfolio | Asunto prefijado en el enlace de correo | No |
 | C6 | No está elegido el dominio propio | Elegirlo y comprarlo antes de poner el enlace en el CV | Sí |
 | C7 | No está confirmado si Ombra es producto propio o de un cliente | No mostrar cliente hasta saberlo | No |
-| C8 | Se publican trabajos de terceros: fotos de Neural y de DK, y automatizaciones de una escuela | Confirmar que se pueden mostrar antes de subir las imágenes | Sí |
+| C8 | Se publican trabajos de terceros: fotos de Neural y automatizaciones de una escuela | Confirmar que se pueden mostrar antes de subir las imágenes | Sí |
 
 ## 5. Decisiones
 
 - **D1** (2026-12-22): el stack de 2.1.
 - **D2** (2026-12-22): el enlace del CV es un dominio propio.
-- **D3** (2026-12-22): capturas reales de Neural y DK, y fichas con menos de cuatro imágenes si faltan.
-- **D4** (2026-12-22): no se enlaza la web de DK hasta que la clienta acepte que se vea su nombre.
+- **D3** (2026-12-22): capturas reales de Neural, y fichas con menos de cuatro imágenes si faltan.
 - **D5** (2026-12-22): la portada añade nombre completo, rol, «Escríbeme» y ES/EN.
 - **D6** (2026-12-22): Bio con tres áreas (producto y diseño, desarrollo, automatizaciones) y correo, LinkedIn y GitHub.
 

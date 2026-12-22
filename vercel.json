@@ -1,15 +1,3 @@
 {
-  "trailingSlash": true,
-  "redirects": [
-    {
-      "source": "/chiclin/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/en/chiclin/",
-      "destination": "/en/",
-      "permanent": true
-    }
-  ]
+  "trailingSlash": true
 }
