@@ -1,0 +1,19 @@
+---
+interface Props {
+  class?: string;
+}
+---
+
+{/* Los trazos del logo AR, sin cambios; el viewBox solo recorta el aire para alinearlo. */}
+<svg
+  viewBox="1 9 124 72"
+  class={Astro.props.class}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="8"
+  aria-hidden="true"
+>
+  <path d="M8 76 40 18 72 76Z"></path>
+  <path d="M88 80V56Q88 42 104 42H110"></path>
+  <circle cx="120" cy="75.5" r="4.5" fill="currentColor" stroke="none"></circle>
+</svg>
