@@ -44,7 +44,7 @@ const { lang, projects } = Astro.props;
       </button>
       <div
         id={`panel-${id}`}
-        class="wide:flex-1 wide:pt-3 wide:pb-4 short:pt-0 short:pb-0 flex flex-col px-8 pt-2 pb-2 [.js_[data-open=false]_&]:hidden"
+        class="wide:flex-1 wide:pt-6 wide:pb-6 short:pt-2 short:pb-2 tiny:pt-0 tiny:pb-0 flex flex-col gap-y-3 px-8 pt-4 pb-4 short:gap-y-1 tiny:gap-y-0 [.js_[data-open=false]_&]:hidden"
       >
         <p class="wide:min-h-0 flex min-h-[2lh] flex-wrap content-start gap-x-2 font-mono text-xs">
           {data.technology.map((name) => (
