@@ -39,7 +39,7 @@ const first = projects[0]!.data;
         </div>
         <div class="wide:col-start-2 wide:row-span-2 wide:row-start-1 wide:grid wide:min-h-0 wide:grid-rows-subgrid wide:border-b-0 border-ink order-1 flex min-w-0 flex-1 flex-col border-b">
           <div
-            class="wide:min-h-0 wide:border-b border-ink relative min-h-24 flex-1 overflow-hidden"
+            class="wide:min-h-0 wide:border-b border-ink relative min-h-24 flex-1 overflow-hidden [view-transition-name:solid]"
             data-stage
           >
             <Solid id={first.solid} class="absolute inset-0 size-full" />
@@ -54,7 +54,7 @@ const first = projects[0]!.data;
               class="font-display flex max-wide:short:h-[min(31cqw,8dvh)] max-wide:short:text-[min(7dvh,calc(100cqw/(var(--chars)*0.68)))] h-[min(8.5rem,31cqw,12dvh)] items-end pb-[0.12em] text-[min(6.75rem,calc(100cqw/(var(--chars)*0.68)),10dvh)] tracking-[-0.045em] whitespace-nowrap"
               style={`--chars:${first.title[lang].length}`}
             >
-              <span data-stage-title class="block w-fit leading-none">
+              <span data-stage-title class="block w-fit leading-none [view-transition-name:title]">
                 {first.title[lang]}
               </span>
             </h2>

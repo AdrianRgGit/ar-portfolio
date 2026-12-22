@@ -42,7 +42,7 @@ Metadatos, `hreflang`, Open Graph, sitemap y robots en `src/lib/seo/`; redirecci
 5. Aprobar el paso de `dev` a `main`.
 
 ### PR 7 · `feature/animaciones` (R17) · necesita 6
-Enrutador de cliente de Astro (sin recarga ni parpadeo) con transiciones de vista: cabecera y marca del menú compartidas, empuje entre páginas y revelados por máscara. Se descartaron GSAP y las transiciones entre documentos, que recargan la página.
+Enrutador de cliente de Astro (sin recarga ni parpadeo) con transiciones de vista: sólido, título, cabecera y marca del menú compartidos, empuje entre Trabajos y Bio y revelados por máscara. Se descartaron GSAP y las transiciones entre documentos, que recargan la página.
 
 ## 4. Trazabilidad requisito → PR
 | R1–R4 | R5–R7 | R8 | R9 | R10 | R11–R14 | R15 | R16 |

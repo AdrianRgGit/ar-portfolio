@@ -58,7 +58,32 @@
     display: none;
   }
 
-  /* Entre secciones y fichas la página entera empuja a la anterior; solo la cabecera se queda. */
+  /* De portada a ficha viajan sólido y título; el resto cambia de golpe, sin transparentarse. */
+  html[data-travel]::view-transition-old(root) {
+    display: none;
+  }
+
+  html[data-travel]::view-transition-new(root) {
+    animation: none;
+  }
+
+  /* La caja cambia de proporción por el camino: se rellena sin deformar el sólido. */
+  ::view-transition-group(solid) {
+    overflow: clip;
+  }
+
+  ::view-transition-old(solid),
+  ::view-transition-new(solid) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Entre Trabajos y Bio la página entera empuja a la anterior; solo la cabecera se queda. */
+  html[data-push] main,
+  html[data-push] main * {
+    view-transition-name: none !important;
+  }
+
   html[data-push="left"] {
     --push-from: 100%;
     --push-to: -100%;

@@ -31,19 +31,5 @@
       "es": "Se sube un archivo, se extraen los datos esenciales y se valida sin intervención.",
       "en": "A file is uploaded, its key data is extracted and it is validated with no manual step."
     }
-  ],
-  "highlights": [
-    {
-      "es": "Altas y bajas de alumnos.",
-      "en": "Student sign-ups and cancellations."
-    },
-    {
-      "es": "Seguimiento de inscripciones.",
-      "en": "Registration follow-up."
-    },
-    {
-      "es": "Validación de archivos.",
-      "en": "File validation."
-    }
   ]
 }

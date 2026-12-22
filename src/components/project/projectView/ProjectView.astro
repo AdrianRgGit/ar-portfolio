@@ -46,7 +46,7 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
       <div class="detail:min-h-0 detail:overflow-y-auto detail:border-r border-ink min-w-0 shrink-0">
         <div class="short:py-3 detail:py-8 @container px-8 py-4">
           <h1
-            class="font-display w-fit text-[min(5rem,calc(100cqw/(var(--chars)*0.68)),9dvh)] leading-none tracking-[-0.045em] whitespace-nowrap"
+            class="font-display w-fit [view-transition-name:title] text-[min(5rem,calc(100cqw/(var(--chars)*0.68)),9dvh)] leading-none tracking-[-0.045em] whitespace-nowrap"
             style={`--chars:${title.length}`}
           >
             {title}
@@ -96,7 +96,7 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
         </div>
       </div>
       <div class="border-ink detail:min-h-0 detail:border-t-0 flex min-h-32 min-w-0 flex-1 flex-col border-t">
-        <div class="bg-accent border-ink relative min-h-0 flex-1 overflow-hidden border-b">
+        <div class="bg-accent border-ink relative min-h-0 flex-1 overflow-hidden border-b [view-transition-name:solid]">
           <Solid id={data.solid} class="absolute inset-0 size-full" />
         </div>
         {main && (
