@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Pantallas bajas: se aprieta el contenido para que la vista quepa sin desplazar la página. */
+@custom-variant short (@media (max-height: 48rem));
+@custom-variant tiny (@media (max-height: 38rem));
+
 @theme {
   --color-paper: #dde0d8;
   --color-ink: #131412;

@@ -29,7 +29,7 @@ const { lang, projects } = Astro.props;
         type="button"
         aria-expanded="true"
         aria-controls={`panel-${id}`}
-        class="flex min-h-15 w-full cursor-pointer items-center gap-4 px-8 text-left focus-visible:-outline-offset-2"
+        class="short:min-h-11 flex min-h-15 w-full cursor-pointer items-center gap-4 px-8 text-left focus-visible:-outline-offset-2"
       >
         <span class="group-data-[open=true]:bg-accent flex size-8 shrink-0 items-center justify-center font-mono text-sm">
           {String(index + 1).padStart(2, "0")}
@@ -37,8 +37,11 @@ const { lang, projects } = Astro.props;
         <span class="grow text-lg font-bold">{data.title[lang]}</span>
         <span class="font-mono text-sm max-[22.5rem]:hidden">[{data.tag[lang]}]</span>
       </button>
-      <div id={`panel-${id}`} class="px-8 pb-6 [.js_[data-open=false]_&]:hidden">
-        <div class="bg-slot aspect-square w-full max-w-md overflow-hidden">
+      <div
+        id={`panel-${id}`}
+        class="wide:block wide:pb-6 flex items-end gap-4 px-8 pb-2 [.js_[data-open=false]_&]:hidden"
+      >
+        <div class="bg-slot wide:size-[min(21rem,calc(100dvh-28rem))] short:hidden wide:short:block size-24 shrink-0 overflow-hidden">
           {data.cover ? (
             <Image
               src={data.cover}

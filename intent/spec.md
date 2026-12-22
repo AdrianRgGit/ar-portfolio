@@ -11,7 +11,7 @@
 - **R1. Índice de cuatro proyectos** (Ombra, d-Portfolio, Neural, Automatizaciones), con uno siempre abierto. Aceptación: cada fila es un botón con `aria-expanded`, funciona con teclado y al abrirla cambian el sólido y el titular.
 - **R2. Sólido en matriz de puntos,** uno por proyecto, con la luz siguiendo al cursor. Aceptación: el sólido inicial llega en el HTML; la luz solo se mueve con ratón y sin movimiento reducido.
 - **R3. Identidad y contacto a la vista** (D5): nombre completo, rol, «Escríbeme» y cambio de idioma. «Escríbeme» es un enlace de correo con asunto prefijado en el idioma de la página. Aceptación: se ven sin desplazarse a 1440 y a 390 px.
-- **R4. Móvil:** sólido y titular encima del índice, con el sólido a unos 260 px de alto.
+- **R4. Móvil:** sólido y titular encima del índice, con el sólido ocupando el alto que sobre.
 
 ### Proyecto
 
@@ -26,7 +26,7 @@
 - **R10. Español e inglés.** Español sin prefijo e inglés en `/en/`. Aceptación: el cambio lleva a la página equivalente y la compilación falla si falta una traducción.
 
 - **R17. Movimiento:** cambiar de vista o de proyecto es una transición continua (sólido, título, cabecera y marca del menú pasan de una vista a otra) y los datos se descubren con máscara, sin fundidos de bloques ni zoom. Entre Trabajos y Bio la página nueva empuja a la anterior hacia el lado contrario de la marca del menú, sin fundido y con el menú fijo. En la portada, el título del proyecto nuevo empuja al anterior según el orden de la lista. La página no se recarga al navegar (enrutador de cliente de Astro, sin más librerías), así que no parpadea; sin JavaScript los enlaces cargan como siempre. Aceptación: con movimiento reducido no hay ninguna animación.
-- **R16. Página 404** en los dos idiomas.
+- **R18. Alto de pantalla:** la página nunca es más alta que el dispositivo; la cabecera queda arriba y cada vista se ajusta. Si el contenido no cabe (móviles bajos, zoom), se desplaza solo la zona de contenido.\n- **R16. Página 404** en los dos idiomas.
 
 ### No funcionales
 
