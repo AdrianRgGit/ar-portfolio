@@ -19,3 +19,8 @@ export function pathFor(key: RouteKey, lang: Lang): string {
 export function alternatePath(key: RouteKey, lang: Lang): string {
   return pathFor(key, lang === "es" ? "en" : "es");
 }
+
+/** Último segmento de la ruta, para `getStaticPaths`. */
+export function slugFor(key: RouteKey, lang: Lang): string {
+  return pathFor(key, lang).split("/").filter(Boolean).at(-1) ?? "";
+}
