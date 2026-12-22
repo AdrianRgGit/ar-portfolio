@@ -5,7 +5,7 @@ export const ROUTES = {
   home: { es: "/", en: "/en/" },
   about: { es: "/sobre-mi/", en: "/en/about/" },
   ombra: { es: "/ombra/", en: "/en/ombra/" },
-  "d-portfolio": { es: "/d-portfolio/", en: "/en/d-portfolio/" },
+  chiclin: { es: "/chiclin/", en: "/en/chiclin/" },
   neural: { es: "/neural/", en: "/en/neural/" },
   automations: { es: "/automatizaciones/", en: "/en/automations/" },
 } as const satisfies Record<string, Record<Lang, string>>;

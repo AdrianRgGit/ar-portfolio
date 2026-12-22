@@ -24,7 +24,7 @@ Que le escriban. Se cuentan los mensajes sobre ofertas de empleo que llegan a tr
 
 Imprescindible:
 
-1. Ver cuatro proyectos: Ombra, d-Portfolio, Neural y Automatizaciones. El cuarto se ve igual que los demás y cuenta varias automatizaciones distintas.
+1. Ver cuatro proyectos: Ombra, Chiclin, Neural y Automatizaciones. El cuarto se ve igual que los demás y cuenta varias automatizaciones distintas.
 2. Saber quién es Adrián y qué hace, desde Valencia, España.
 3. Contactar con él.
 4. Cambiar entre español e inglés.
@@ -33,7 +33,6 @@ Imprescindible:
 
 - El enlace se pone en el CV: la dirección tiene que ser estable.
 - No se inventan métricas, resultados ni responsabilidades.
-- La clienta de d-Portfolio aparece solo como «DK.».
 - Las imágenes de los proyectos evitan las caras. Excepción ya elegida: la portada de Neural.
 - Solo se reutiliza `solidos.js` como código. Del portfolio anterior se toma contenido e imágenes.
 
@@ -45,7 +44,7 @@ Se publican el nombre, el retrato, la ciudad, el correo y los enlaces profesiona
 
 - 2026-12-22: el objetivo principal es conseguir empleo.
 - 2026-12-22: español por defecto e inglés.
-- 2026-12-22: se muestran Ombra, d-Portfolio, Neural y Automatizaciones, esta última como cuarto proyecto. Chiclin no se muestra.
+- 2026-12-22: se muestran Ombra, Chiclin, Neural y Automatizaciones, esta última como cuarto proyecto.
 - 2026-12-22: la ciudad que se muestra es Valencia, España.
 
 ## Fuera de alcance

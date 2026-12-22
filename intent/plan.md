@@ -20,7 +20,7 @@ Cada PR sale de `origin/dev` actualizado, pasa `npm run check`, deja la document
 Proyecto Astro, tooling, `npm run check` (formato, lint, `astro check`, tests), tokens del diseño en `src/styles/global.css`, fuentes, `BaseLayout`, i18n (`es` sin prefijo, `en` en `/en/`) con mapa de rutas en `src/lib/i18n/`, `README.md`, `AGENTS.md`, `CLAUDE.md` y hooks (`.env`, formato, aviso de documentación), probados con rutas de Windows.
 
 ### PR 2 · `feature/contenido` (R5–R7, R10) · necesita 1
-Colección en `src/content/projects/` con esquema que exige es y en. Cuatro proyectos. Imágenes en `src/assets/projects/`, sin EXIF; la captura de d-Portfolio se recorta antes de entrar en el repo (C1). Las imágenes de terceros solo entran cuando Adrián confirme que puede mostrarlas (C8); hasta entonces, solo las propias.
+Colección en `src/content/projects/` con esquema que exige es y en. Cuatro proyectos. Imágenes en `src/assets/projects/`, sin EXIF. Las imágenes de terceros solo entran cuando Adrián confirme que puede mostrarlas (C8); hasta entonces, solo las propias.
 
 ### PR 3 · `feature/portada` (R1–R4, R9, R15) · necesita 2
 `Header` (hora de Valencia solo en cliente, ES/EN), índice en acordeón, sólido generado en compilación y recalculado en cliente con un `requestAnimationFrame`, titular, «Escríbeme». Sin JavaScript, las cuatro filas enlazan a su proyecto.
@@ -32,11 +32,11 @@ Una plantilla para las cuatro fichas en ambos idiomas; ficha fija desde 1040 px;
 Bio (retrato, frase, ciudad, correo, LinkedIn, GitHub, tres áreas) y 404 bilingüe.
 
 ### PR 6 · `feature/publicacion` (R11–R14) · necesita 4 y 5
-Metadatos, `hreflang`, Open Graph, sitemap y robots en `src/lib/seo/`; redirecciones de `/chiclin/` y `/en/chiclin/` en `vercel.json`; `SITE_URL` obligatorio en la compilación de producción.
+Metadatos, `hreflang`, Open Graph, sitemap y robots en `src/lib/seo/`; `SITE_URL` obligatorio en la compilación de producción.
 
 ### Pasos manuales
 1. Antes de PR 1: conectar el repo al proyecto `ar-portfolio` de Vercel (rama de producción `main`), para tener vista previa en cada PR.
-2. Aportar capturas de Neural y DK, datos de 2.4 del spec.
+2. Aportar capturas de Neural, datos de 2.4 del spec.
 3. Comprar el dominio y asignarlo en Vercel.
 4. Proteger `main` y `dev` en GitHub, si no está hecho.
 5. Aprobar el paso de `dev` a `main`.
@@ -50,7 +50,7 @@ Enrutador de cliente de Astro (sin recarga ni parpadeo) con transiciones de vist
 | 3 | 2 y 4 | 5 | 3 | 1 y 2 | 6 (se cuidan desde 1) | 3 y 4 | 5 |
 
 ## 5. Datos
-Solo datos profesionales de Adrián, publicados a propósito. No se recogen datos de visitantes, no hay secretos ni `.env`. El nombre de la clienta de d-Portfolio no se escribe en ningún archivo, test ni commit.
+Solo datos profesionales de Adrián, publicados a propósito. No se recogen datos de visitantes, no hay secretos ni `.env`.
 
 ## 6. Riesgos y alternativas descartadas
 - **Paso más arriesgado:** el sólido en móvil real (135 KB por SVG y recálculo en el hilo principal). Se prueba en PR 3; si va lento, paso mayor en móvil.
@@ -63,7 +63,6 @@ Solo datos profesionales de Adrián, publicados a propósito. No se recogen dato
 - Permisos de terceros confirmados (C8).
 - Sin huecos del tipo `[CLIENTE]`: test que falla si queda un texto entre corchetes de ese tipo en el contenido.
 - Imágenes sin EXIF: test sobre `src/assets/`.
-- Nombre de la clienta: revisión visual de cada imagen (no se puede automatizar sin escribirlo).
 
 ## 8. Verificación de extremo a extremo
 En cada PR: `npm run check` y tests de `src/lib/` (i18n, rutas, solidos, esquema). Una vez, con todo en `dev` y sobre la vista previa de Vercel: Playwright (acordeón, cambio de idioma, sin JavaScript, 404), capturas a 320/390/768/1024/1040/1440 sin desbordes, axe, Lighthouse móvil ≥ 90 con LCP < 2,5 s y prueba en un móvil real.
