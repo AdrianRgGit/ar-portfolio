@@ -28,19 +28,19 @@ const contacts = [
   title={`${UI[lang].bio} · ${FULL_NAME}`}
   description={copy.phrase}
 >
-  <div class="flex min-h-dvh flex-col">
+  <div class="flex h-dvh flex-col overflow-hidden">
     <Header lang={lang} route="about" />
-    <main id="main-content" class="flex grow flex-col">
-      <div class="border-ink @container border-b px-8 py-6">
+    <main id="main-content" class="flex min-h-0 flex-1 flex-col overflow-y-auto">
+      <div class="border-ink short:py-1 wide:py-4 @container border-b px-8 py-2">
         <h1
           data-reveal
-          class="font-display text-[min(21rem,23cqw)] leading-none tracking-[-0.03em] whitespace-nowrap"
+          class="font-display text-[min(21rem,23cqw,22dvh)] leading-none tracking-[-0.03em] whitespace-nowrap"
         >
           {FULL_NAME.split(" ")[0]}.
         </h1>
       </div>
-      <div class="wide:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] grid grow grid-cols-1 min-[72.5rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1.3fr)]">
-        <div class="bg-slot border-ink wide:border-r border-b min-[72.5rem]:border-b-0">
+      <div class="wide:grid wide:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] wide:grid-rows-[minmax(0,1fr)_auto] flex min-h-0 flex-1 flex-col min-[72.5rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1.3fr)] min-[72.5rem]:grid-rows-[minmax(0,1fr)]">
+        <div class="bg-slot border-ink wide:min-h-0 wide:border-r relative min-h-24 flex-1 border-b min-[72.5rem]:border-b-0">
           <Image
             src={portrait}
             data-reveal
@@ -48,15 +48,15 @@ const contacts = [
             widths={[480, 800, 1200]}
             sizes="(min-width: 60rem) 33vw, 100vw"
             loading="eager"
-            class="aspect-[4/5] size-full object-cover"
+            class="absolute inset-0 size-full object-cover object-[center_20%]"
           />
         </div>
-        <div class="border-ink flex min-w-0 flex-col justify-between gap-12 p-8 min-[72.5rem]:border-r">
-          <p data-reveal style="--i:1" class="text-2xl font-bold">
+        <div class="border-ink wide:min-h-0 wide:gap-6 wide:overflow-y-auto wide:p-8 short:py-1 flex min-w-0 shrink-0 flex-col justify-between gap-2 px-8 py-3 min-[72.5rem]:border-r">
+          <p data-reveal style="--i:1" class="wide:text-2xl short:text-base text-lg font-bold">
             {copy.phrase}
           </p>
           <dl class="border-ink border-t">
-            <div class="border-ink grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 border-b py-3">
+            <div class="border-ink grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 border-b py-2 short:py-1">
               <dt class="font-bold">{copy.cityLabel}</dt>
               <dd class="font-mono text-sm">{copy.city}</dd>
             </div>
@@ -89,16 +89,16 @@ const contacts = [
         </div>
         <ol
           aria-label={copy.areasLabel}
-          class="border-ink wide:col-span-2 flex flex-col border-t min-[72.5rem]:col-span-1 min-[72.5rem]:border-t-0"
+          class="border-ink wide:col-span-2 flex shrink-0 flex-col border-t min-[72.5rem]:col-span-1 min-[72.5rem]:border-t-0"
         >
           {copy.areas.map((area, index) => (
             <li
               data-reveal
               style={`--i:${index + 2}`}
-              class="border-ink flex grow items-center gap-6 border-b px-8 py-6 last:border-b-0"
+              class="border-ink wide:py-4 short:py-1 flex grow items-center gap-6 border-b px-8 py-2 last:border-b-0"
             >
               <span class="font-mono text-sm">{String(index + 1).padStart(2, "0")}</span>
-              <span class="text-2xl font-bold">{area}</span>
+              <span class="wide:text-2xl text-lg font-bold">{area}</span>
             </li>
           ))}
         </ol>

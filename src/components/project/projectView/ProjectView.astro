@@ -36,27 +36,27 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
     data.summary?.[lang] ?? data.description?.[lang] ?? data.cases?.[0]?.[lang] ?? t.description
   }
 >
-  <div class="flex min-h-dvh flex-col">
+  <div class="flex h-dvh flex-col overflow-hidden">
     <Header lang={lang} route={id as RouteKey} />
     <main
       id="main-content"
       data-current-project={id}
-      class="detail:grid-cols-[27.5rem_minmax(0,1fr)] grid grow grid-cols-1"
+      class="detail:grid detail:grid-cols-[27.5rem_minmax(0,1fr)] detail:grid-rows-[minmax(0,1fr)] detail:overflow-hidden flex min-h-0 flex-1 flex-col overflow-y-auto"
     >
-      <div class="detail:border-r border-ink min-w-0">
-        <div class="detail:sticky detail:top-0 @container p-8">
+      <div class="detail:min-h-0 detail:overflow-y-auto detail:border-r border-ink min-w-0 shrink-0">
+        <div class="short:py-3 detail:py-8 @container px-8 py-4">
           <h1
-            class="font-display w-fit [view-transition-name:title] text-[min(5rem,calc(100cqw/(var(--chars)*0.68)))] leading-none tracking-[-0.045em] whitespace-nowrap"
+            class="font-display w-fit [view-transition-name:title] text-[min(5rem,calc(100cqw/(var(--chars)*0.68)),9dvh)] leading-none tracking-[-0.045em] whitespace-nowrap"
             style={`--chars:${title.length}`}
           >
             {title}
           </h1>
-          <dl class="border-ink mt-12 border-t">
+          <dl class="border-ink detail:mt-8 short:mt-2 mt-4 border-t">
             {facts.map(([label, value], index) => (
               <div
                 data-reveal
                 style={`--i:${index}`}
-                class="border-ink grid grid-cols-[8rem_minmax(0,1fr)] gap-4 border-b py-4"
+                class="border-ink grid grid-cols-[8rem_minmax(0,1fr)] gap-4 border-b py-2 detail:py-3 short:py-1"
               >
                 <dt class="font-bold">{label}</dt>
                 <dd class="font-mono text-sm">{value}</dd>
@@ -64,24 +64,28 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
             ))}
           </dl>
           {data.cases ? (
-            <ol class="mt-10">
+            <ol class="detail:mt-8 short:mt-2 mt-4">
               {data.cases.map((item, index) => (
                 <li
                   data-reveal
                   style={`--i:${facts.length + index}`}
-                  class="border-ink flex gap-4 border-b py-4 first:pt-0"
+                  class="border-ink short:py-1 flex gap-4 border-b py-2 first:pt-0"
                 >
                   <span class="font-mono text-sm">{String(index + 1).padStart(2, "0")}</span>
-                  <p class="text-lg">{item[lang]}</p>
+                  <p class="detail:text-lg short:text-sm">{item[lang]}</p>
                 </li>
               ))}
             </ol>
           ) : (
-            <p data-reveal style={`--i:${facts.length}`} class="mt-10 text-xl">
+            <p
+              data-reveal
+              style={`--i:${facts.length}`}
+              class="detail:mt-8 detail:text-lg short:mt-2 short:text-sm mt-4"
+            >
               {data.summary?.[lang]}
             </p>
           )}
-          <div class="mt-8 flex flex-wrap gap-x-8">
+          <div class="detail:mt-6 short:mt-0 mt-2 flex flex-wrap gap-x-8">
             <a href={pathFor("home", lang)} class={linkClass}>
               {t.allWork}
             </a>
@@ -91,13 +95,8 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
           </div>
         </div>
       </div>
-      <div class="border-ink detail:border-t-0 flex min-w-0 flex-col border-t">
-        <div
-          class:list={[
-            "bg-accent border-ink relative border-b [view-transition-name:solid]",
-            main ? "h-[clamp(20rem,40vw,36.25rem)]" : "min-h-[clamp(20rem,40vw,36.25rem)] grow",
-          ]}
-        >
+      <div class="border-ink detail:min-h-0 detail:border-t-0 flex min-h-32 min-w-0 flex-1 flex-col border-t">
+        <div class="bg-accent border-ink relative min-h-0 flex-1 border-b [view-transition-name:solid]">
           <Solid id={data.solid} class="absolute inset-0 size-full" />
         </div>
         {main && (
@@ -107,11 +106,11 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
             alt={main.alt[lang]}
             widths={[640, 1040, 1600]}
             sizes="(min-width: 65rem) calc(100vw - 27.5rem), 100vw"
-            class="border-ink aspect-[16/10] w-full border-b object-cover"
+            class="border-ink h-0 min-h-0 w-full flex-1 border-b object-cover"
           />
         )}
         {rest.length > 0 && (
-          <div class="grid grid-cols-2">
+          <div class="grid min-h-0 flex-1 grid-cols-2 grid-rows-[minmax(0,1fr)]">
             {rest.map((image) => (
               <Image
                 src={image.src}
@@ -119,7 +118,7 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
                 alt={image.alt[lang]}
                 widths={[360, 720, 1040]}
                 sizes="(min-width: 65rem) 35vw, 50vw"
-                class="border-ink aspect-[4/5] w-full border-b object-cover odd:border-r"
+                class="border-ink size-full min-h-0 border-b object-cover odd:border-r"
               />
             ))}
           </div>
