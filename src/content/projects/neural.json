@@ -1,0 +1,13 @@
+{
+  "order": 3,
+  "solid": 3,
+  "title": { "es": "Neural.", "en": "Neural." },
+  "client": "Neural",
+  "year": 2025,
+  "service": { "es": "Diseño y desarrollo web", "en": "Web design and development" },
+  "technology": ["Next.js", "Salesforce"],
+  "summary": {
+    "es": "Neural reúne atención a la salud cerebral en cada etapa de la vida. Diseñé y desarrollé su web corporativa, con información clara y los contactos conectados a Salesforce.",
+    "en": "Neural brings together brain health care at every stage of life. I designed and developed its corporate website, with clear information and leads connected to Salesforce."
+  }
+}

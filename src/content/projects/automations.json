@@ -1,0 +1,21 @@
+{
+  "order": 4,
+  "solid": 4,
+  "title": { "es": "Automatizaciones.", "en": "Automations." },
+  "service": { "es": "Automatización de procesos", "en": "Process automation" },
+  "technology": ["n8n", "Power Automate"],
+  "cases": [
+    {
+      "es": "Altas y bajas automáticas en una escuela de cursos.",
+      "en": "Automatic sign-ups and cancellations at a course school."
+    },
+    {
+      "es": "Seguimiento y recordatorios de inscripciones a inauguraciones y centros, y de cada nuevo contacto.",
+      "en": "Follow-up and reminders for opening and centre registrations, and for every new lead."
+    },
+    {
+      "es": "Se sube un archivo, se extraen los datos esenciales y se valida sin intervención.",
+      "en": "A file is uploaded, its key data is extracted and it is validated with no manual step."
+    }
+  ]
+}
