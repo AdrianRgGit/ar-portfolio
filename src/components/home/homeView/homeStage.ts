@@ -1,5 +1,6 @@
 import { lightFromPointer } from "@/lib/solidos/light";
 import { dibujarSolido, type Light, type SolidId } from "@/lib/solidos/solidos.js";
+import { paintFromCenter } from "@/lib/transitions/paintFromCenter";
 
 export function initHomeStage() {
   const rows = [...document.querySelectorAll<HTMLElement>("[data-project]")];
@@ -38,33 +39,33 @@ export function initHomeStage() {
   const timing = { duration: 550, easing: "cubic-bezier(0.7, 0, 0.2, 1)" };
   let ghosts: Element[] = [];
   let running: Animation[] = [];
+  let stopPaint = () => {};
 
-  /** Deja una copia de lo que había para que lo nuevo la empuje fuera. */
-  const push = (element: HTMLElement | SVGSVGElement, ghost: Element, direction: number) => {
-    const width = element.parentElement?.clientWidth ?? 0;
-    ghost.setAttribute("aria-hidden", "true");
-    element.after(ghost);
-    ghosts.push(ghost);
-    // El recorte viaja con cada copia: el fondo de puntos de una no pisa a la otra.
-    const clipPath = "inset(0)";
-    const out = ghost.animate(
+  const slide = (element: Element, from: string, to: string, clipPath?: string) => {
+    const animation = element.animate(
       [
-        { translate: "0", clipPath },
-        { translate: `${-direction * width}px`, clipPath },
+        { translate: from, ...(clipPath && { clipPath }) },
+        { translate: to, ...(clipPath && { clipPath }) },
       ],
       timing,
     );
-    out.onfinish = () => ghost.remove();
-    running.push(
-      out,
-      element.animate(
-        [
-          { translate: `${direction * width}px`, clipPath },
-          { translate: "0", clipPath },
-        ],
-        timing,
-      ),
-    );
+    running.push(animation);
+    return animation;
+  };
+
+  /** El sólido anterior se desvanece en su sitio mientras el nuevo se pinta desde el centro. */
+  const repaint = (oldSolid: SVGSVGElement) => {
+    oldSolid.setAttribute("aria-hidden", "true");
+    oldSolid.classList.add("pointer-events-none");
+    svg.after(oldSolid);
+    ghosts.push(oldSolid);
+    stopPaint = paintFromCenter(svg);
+    const fade = oldSolid.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 250,
+      fill: "forwards",
+    });
+    fade.onfinish = () => oldSolid.remove();
+    running.push(fade);
   };
 
   const change = (row: HTMLElement) => {
@@ -75,17 +76,22 @@ export function initHomeStage() {
       select(row);
       return;
     }
-    // Con clics seguidos se parte de cero.
+    // Se mide antes de cancelar: con clics seguidos se sigue desde donde estaba.
+    const heights = rows.map((other) => other.getBoundingClientRect().height);
     for (const animation of running) animation.cancel();
     for (const ghost of ghosts) ghost.remove();
+    stopPaint();
     running = [];
     ghosts = [];
 
-    const heights = rows.map((other) => other.getBoundingClientRect().height);
     const oldSolid = svg.cloneNode(true) as SVGSVGElement;
     const oldHeading = heading.cloneNode(true) as HTMLElement;
     oldHeading.removeAttribute("aria-live");
-    oldHeading.querySelector("[data-stage-title]")?.removeAttribute("data-stage-title");
+    oldHeading.setAttribute("aria-hidden", "true");
+    const oldTitle = oldHeading.querySelector<HTMLElement>("[data-stage-title]");
+    oldTitle?.removeAttribute("data-stage-title");
+    // Sin nombre de transición repetido si se cambia de página a media animación.
+    if (oldTitle) oldTitle.style.viewTransitionName = "none";
     Object.assign(oldHeading.style, {
       position: "absolute",
       top: `${heading.offsetTop}px`,
@@ -96,10 +102,11 @@ export function initHomeStage() {
 
     select(row);
 
-    // Las filas cambian de alto de verdad: sus líneas bajan y suben con ellas.
+    // Primero se miden todas y después se animan: animar una cambia el alto de las siguientes.
+    const targets = rows.map((other) => other.getBoundingClientRect().height);
     rows.forEach((other, index) => {
       const before = heights[index] ?? 0;
-      const after = other.getBoundingClientRect().height;
+      const after = targets[index] ?? 0;
       if (before === after) return;
       const fixed = { flexGrow: 0, flexBasis: "auto", overflow: "hidden" };
       running.push(
@@ -115,8 +122,21 @@ export function initHomeStage() {
 
     // Hacia delante en la lista, lo nuevo entra por la derecha.
     const direction = next > current ? 1 : -1;
-    push(svg, oldSolid, direction);
-    push(heading, oldHeading, direction);
+
+    const width = heading.parentElement?.clientWidth ?? 0;
+    heading.after(oldHeading);
+    ghosts.push(oldHeading);
+    slide(oldHeading, "0", `${-direction * width}px`).onfinish = () => oldHeading.remove();
+    slide(heading, `${direction * width}px`, "0");
+
+    // El naranja del número se mueve igual que el título, sin salir de su cuadro.
+    const mark = (index: number) => rows[index]?.querySelector("[data-mark]");
+    const leaving = mark(current);
+    const entering = mark(next);
+    if (leaving) slide(leaving, "0", `${-direction * 100}%`);
+    if (entering) slide(entering, `${direction * 100}%`, "0");
+
+    repaint(oldSolid);
   };
 
   for (const row of rows) {

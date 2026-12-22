@@ -18,16 +18,19 @@ const setUpPage = () => {
   initHomeStage();
 };
 
-/** Portada, ficha y Bio, de izquierda a derecha: hacia dónde queda la página de destino. */
+const paths = (name: string) =>
+  document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)?.content.split(" ") ?? [];
+
+/** -1, 0 o 1: solo se empuja entre Trabajos y Bio, hacia donde va la marca del menú. */
 const pushStep = (from: URL, to: URL) => {
-  const paths = (name: string) =>
-    document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)?.content.split(" ") ?? [];
-  const home = paths("home-paths");
-  const bio = paths("bio-paths");
-  const position = (url: URL) =>
-    bio.includes(url.pathname) ? 2 : home.includes(url.pathname) ? 0 : 1;
-  return Math.sign(position(to) - position(from));
+  const position = (url: URL) => (paths("bio-paths").includes(url.pathname) ? 1 : 0);
+  return position(to) - position(from);
 };
+
+/** De la portada a una ficha o al revés: el sólido y el título viajan. */
+const isTravel = (from: URL, to: URL) =>
+  pushStep(from, to) === 0 &&
+  paths("home-paths").includes(from.pathname) !== paths("home-paths").includes(to.pathname);
 
 /** Espera a las imágenes de la página que llega (como mucho 1,5 s) para que no aparezcan tarde. */
 const decodeImages = async (page: Document) => {
@@ -50,12 +53,15 @@ const decodeImages = async (page: Document) => {
  */
 export function startPages() {
   let push: string | undefined;
+  let travel = false;
 
   document.addEventListener("astro:before-preparation", (event) => {
     const step = pushStep(event.from, event.to);
     push = step === 0 ? undefined : step > 0 ? "left" : "right";
     const root = document.documentElement;
     delete root.dataset["pushed"];
+    travel = isTravel(event.from, event.to);
+    if (travel) root.dataset["travel"] = "";
     // Antes de capturar la página actual, para que salga entera.
     if (push) root.dataset["push"] = push;
 
@@ -72,11 +78,12 @@ export function startPages() {
     // Si la página llega empujando, o es la misma en otro idioma, viene entera: sin revelados.
     if (push || event.newDocument.documentElement.lang !== document.documentElement.lang)
       root.dataset["pushed"] = "";
-    if (!push) return;
-    root.dataset["push"] = push;
-    void event.viewTransition.finished.finally(
-      () => delete document.documentElement.dataset["push"],
-    );
+    if (push) root.dataset["push"] = push;
+    if (travel) root.dataset["travel"] = "";
+    void event.viewTransition.finished.finally(() => {
+      delete document.documentElement.dataset["push"];
+      delete document.documentElement.dataset["travel"];
+    });
   });
 
   document.addEventListener("astro:after-swap", setUpPage);
