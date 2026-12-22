@@ -45,12 +45,19 @@ test("el contenido no tiene huecos entre corchetes y sus imágenes existen", () 
   }
 });
 
-test("las imágenes de src/assets no llevan EXIF", async () => {
-  const files = readdirSync("src/assets", { recursive: true }).filter((file) =>
-    /\.(webp|png|jpe?g)$/.test(file),
+test("las imágenes del repo no llevan metadatos", async () => {
+  const files = ["src/assets", "public"].flatMap((root) =>
+    readdirSync(root, { recursive: true })
+      .filter((file) => /\.(webp|png|jpe?g|avif|tiff?)$/.test(file))
+      .map((file) => `${root}/${file}`),
   );
   for (const file of files) {
-    const { exif, xmp } = await sharp(`src/assets/${file}`).metadata();
-    assert.equal(exif ?? xmp, undefined, file);
+    const { exif, xmp, iptc } = await sharp(file).metadata();
+    assert.equal(exif ?? xmp ?? iptc, undefined, file);
   }
+});
+
+test("los proyectos con casos tienen su propia descripción", () => {
+  for (const project of projects().filter((item) => item.cases))
+    assert.ok(project.description?.es && project.description?.en, project.id);
 });

@@ -15,6 +15,8 @@ export function projectSchema<Image extends z.ZodType>(image: () => Image) {
       service: localized,
       technology: z.array(z.string()).min(1),
       summary: localized.optional(),
+      /** Para buscadores y enlaces compartidos cuando no hay summary. */
+      description: localized.optional(),
       cases: z.array(localized).min(1).optional(),
       cover: image().optional(),
       images: z

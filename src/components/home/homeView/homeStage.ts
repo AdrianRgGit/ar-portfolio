@@ -20,7 +20,9 @@ export function initHomeStage() {
     });
   };
 
+  // Sin JavaScript todo está abierto: aquí se anuncia el estado real.
   for (const row of rows) {
+    row.querySelector("button")?.setAttribute("aria-expanded", row.dataset["open"] ?? "false");
     row.querySelector("button")?.addEventListener("click", () => {
       for (const other of rows) {
         const open = other === row;

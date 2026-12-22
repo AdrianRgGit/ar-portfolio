@@ -28,10 +28,10 @@ const menu = [
       {menu.map((item) => (
         <a
           href={pathFor(item.key, lang)}
-          aria-current={section === item.key ? "page" : undefined}
+          aria-current={route === item.key ? "page" : section === item.key ? "true" : undefined}
           class="group flex min-h-11 min-w-11 items-center gap-2 underline-offset-4 hover:underline"
         >
-          <span class="bg-accent hidden size-3 group-aria-[current=page]:block" />
+          <span class="bg-accent hidden size-3 group-[[aria-current]]:block" />
           {item.label}
         </a>
       ))}
