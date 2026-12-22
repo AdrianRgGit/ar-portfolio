@@ -55,14 +55,3 @@ const menu = [
     </nav>
   </div>
 </header>
-
-<script>
-  import { formatClock } from "@/lib/time/formatClock";
-
-  const clock = document.querySelector("[data-clock]");
-  const tick = () => {
-    if (clock) clock.textContent = `[${formatClock(new Date())}]`;
-  };
-  tick();
-  setInterval(tick, 1000);
-</script>

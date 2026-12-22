@@ -13,6 +13,7 @@ Portfolio estático bilingüe con Astro, TypeScript y Tailwind 4. Arranque y com
 Sigue la skill `convenciones-web`. Excepciones:
 
 - El español va sin prefijo y el inglés en `/en/`; las rutas salen de `src/lib/i18n/routes.ts`.
+- Las páginas cambian sin recargar (`ClientRouter`): los scripts corren una sola vez, así que lo que prepare una página va en `src/lib/transitions/startPages.ts`.
 - `referencia/solidos.js` se copia sin cambios; no se formatea ni se revisa con lint.
 
 ## Datos

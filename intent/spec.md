@@ -25,7 +25,7 @@
 - **R9. Cabecera:** nombre, `[VALENCIA]` con la hora de `Europe/Madrid`, menú y cambio de idioma. La hora se pinta solo en el navegador.
 - **R10. Español e inglés.** Español sin prefijo e inglés en `/en/`. Aceptación: el cambio lleva a la página equivalente y la compilación falla si falta una traducción.
 
-- **R17. Movimiento:** cambiar de vista o de proyecto es una transición continua (sólido, título, cabecera y marca del menú pasan de una vista a otra) y los datos se descubren con máscara, sin fundidos de bloques ni zoom. Entre Trabajos y Bio la página nueva empuja a la anterior hacia el lado contrario de la marca del menú, sin fundido y con el menú fijo. En la portada, el título del proyecto nuevo empuja al anterior según el orden de la lista. Con CSS y View Transitions nativas, sin librerías; donde no existan, la web carga como siempre. Aceptación: con movimiento reducido no hay ninguna animación.
+- **R17. Movimiento:** cambiar de vista o de proyecto es una transición continua (sólido, título, cabecera y marca del menú pasan de una vista a otra) y los datos se descubren con máscara, sin fundidos de bloques ni zoom. Entre Trabajos y Bio la página nueva empuja a la anterior hacia el lado contrario de la marca del menú, sin fundido y con el menú fijo. En la portada, el título del proyecto nuevo empuja al anterior según el orden de la lista. La página no se recarga al navegar (enrutador de cliente de Astro, sin más librerías), así que no parpadea; sin JavaScript los enlaces cargan como siempre. Aceptación: con movimiento reducido no hay ninguna animación.
 - **R16. Página 404** en los dos idiomas.
 
 ### No funcionales
