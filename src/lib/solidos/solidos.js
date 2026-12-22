@@ -17,10 +17,14 @@ const cono = (a, b, c, r, h) => {
 };
 const aro = (a, b, c, R, r) => (x, y, z) => hypot(hypot(x - a, y - b) - R, z - c) - r;
 
+const capsula = (a, b, c, r, h) => (x, y, z) => hypot(x - a, y - b - max(-h, min(h, y - b)), z - c) - r;
+// Gira una figura sobre el eje vertical para ponerla de cara a la cámara.
+const girada = (figura, ang) => (x, y, z) => figura(x * cos(ang) - z * sin(ang), y, x * sin(ang) + z * cos(ang));
+
 // Una composición por proyecto. Para añadir otra, basta con otra entrada.
 export const ESCENAS = {
   1: [cilindro(0, 0.35, 0, 1.25, 0.35), esfera(0, 1.6, 0, 0.9), cilindro(-2, 0.75, 0.3, 0.26, 0.75)],
-  2: [cono(-0.75, 0, 0.1, 0.95, 2.35), caja(1.05, 0.55, 0.1, 0.55, 0.55, 0.55), esfera(1.05, 1.48, 0.1, 0.38)],
+  2: [girada(aro(0, 1.02, 0, 0.85, 0.2), 0.42), girada(capsula(0, 2.7, 0, 0.21, 0.18), 0.42)], // logo de Chiclin
   3: [aro(-0.1, 1.15, 0, 0.85, 0.3), esfera(1.75, 0.42, 0.5, 0.42), caja(-1.8, 0.3, 0.2, 0.3, 0.3, 0.7)],
   4: [caja(-1.2, 1.05, 0, 0.55, 1.05, 0.75), caja(-0.1, 0.65, 0, 0.55, 0.65, 0.75), caja(1, 0.27, 0, 0.55, 0.27, 0.75), esfera(1, 0.92, 0, 0.38)],
 };
