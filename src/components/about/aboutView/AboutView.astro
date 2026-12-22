@@ -16,9 +16,9 @@ interface Props {
 const { lang } = Astro.props;
 const copy = ABOUT[lang];
 const contacts = [
-  { label: copy.emailLabel, text: EMAIL, href: mailtoHref(lang) },
-  { label: "LinkedIn", text: "adrian-ramirez-galera", href: LINKEDIN_URL },
-  { label: "GitHub", text: "AdrianRgGit", href: GITHUB_URL },
+  { label: copy.emailLabel, text: EMAIL.split("@"), href: mailtoHref(lang) },
+  { label: "LinkedIn", text: ["adrian-ramirez-galera"], href: LINKEDIN_URL },
+  { label: "GitHub", text: ["AdrianRgGit"], href: GITHUB_URL },
 ];
 ---
 
@@ -60,9 +60,17 @@ const contacts = [
                 <dd class="min-w-0 font-mono text-sm">
                   <a
                     href={contact.href}
-                    class="flex min-h-11 items-center break-all underline underline-offset-4"
+                    class="flex min-h-11 items-center wrap-anywhere underline underline-offset-4"
                   >
-                    {contact.text}
+                    {/* El correo solo se parte por la arroba. */}
+                    <span>
+                      {contact.text[0]}
+                      {contact.text[1] && (
+                        <>
+                          <wbr />@{contact.text[1]}
+                        </>
+                      )}
+                    </span>
                   </a>
                 </dd>
               </div>
