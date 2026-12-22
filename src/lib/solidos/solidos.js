@@ -31,12 +31,33 @@ const arco = (c, R, r, f, b) => (x, y, z) => {
   const s = abs(z) - f;
   return hypot(max(d, 0), max(s, 0)) + min(max(d, s), 0);
 };
+// Recorte de un contorno plano, con fondo y un ojo calado. Lejos de su caja basta la distancia a ella.
+const silueta = (puntos, [ox, oy, or], f) => {
+  const xs = puntos.map(([x]) => x), ys = puntos.map(([, y]) => y);
+  const lejos = caja((min(...xs) + max(...xs)) / 2, (min(...ys) + max(...ys)) / 2, 0,
+    (max(...xs) - min(...xs)) / 2, (max(...ys) - min(...ys)) / 2, f);
+  return (x, y, z) => {
+    const fuera = lejos(x, y, z);
+    if (fuera > 0.2) return fuera;
+    let cerca = 9, dentro = false;
+    for (let i = 0, j = puntos.length - 1; i < puntos.length; j = i++) {
+      const [ax, ay] = puntos[i], [bx, by] = puntos[j];
+      const ex = bx - ax, ey = by - ay;
+      const t = max(0, min(1, ((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey || 1)));
+      cerca = min(cerca, hypot(x - ax - t * ex, y - ay - t * ey));
+      if (ay > y !== by > y && x < ax + ((y - ay) / ey) * ex) dentro = !dentro;
+    }
+    const d = max(dentro ? -cerca : cerca, or - hypot(x - ox, y - oy));
+    const s = abs(z) - f;
+    return hypot(max(d, 0), max(s, 0)) + min(max(d, s), 0);
+  };
+};
 // Gira una figura sobre el eje vertical para ponerla de cara a la cámara.
 const girada = (figura, ang) => (x, y, z) => figura(x * cos(ang) - z * sin(ang), y, x * sin(ang) + z * cos(ang));
 
 // Una composición por proyecto. Para añadir otra, basta con otra entrada.
 export const ESCENAS = {
-  1: [cilindro(0, 0.35, 0, 1.25, 0.35), esfera(0, 1.6, 0, 0.9), cilindro(-2, 0.75, 0.3, 0.26, 0.75)],
+  1: [girada(silueta([[-1.24, 0], [-1.13, 0.36], [-1, 0.7], [-0.86, 1.01], [-0.87, 1.34], [-0.79, 1.63], [-0.63, 1.85], [-0.6, 2.16], [-0.56, 2.43], [-0.49, 2.65], [-0.41, 2.73], [-0.32, 2.72], [-0.25, 2.63], [-0.18, 2.4], [-0.09, 2.19], [0.02, 2.01], [0.16, 2], [0.3, 1.96], [0.43, 1.91], [0.65, 1.87], [0.85, 1.83], [1.03, 1.79], [1.14, 1.73], [1.2, 1.65], [1.19, 1.56], [1.13, 1.51], [1.04, 1.49], [0.92, 1.5], [0.36, 1.35], [0.56, 1.3], [0.74, 1.24], [0.89, 1.2], [0.92, 1.13], [0.89, 1.08], [0.79, 1.04], [0.6, 1.02], [0.41, 0.98], [0.23, 0.89], [0.1, 0.73], [-0.01, 0.48], [-0.12, 0.14], [-0.15, 0]], [0.2, 1.74, 0.17], 0.13), 0.3)], // el perro de sombra de Ombra
   2: [girada(aro(0, 1.02, 0, 0.85, 0.2), 0.42), girada(capsula(0, 2.7, 0, 0.21, 0.18), 0.42)], // logo de Chiclin
   3: [girada(arco(1.2, 0.82, 0.24, 0.23, 0), 0.3)], // la «n» de Neural
   // El flujo de n8n, con sus proporciones: dos nodos en línea y una bifurcación a otros dos.
