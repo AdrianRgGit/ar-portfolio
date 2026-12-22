@@ -25,6 +25,12 @@ const tubo = (a, b, c, d, r) => (x, y, z) => {
 };
 // Sigue una línea quebrada: un tubo por cada par de puntos seguidos.
 const linea = (puntos, r) => puntos.slice(1).map(([c, d], i) => tubo(...puntos[i], c, d, r));
+// Arco en «n»: medio aro sobre dos patas rectas, con los pies en el suelo y con fondo.
+const arco = (c, R, r, f) => (x, y, z) => {
+  const d = y > c ? abs(hypot(x, y - c) - R) - r : max(abs(abs(x) - R) - r, -y);
+  const s = abs(z) - f;
+  return hypot(max(d, 0), max(s, 0)) + min(max(d, s), 0);
+};
 // Gira una figura sobre el eje vertical para ponerla de cara a la cámara.
 const girada = (figura, ang) => (x, y, z) => figura(x * cos(ang) - z * sin(ang), y, x * sin(ang) + z * cos(ang));
 
@@ -32,7 +38,7 @@ const girada = (figura, ang) => (x, y, z) => figura(x * cos(ang) - z * sin(ang),
 export const ESCENAS = {
   1: [cilindro(0, 0.35, 0, 1.25, 0.35), esfera(0, 1.6, 0, 0.9), cilindro(-2, 0.75, 0.3, 0.26, 0.75)],
   2: [girada(aro(0, 1.02, 0, 0.85, 0.2), 0.42), girada(capsula(0, 2.7, 0, 0.21, 0.18), 0.42)], // logo de Chiclin
-  3: [aro(-0.1, 1.15, 0, 0.85, 0.3), esfera(1.75, 0.42, 0.5, 0.42), caja(-1.8, 0.3, 0.2, 0.3, 0.3, 0.7)],
+  3: [girada(arco(1.35, 0.89, 0.26, 0.25), 0.3)], // la «n» de Neural
   // El flujo de n8n, con sus proporciones: dos nodos en línea y una bifurcación a otros dos.
   4: [
     aro(-1.91, 1.3, 0, 0.37, 0.13), ...linea([[-1.5, 1.3], [-1.09, 1.3]], 0.12),
