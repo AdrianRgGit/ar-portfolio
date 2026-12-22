@@ -18,7 +18,7 @@ const { lang, projects } = Astro.props;
 >
   {projects.map(({ id, data }, index) => (
     <li
-      class="group border-ink wide:shrink-0 wide:data-[open=true]:grow border-b"
+      class="group border-ink wide:shrink-0 flex flex-col wide:data-[open=true]:grow border-b"
       data-project
       data-id={id}
       data-open={index === 0 ? "true" : "false"}
@@ -44,7 +44,7 @@ const { lang, projects } = Astro.props;
       </button>
       <div
         id={`panel-${id}`}
-        class="wide:pb-4 short:pb-0 px-8 pb-2 [.js_[data-open=false]_&]:hidden"
+        class="wide:flex-1 wide:pt-3 wide:pb-4 short:pt-0 short:pb-0 flex flex-col px-8 pt-2 pb-2 [.js_[data-open=false]_&]:hidden"
       >
         <p class="wide:min-h-0 flex min-h-[2lh] flex-wrap content-start gap-x-2 font-mono text-xs">
           {data.technology.map((name) => (
@@ -53,7 +53,7 @@ const { lang, projects } = Astro.props;
         </p>
         <a
           href={pathFor(id as RouteKey, lang)}
-          class="inline-flex min-h-11 items-center font-bold underline underline-offset-4"
+          class="mt-auto inline-flex min-h-11 items-center self-end font-bold underline underline-offset-4"
         >
           {UI[lang].view}
           <span class="sr-only">: {data.title[lang]}</span>
