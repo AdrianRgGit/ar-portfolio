@@ -51,7 +51,7 @@ export const ESCENAS = {
 };
 
 // Hasta dónde llega la sombra en el suelo. La de la «n» es corta: entera, uniría sus patas.
-const SOMBRA = { 3: 0.45 };
+const SOMBRA = { 3: 1.2 };
 
 // Cámara ortográfica: 0.46 rad de inclinación y 0.5 rad de giro.
 const ce = cos(0.46), se = sin(0.46), cy = cos(0.5), sy = sin(0.5);
