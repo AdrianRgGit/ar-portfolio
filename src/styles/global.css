@@ -20,8 +20,6 @@
 
 @layer base {
   html {
-    /* Con o sin barra de desplazamiento, la cabecera queda en el mismo sitio. */
-    scrollbar-gutter: stable;
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -60,51 +58,13 @@
     display: none;
   }
 
-  /* Las filas cambian de alto sin deformarse. */
-  ::view-transition-old(*.row),
-  ::view-transition-new(*.row) {
-    height: 100%;
-    overflow: clip;
-    object-fit: none;
-    object-position: left top;
-  }
-
-  /* Entre proyectos, el título nuevo empuja al anterior dentro de su franja. */
-  ::view-transition-group(stage-title) {
-    overflow: clip;
-  }
-
-  ::view-transition-old(stage-title),
-  ::view-transition-new(stage-title) {
-    height: 100%;
-    animation-duration: 0.55s;
-    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
-    animation-fill-mode: both;
-    mix-blend-mode: normal;
-  }
-
-  ::view-transition-old(stage-title) {
-    animation-name: push-out;
-  }
-
-  ::view-transition-new(stage-title) {
-    animation-name: push-in;
-  }
-
-  /* Entre secciones la página entera empuja a la anterior; solo el menú se queda. */
-  html[data-push] main,
-  html[data-push] main * {
-    view-transition-name: none !important;
-  }
-
-  html[data-push="left"],
-  html[data-step="left"] {
+  /* Entre secciones y fichas la página entera empuja a la anterior; solo la cabecera se queda. */
+  html[data-push="left"] {
     --push-from: 100%;
     --push-to: -100%;
   }
 
-  html[data-push="right"],
-  html[data-step="right"] {
+  html[data-push="right"] {
     --push-from: -100%;
     --push-to: 100%;
   }

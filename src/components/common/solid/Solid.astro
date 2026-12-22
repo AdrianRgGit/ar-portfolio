@@ -3,19 +3,29 @@ import { dibujarSolido, type SolidId } from "@/lib/solidos/solidos.js";
 
 interface Props {
   id: SolidId;
-  /** Separación de la matriz: cuanto mayor, menos puntos y menos peso en el HTML. */
-  step?: number;
   class?: string;
 }
 
-const { id, step = 10, class: className } = Astro.props;
+const { id, class: className } = Astro.props;
 ---
 
+{/* meet: la composición no se recorta. Los puntos del suelo siguen fuera del viewBox. */}
 <svg
   viewBox="0 0 960 560"
-  preserveAspectRatio="xMidYMid slice"
+  preserveAspectRatio="xMidYMid meet"
   aria-hidden="true"
-  class:list={["block", className]}
+  class:list={["block overflow-visible", className]}
 >
-  <path d={dibujarSolido(id, undefined, step)} fill="currentColor"></path>
+  <defs>
+    <pattern id="solid-ground" width="10" height="10" patternUnits="userSpaceOnUse">
+      {/* El mismo punto que solidos.js pinta en el suelo iluminado. */}
+      <rect x="4.15" y="4.15" width="1.7" height="1.7" fill="currentColor"></rect>
+    </pattern>
+  </defs>
+  <path d={dibujarSolido(id)} fill="currentColor"></path>
+  <path
+    d="M-2000-2000H2960V2560H-2000Z M0 0V560H960V0Z"
+    fill="url(#solid-ground)"
+    fill-rule="evenodd"
+  ></path>
 </svg>

@@ -40,7 +40,7 @@ test("cada proyecto tiene dos frases o sus casos", () => {
 test("el contenido no tiene huecos entre corchetes y sus imágenes existen", () => {
   for (const file of readdirSync(dir)) {
     assert.doesNotMatch(readFileSync(`${dir}/${file}`, "utf8"), /\[[A-ZÁÉÍÓÚÑ ]{3,}\]/);
-    for (const image of [read(file).cover, ...(read(file).images ?? []).map((item) => item.src)])
+    for (const image of (read(file).images ?? []).map((item) => item.src))
       if (image) assert.ok(existsSync(`${dir}/${image}`), `${file}: ${image}`);
   }
 });

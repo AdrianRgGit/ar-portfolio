@@ -18,7 +18,8 @@ export function projectSchema<Image extends z.ZodType>(image: () => Image) {
       /** Para buscadores y enlaces compartidos cuando no hay summary. */
       description: localized.optional(),
       cases: z.array(localized).min(1).optional(),
-      cover: image().optional(),
+      /** Lo que se lee en el desplegable de la portada: frases muy cortas. */
+      highlights: z.array(localized).min(2).max(3),
       images: z
         .array(z.strictObject({ src: image(), alt: localized }))
         .max(3)

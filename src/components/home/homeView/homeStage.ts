@@ -34,32 +34,89 @@ export function initHomeStage() {
   };
 
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const band = document.querySelector<HTMLElement>("[data-stage-band]");
-  const root = document.documentElement;
-  let latest = 0;
+  const heading = title.closest("h2");
+  const timing = { duration: 550, easing: "cubic-bezier(0.7, 0, 0.2, 1)" };
+  let ghosts: Element[] = [];
+  let running: Animation[] = [];
 
-  // El título nuevo empuja al anterior: hacia delante en la lista entra por la derecha.
+  /** Deja una copia de lo que había para que lo nuevo la empuje fuera. */
+  const push = (element: HTMLElement | SVGSVGElement, ghost: Element, direction: number) => {
+    const width = element.parentElement?.clientWidth ?? 0;
+    ghost.setAttribute("aria-hidden", "true");
+    element.after(ghost);
+    ghosts.push(ghost);
+    // El recorte viaja con cada copia: el fondo de puntos de una no pisa a la otra.
+    const clipPath = "inset(0)";
+    const out = ghost.animate(
+      [
+        { translate: "0", clipPath },
+        { translate: `${-direction * width}px`, clipPath },
+      ],
+      timing,
+    );
+    out.onfinish = () => ghost.remove();
+    running.push(
+      out,
+      element.animate(
+        [
+          { translate: `${direction * width}px`, clipPath },
+          { translate: "0", clipPath },
+        ],
+        timing,
+      ),
+    );
+  };
+
   const change = (row: HTMLElement) => {
     const current = rows.findIndex((other) => other.dataset["open"] === "true");
     const next = rows.indexOf(row);
     if (next === current) return;
-    if (still.matches || !band || !document.startViewTransition) {
+    if (still.matches || !heading) {
       select(row);
       return;
     }
-    const turn = ++latest;
-    root.dataset["step"] = next > current ? "left" : "right";
-    band.style.viewTransitionName = "stage-title";
-    title.style.viewTransitionName = "none";
-    void document
-      .startViewTransition(() => select(row))
-      .finished.finally(() => {
-        // Con clics seguidos solo limpia la última transición.
-        if (turn !== latest) return;
-        delete root.dataset["step"];
-        band.style.viewTransitionName = "";
-        title.style.viewTransitionName = "";
-      });
+    // Con clics seguidos se parte de cero.
+    for (const animation of running) animation.cancel();
+    for (const ghost of ghosts) ghost.remove();
+    running = [];
+    ghosts = [];
+
+    const heights = rows.map((other) => other.getBoundingClientRect().height);
+    const oldSolid = svg.cloneNode(true) as SVGSVGElement;
+    const oldHeading = heading.cloneNode(true) as HTMLElement;
+    oldHeading.removeAttribute("aria-live");
+    oldHeading.querySelector("[data-stage-title]")?.removeAttribute("data-stage-title");
+    Object.assign(oldHeading.style, {
+      position: "absolute",
+      top: `${heading.offsetTop}px`,
+      left: `${heading.offsetLeft}px`,
+      width: `${heading.offsetWidth}px`,
+      height: `${heading.offsetHeight}px`,
+    });
+
+    select(row);
+
+    // Las filas cambian de alto de verdad: sus líneas bajan y suben con ellas.
+    rows.forEach((other, index) => {
+      const before = heights[index] ?? 0;
+      const after = other.getBoundingClientRect().height;
+      if (before === after) return;
+      const fixed = { flexGrow: 0, flexBasis: "auto", overflow: "hidden" };
+      running.push(
+        other.animate(
+          [
+            { ...fixed, height: `${before}px` },
+            { ...fixed, height: `${after}px` },
+          ],
+          timing,
+        ),
+      );
+    });
+
+    // Hacia delante en la lista, lo nuevo entra por la derecha.
+    const direction = next > current ? 1 : -1;
+    push(svg, oldSolid, direction);
+    push(heading, oldHeading, direction);
   };
 
   for (const row of rows) {

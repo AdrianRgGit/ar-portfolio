@@ -1,8 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
-import Solid from "@/components/common/solid/Solid.astro";
 import { UI } from "@/data/ui";
 import { pathFor, type Lang, type RouteKey } from "@/lib/i18n/routes";
 
@@ -14,13 +12,15 @@ interface Props {
 const { lang, projects } = Astro.props;
 ---
 
-<ul aria-label={UI[lang].projects}>
+<ul
+  aria-label={UI[lang].projects}
+  class="wide:flex wide:min-h-0 wide:flex-col wide:overflow-y-auto"
+>
   {projects.map(({ id, data }, index) => (
     <li
-      class="group border-ink border-b"
+      class="group border-ink wide:shrink-0 wide:data-[open=true]:grow border-b"
       data-project
       data-id={id}
-      style={`view-transition-name:row-${id};view-transition-class:row`}
       data-open={index === 0 ? "true" : "false"}
       data-solid={data.solid}
       data-title={data.title[lang]}
@@ -29,7 +29,7 @@ const { lang, projects } = Astro.props;
         type="button"
         aria-expanded="true"
         aria-controls={`panel-${id}`}
-        class="short:min-h-11 flex min-h-15 w-full cursor-pointer items-center gap-4 px-8 text-left focus-visible:-outline-offset-2"
+        class="wide:min-h-15 wide:short:min-h-11 flex min-h-11 w-full cursor-pointer items-center gap-4 px-8 text-left focus-visible:-outline-offset-2"
       >
         <span class="group-data-[open=true]:bg-accent flex size-8 shrink-0 items-center justify-center font-mono text-sm">
           {String(index + 1).padStart(2, "0")}
@@ -39,24 +39,26 @@ const { lang, projects } = Astro.props;
       </button>
       <div
         id={`panel-${id}`}
-        class="wide:block wide:pb-6 flex items-end gap-4 px-8 pb-2 [.js_[data-open=false]_&]:hidden"
+        class="wide:pb-4 short:pb-0 px-8 pb-2 [.js_[data-open=false]_&]:hidden"
       >
-        <div class="bg-slot wide:size-[min(21rem,calc(100dvh-28rem))] short:hidden wide:short:block size-24 shrink-0 overflow-hidden">
-          {data.cover ? (
-            <Image
-              src={data.cover}
-              alt=""
-              widths={[360, 720]}
-              sizes="(min-width: 60rem) 336px, 90vw"
-              class="size-full object-cover"
-            />
-          ) : (
-            <Solid id={data.solid} step={20} class="bg-paper size-full" />
-          )}
-        </div>
+        <ul class="wide:min-h-0 wide:text-base wide:short:text-sm min-h-[3lh] text-sm leading-snug">
+          {data.highlights.map((highlight) => (
+            <li class="flex gap-2">
+              <span aria-hidden="true" class="font-mono">
+                +
+              </span>
+              {highlight[lang]}
+            </li>
+          ))}
+        </ul>
+        <p class="wide:min-h-0 short:mt-1 mt-2 flex min-h-[2lh] flex-wrap content-start gap-x-2 font-mono text-xs">
+          {data.technology.map((name) => (
+            <span>[{name}]</span>
+          ))}
+        </p>
         <a
           href={pathFor(id as RouteKey, lang)}
-          class="mt-2 inline-flex min-h-11 items-center font-bold underline underline-offset-4"
+          class="inline-flex min-h-11 items-center font-bold underline underline-offset-4"
         >
           {UI[lang].view}
           <span class="sr-only">: {data.title[lang]}</span>
