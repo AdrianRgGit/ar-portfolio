@@ -42,14 +42,18 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
       <div class="detail:border-r border-ink min-w-0">
         <div class="detail:sticky detail:top-0 @container p-8">
           <h1
-            class="font-display text-[min(5rem,calc(100cqw/(var(--chars)*0.68)))] leading-none tracking-[-0.045em] whitespace-nowrap"
+            class="font-display w-fit [view-transition-name:title] text-[min(5rem,calc(100cqw/(var(--chars)*0.68)))] leading-none tracking-[-0.045em] whitespace-nowrap"
             style={`--chars:${title.length}`}
           >
             {title}
           </h1>
           <dl class="border-ink mt-12 border-t">
-            {facts.map(([label, value]) => (
-              <div class="border-ink grid grid-cols-[8rem_minmax(0,1fr)] gap-4 border-b py-4">
+            {facts.map(([label, value], index) => (
+              <div
+                data-reveal
+                style={`--i:${index}`}
+                class="border-ink grid grid-cols-[8rem_minmax(0,1fr)] gap-4 border-b py-4"
+              >
                 <dt class="font-bold">{label}</dt>
                 <dd class="font-mono text-sm">{value}</dd>
               </div>
@@ -58,14 +62,20 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
           {data.cases ? (
             <ol class="mt-10">
               {data.cases.map((item, index) => (
-                <li class="border-ink flex gap-4 border-b py-4 first:pt-0">
+                <li
+                  data-reveal
+                  style={`--i:${facts.length + index}`}
+                  class="border-ink flex gap-4 border-b py-4 first:pt-0"
+                >
                   <span class="font-mono text-sm">{String(index + 1).padStart(2, "0")}</span>
                   <p class="text-lg">{item[lang]}</p>
                 </li>
               ))}
             </ol>
           ) : (
-            <p class="mt-10 text-xl">{data.summary?.[lang]}</p>
+            <p data-reveal style={`--i:${facts.length}`} class="mt-10 text-xl">
+              {data.summary?.[lang]}
+            </p>
           )}
           <div class="mt-8 flex flex-wrap gap-x-8">
             <a href={pathFor("home", lang)} class={linkClass}>
@@ -80,7 +90,7 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
       <div class="border-ink detail:border-t-0 flex min-w-0 flex-col border-t">
         <div
           class:list={[
-            "bg-accent border-ink relative border-b",
+            "bg-accent border-ink relative border-b [view-transition-name:solid]",
             main ? "h-[clamp(20rem,40vw,36.25rem)]" : "min-h-[clamp(20rem,40vw,36.25rem)] grow",
           ]}
         >
@@ -89,6 +99,7 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
         {main && (
           <Image
             src={main.src}
+            data-reveal
             alt={main.alt[lang]}
             widths={[640, 1040, 1600]}
             sizes="(min-width: 65rem) calc(100vw - 27.5rem), 100vw"
@@ -100,6 +111,7 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
             {rest.map((image) => (
               <Image
                 src={image.src}
+                data-reveal
                 alt={image.alt[lang]}
                 widths={[360, 720, 1040]}
                 sizes="(min-width: 65rem) 35vw, 50vw"
@@ -112,3 +124,12 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
     </main>
   </div>
 </BaseLayout>
+
+<script is:inline define:vars={{ id }}>
+  // Al volver a la portada se abre el proyecto que se estaba viendo.
+  try {
+    sessionStorage.setItem("project", id);
+  } catch {
+    // Sin almacenamiento, la portada abre el primero.
+  }
+</script>

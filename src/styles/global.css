@@ -27,3 +27,56 @@
     outline-offset: 2px;
   }
 }
+
+/*
+ * Movimiento: transiciones de vista nativas y revelados por máscara, sin librerías.
+ * Todo queda fuera si se pide movimiento reducido.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.55s;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.4s;
+  }
+
+  /* Las filas cambian de alto sin deformarse. */
+  ::view-transition-old(*.row),
+  ::view-transition-new(*.row) {
+    height: 100%;
+    overflow: clip;
+    object-fit: none;
+    object-position: left top;
+  }
+
+  ::view-transition-old(stage-title) {
+    display: none;
+  }
+
+  ::view-transition-new(stage-title) {
+    animation: reveal 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  [data-reveal] {
+    animation: reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(0.12s + var(--i, 0) * 0.06s);
+  }
+
+  @keyframes reveal {
+    from {
+      clip-path: inset(0 0 100% 0);
+      translate: 0 0.75rem;
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+}

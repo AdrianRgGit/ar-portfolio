@@ -12,7 +12,7 @@ Construir el portfolio bilingüe de `intent/intent.md` según `intent/spec.md` (
 - Se reutiliza `referencia/solidos.js`, copiado sin cambios a `src/lib/solidos/` con `solidos.d.ts`. Sus riesgos se cubren fuera del archivo: ids tipados y `luz` acotada.
 - Del portfolio anterior (solo lectura) salen textos (`src/data/`) e imágenes (`public/media/`), nunca código.
 
-## 3. Orden del trabajo: 6 PR desde `dev`
+## 3. Orden del trabajo: 7 PR desde `dev`
 
 Cada PR sale de `origin/dev` actualizado, pasa `npm run check`, deja la documentación al día y la fusiona Adrián.
 
@@ -40,6 +40,9 @@ Metadatos, `hreflang`, Open Graph, sitemap y robots en `src/lib/seo/`; redirecci
 3. Comprar el dominio y asignarlo en Vercel.
 4. Proteger `main` y `dev` en GitHub, si no está hecho.
 5. Aprobar el paso de `dev` a `main`.
+
+### PR 7 · `feature/animaciones` (R17) · necesita 6
+Transiciones de vista nativas con sólido, título, cabecera y marca del menú compartidos, revelados por máscara y precarga de páginas. Sin librerías: se descartaron GSAP y el enrutador de cliente de Astro, que obliga a reiniciar los scripts en cada vista.
 
 ## 4. Trazabilidad requisito → PR
 | R1–R4 | R5–R7 | R8 | R9 | R10 | R11–R14 | R15 | R16 |
