@@ -16,7 +16,7 @@ const menu = [
 ] as const;
 ---
 
-<header class="border-ink flex flex-wrap items-center justify-between gap-x-6 border-b px-8 py-2 sm:min-h-18">
+<header class="[view-transition-name:site-header] border-ink flex flex-wrap items-center justify-between gap-x-6 border-b px-8 py-2 sm:min-h-18">
   <a href={pathFor("home", lang)} class="font-display flex min-h-11 items-center text-2xl">
     {FULL_NAME.split(" ")[0]}.
   </a>
@@ -31,7 +31,7 @@ const menu = [
           aria-current={route === item.key ? "page" : section === item.key ? "true" : undefined}
           class="group flex min-h-11 min-w-11 items-center gap-2 underline-offset-4 hover:underline"
         >
-          <span class="bg-accent hidden size-3 group-[[aria-current]]:block" />
+          <span class="bg-accent hidden size-3 [view-transition-name:menu-mark] group-[[aria-current]]:block" />
           {item.label}
         </a>
       ))}

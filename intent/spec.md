@@ -25,6 +25,7 @@
 - **R9. Cabecera:** nombre, `[VALENCIA]` con la hora de `Europe/Madrid`, menú y cambio de idioma. La hora se pinta solo en el navegador.
 - **R10. Español e inglés.** Español sin prefijo e inglés en `/en/`. Aceptación: el cambio lleva a la página equivalente y la compilación falla si falta una traducción.
 
+- **R17. Movimiento:** cambiar de vista o de proyecto es una transición continua (sólido, título, cabecera y marca del menú pasan de una vista a otra) y los datos se descubren con máscara, sin fundidos de bloques ni zoom. Con CSS y View Transitions nativas, sin librerías; donde no existan, la web carga como siempre. Aceptación: con movimiento reducido no hay ninguna animación.
 - **R16. Página 404** en los dos idiomas.
 
 ### No funcionales
@@ -113,4 +114,4 @@ Automatizaciones:
 
 ## 6. Fuera de este spec
 
-Lo que el intent deja fuera, y animaciones más allá del cambio de proyecto y la luz del sólido.
+Lo que el intent deja fuera, y animaciones más allá de las de R17 y la luz del sólido.

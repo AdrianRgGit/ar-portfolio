@@ -32,7 +32,10 @@ const contacts = [
     <Header lang={lang} route="about" />
     <main id="main-content" class="flex grow flex-col">
       <div class="border-ink @container border-b px-8 py-6">
-        <h1 class="font-display text-[min(21rem,23cqw)] leading-none tracking-[-0.03em] whitespace-nowrap">
+        <h1
+          data-reveal
+          class="font-display text-[min(21rem,23cqw)] leading-none tracking-[-0.03em] whitespace-nowrap"
+        >
           {FULL_NAME.split(" ")[0]}.
         </h1>
       </div>
@@ -40,6 +43,7 @@ const contacts = [
         <div class="bg-slot border-ink wide:border-r border-b min-[72.5rem]:border-b-0">
           <Image
             src={portrait}
+            data-reveal
             alt={copy.portraitAlt}
             widths={[480, 800, 1200]}
             sizes="(min-width: 60rem) 33vw, 100vw"
@@ -48,14 +52,20 @@ const contacts = [
           />
         </div>
         <div class="border-ink flex min-w-0 flex-col justify-between gap-12 p-8 min-[72.5rem]:border-r">
-          <p class="text-2xl font-bold">{copy.phrase}</p>
+          <p data-reveal style="--i:1" class="text-2xl font-bold">
+            {copy.phrase}
+          </p>
           <dl class="border-ink border-t">
             <div class="border-ink grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 border-b py-3">
               <dt class="font-bold">{copy.cityLabel}</dt>
               <dd class="font-mono text-sm">{copy.city}</dd>
             </div>
-            {contacts.map((contact) => (
-              <div class="border-ink grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 border-b">
+            {contacts.map((contact, index) => (
+              <div
+                data-reveal
+                style={`--i:${index + 2}`}
+                class="border-ink grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 border-b"
+              >
                 <dt class="font-bold">{contact.label}</dt>
                 <dd class="min-w-0 font-mono text-sm">
                   <a
@@ -82,7 +92,11 @@ const contacts = [
           class="border-ink wide:col-span-2 flex flex-col border-t min-[72.5rem]:col-span-1 min-[72.5rem]:border-t-0"
         >
           {copy.areas.map((area, index) => (
-            <li class="border-ink flex grow items-center gap-6 border-b px-8 py-6 last:border-b-0">
+            <li
+              data-reveal
+              style={`--i:${index + 2}`}
+              class="border-ink flex grow items-center gap-6 border-b px-8 py-6 last:border-b-0"
+            >
               <span class="font-mono text-sm">{String(index + 1).padStart(2, "0")}</span>
               <span class="text-2xl font-bold">{area}</span>
             </li>
