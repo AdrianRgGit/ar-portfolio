@@ -5,6 +5,10 @@
   "tag": { "es": "Procesos", "en": "Process" },
   "service": { "es": "Automatización de procesos", "en": "Process automation" },
   "technology": ["n8n", "Power Automate"],
+  "description": {
+    "es": "Automatizaciones con n8n y Power Automate: altas y bajas de alumnos, seguimiento de inscripciones y validación de archivos.",
+    "en": "Automations with n8n and Power Automate: student sign-ups and cancellations, registration follow-up and file validation."
+  },
   "cases": [
     {
       "es": "Altas y bajas automáticas en una escuela de cursos.",
