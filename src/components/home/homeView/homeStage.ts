@@ -136,6 +136,20 @@ export function initHomeStage() {
     if (leaving) slide(leaving, "0", `${-direction * 100}%`);
     if (entering) slide(entering, `${direction * 100}%`, "0");
 
+    // «Ver proyecto» espera a que se abra la fila y entra por la derecha, sin salir de su hueco.
+    const link = row.querySelector("a");
+    if (link) {
+      running.push(
+        link.animate(
+          [
+            { translate: "100%", clipPath: "inset(0 100% 0 0)" },
+            { translate: "0", clipPath: "inset(0)" },
+          ],
+          { ...timing, duration: 350, delay: timing.duration, fill: "backwards" },
+        ),
+      );
+    }
+
     repaint(oldSolid);
   };
 
