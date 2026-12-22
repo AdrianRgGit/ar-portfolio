@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { LANGS, ROUTES, alternatePath, pathFor } from "../src/lib/i18n/routes.ts";
+import { LANGS, ROUTES, alternatePath, pathFor, slugFor } from "../src/lib/i18n/routes.ts";
 
 test("español sin prefijo e inglés en /en/", () => {
   assert.equal(pathFor("home", "es"), "/");
@@ -20,4 +20,10 @@ test("cada ruta tiene los dos idiomas y ninguna se repite", () => {
 test("el cambio de idioma lleva a la página equivalente", () => {
   assert.equal(alternatePath("about", "es"), "/en/about/");
   assert.equal(alternatePath("about", "en"), "/sobre-mi/");
+});
+
+test("el segmento de cada proyecto sale de su ruta", () => {
+  assert.equal(slugFor("automations", "es"), "automatizaciones");
+  assert.equal(slugFor("automations", "en"), "automations");
+  assert.equal(slugFor("d-portfolio", "en"), "d-portfolio");
 });

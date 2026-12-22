@@ -1,0 +1,111 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+import Header from "@/components/common/header/Header.astro";
+import Solid from "@/components/common/solid/Solid.astro";
+import { mailtoHref } from "@/data/contact";
+import { FULL_NAME, UI } from "@/data/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { pathFor, type Lang, type RouteKey } from "@/lib/i18n/routes";
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<"projects">;
+}
+
+const { lang, project } = Astro.props;
+const { id, data } = project;
+const t = UI[lang];
+const title = data.title[lang];
+const [main, ...rest] = data.images;
+const facts = [
+  [t.client, data.client],
+  [t.year, data.year],
+  [t.service, data.service[lang]],
+  [t.technology, data.technology.join(", ")],
+].filter(([, value]) => value);
+const linkClass = "inline-flex min-h-11 items-center font-bold underline underline-offset-4";
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title.replace(/\.$/, "")} · ${FULL_NAME}`}
+  description={data.summary?.[lang] ?? data.cases?.[0]?.[lang] ?? t.description}
+>
+  <div class="flex min-h-dvh flex-col">
+    <Header lang={lang} route={id as RouteKey} />
+    <main id="main-content" class="detail:grid-cols-[27.5rem_minmax(0,1fr)] grid grow grid-cols-1">
+      <div class="detail:border-r border-ink min-w-0">
+        <div class="detail:sticky detail:top-0 @container p-8">
+          <h1
+            class="font-display text-[min(5rem,calc(100cqw/(var(--chars)*0.68)))] leading-none tracking-[-0.045em] whitespace-nowrap"
+            style={`--chars:${title.length}`}
+          >
+            {title}
+          </h1>
+          <dl class="border-ink mt-12 border-t">
+            {facts.map(([label, value]) => (
+              <div class="border-ink grid grid-cols-[8rem_minmax(0,1fr)] gap-4 border-b py-4">
+                <dt class="font-bold">{label}</dt>
+                <dd class="font-mono text-sm">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {data.cases ? (
+            <ol class="mt-10">
+              {data.cases.map((item, index) => (
+                <li class="border-ink flex gap-4 border-b py-4 first:pt-0">
+                  <span class="font-mono text-sm">{String(index + 1).padStart(2, "0")}</span>
+                  <p class="text-lg">{item[lang]}</p>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p class="mt-10 text-xl">{data.summary?.[lang]}</p>
+          )}
+          <div class="mt-8 flex flex-wrap gap-x-8">
+            <a href={pathFor("home", lang)} class={linkClass}>
+              {t.allWork}
+            </a>
+            <a href={mailtoHref(lang)} class={linkClass}>
+              {t.write}
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-ink detail:border-t-0 flex min-w-0 flex-col border-t">
+        <div
+          class:list={[
+            "bg-accent border-ink relative border-b",
+            main ? "h-[clamp(20rem,40vw,36.25rem)]" : "min-h-[clamp(20rem,40vw,36.25rem)] grow",
+          ]}
+        >
+          <Solid id={data.solid} class="absolute inset-0 size-full" />
+        </div>
+        {main && (
+          <Image
+            src={main.src}
+            alt={main.alt[lang]}
+            widths={[640, 1040, 1600]}
+            sizes="(min-width: 65rem) calc(100vw - 27.5rem), 100vw"
+            class="border-ink aspect-[16/10] w-full border-b object-cover"
+          />
+        )}
+        {rest.length > 0 && (
+          <div class="grid grid-cols-2">
+            {rest.map((image) => (
+              <Image
+                src={image.src}
+                alt={image.alt[lang]}
+                widths={[360, 720, 1040]}
+                sizes="(min-width: 65rem) 35vw, 50vw"
+                class="border-ink aspect-[4/5] w-full border-b object-cover odd:border-r"
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </main>
+  </div>
+</BaseLayout>

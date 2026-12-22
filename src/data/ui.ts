@@ -15,6 +15,11 @@ export const UI = {
     write: "Escríbeme",
     view: "Ver proyecto",
     projects: "Proyectos",
+    client: "Cliente",
+    year: "Año",
+    service: "Servicio",
+    technology: "Tecnología",
+    allWork: "Todos los trabajos",
   },
   en: {
     skip: "Skip to main content",
@@ -28,5 +33,10 @@ export const UI = {
     write: "Get in touch",
     view: "View project",
     projects: "Projects",
+    client: "Client",
+    year: "Year",
+    service: "Service",
+    technology: "Technology",
+    allWork: "All work",
   },
 } as const satisfies Record<Lang, Record<string, string>>;
