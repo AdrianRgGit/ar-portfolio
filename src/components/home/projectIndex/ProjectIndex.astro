@@ -27,7 +27,7 @@ const { lang, projects } = Astro.props;
         type="button"
         aria-expanded={index === 0 ? "true" : "false"}
         aria-controls={`panel-${id}`}
-        class="flex min-h-15 w-full cursor-pointer items-center gap-4 px-8 text-left"
+        class="flex min-h-15 w-full cursor-pointer items-center gap-4 px-8 text-left focus-visible:-outline-offset-2"
       >
         <span class="group-data-[open=true]:bg-accent flex size-8 shrink-0 items-center justify-center font-mono text-sm">
           {String(index + 1).padStart(2, "0")}
