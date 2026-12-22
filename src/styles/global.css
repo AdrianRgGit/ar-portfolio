@@ -16,6 +16,8 @@
 
 @layer base {
   html {
+    /* Con o sin barra de desplazamiento, la cabecera queda en el mismo sitio. */
+    scrollbar-gutter: stable;
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -45,6 +47,17 @@
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation-duration: 0.4s;
+  }
+
+  /* La cabecera no se anima: se ve siempre la de la página nueva, en su sitio. */
+  ::view-transition-group(site-header),
+  ::view-transition-new(site-header) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(site-header) {
+    display: none;
   }
 
   /* Las filas cambian de alto sin deformarse. */

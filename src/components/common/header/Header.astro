@@ -23,20 +23,24 @@ const menu = [
   <p class="font-mono text-sm sm:text-base">
     [VALENCIA]<span data-clock class="inline-block min-w-[10ch]"></span>
   </p>
-  <div class="flex w-full flex-wrap items-center gap-x-8 sm:w-auto">
-    <nav aria-label={t.mainNav} class="flex gap-6 font-bold">
+  <div class="flex w-full items-center sm:w-auto sm:gap-x-8">
+    <nav aria-label={t.mainNav} class="flex gap-3 font-bold sm:gap-6">
+      {/* Ancho fijo y hueco para la marca siempre: nada se desplaza entre vistas ni idiomas. */}
       {menu.map((item) => (
         <a
           href={pathFor(item.key, lang)}
           aria-current={route === item.key ? "page" : section === item.key ? "true" : undefined}
-          class="group flex min-h-11 min-w-11 items-center gap-2 underline-offset-4 hover:underline"
+          class:list={[
+            "group flex min-h-11 items-center gap-2 underline-offset-4 hover:underline",
+            item.key === "home" ? "w-24" : "w-14",
+          ]}
         >
-          <span class="bg-accent hidden size-3 [view-transition-name:menu-mark] group-[[aria-current]]:block" />
+          <span class="bg-accent invisible size-3 shrink-0 group-[[aria-current]]:visible group-[[aria-current]]:[view-transition-name:menu-mark]" />
           {item.label}
         </a>
       ))}
     </nav>
-    <nav aria-label={t.langNav} class="flex gap-1 font-mono text-sm">
+    <nav aria-label={t.langNav} class="ml-auto flex font-mono text-sm sm:ml-0 sm:gap-1">
       {LANGS.map((option) => (
         <a
           href={option === lang ? pathFor(route, lang) : alternatePath(route, lang)}
