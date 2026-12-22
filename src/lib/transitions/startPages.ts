@@ -25,6 +25,21 @@ const pushStep = (from: URL, to: URL) => {
   return position(to) - position(from);
 };
 
+/** Espera a las imágenes de la página que llega (como mucho 1,5 s) para que no aparezcan tarde. */
+const decodeImages = async (page: Document) => {
+  const images = [...page.querySelectorAll<HTMLImageElement>("main img")].map((image) => {
+    image.loading = "eager";
+    image.decoding = "sync";
+    const preload = new Image();
+    preload.sizes = image.sizes;
+    preload.srcset = image.srcset;
+    preload.src = image.getAttribute("src") ?? "";
+    // Si una falla, se navega igual.
+    return preload.decode().catch(() => undefined);
+  });
+  await Promise.race([Promise.all(images), new Promise((resolve) => setTimeout(resolve, 1500))]);
+};
+
 /**
  * Con el enrutador de cliente los scripts se ejecutan una sola vez: aquí se prepara
  * cada página antes de que se pinte.
@@ -39,6 +54,12 @@ export function startPages() {
     delete root.dataset["pushed"];
     // Antes de capturar la página actual, para que salga entera.
     if (push) root.dataset["push"] = push;
+
+    const load = event.loader;
+    event.loader = async () => {
+      await load();
+      await decodeImages(event.newDocument);
+    };
   });
 
   document.addEventListener("astro:before-swap", (event) => {
