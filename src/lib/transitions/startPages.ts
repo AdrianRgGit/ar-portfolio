@@ -27,7 +27,7 @@ const pushStep = (from: URL, to: URL) => {
   return position(to) - position(from);
 };
 
-/** De la portada a una ficha o al revés: el sólido y el título viajan. */
+/** De la portada a una ficha o al revés: el sólido se queda y la columna se releva. */
 const isTravel = (from: URL, to: URL) =>
   pushStep(from, to) === 0 &&
   paths("home-paths").includes(from.pathname) !== paths("home-paths").includes(to.pathname);
@@ -54,6 +54,7 @@ const decodeImages = async (page: Document) => {
 export function startPages() {
   let push: string | undefined;
   let travel = false;
+  let stage: number | undefined;
 
   document.addEventListener("astro:before-preparation", (event) => {
     const step = pushStep(event.from, event.to);
@@ -62,6 +63,8 @@ export function startPages() {
     delete root.dataset["pushed"];
     travel = isTravel(event.from, event.to);
     if (travel) root.dataset["travel"] = "";
+    // En una columna, la ficha copia el alto que tenía el sólido en la portada.
+    stage = document.querySelector("[data-stage]")?.clientHeight ?? stage;
     // Antes de capturar la página actual, para que salga entera.
     if (push) root.dataset["push"] = push;
 
@@ -76,8 +79,12 @@ export function startPages() {
     const root = event.newDocument.documentElement;
     root.classList.add("js");
     // Si la página llega empujando, o es la misma en otro idioma, viene entera: sin revelados.
-    if (push || event.newDocument.documentElement.lang !== document.documentElement.lang)
-      root.dataset["pushed"] = "";
+    if (stage) root.style.setProperty("--stage", `${stage}px`);
+    // El sólido llega con la luz que tenía: al abrir la ficha solo cambia el color.
+    const drawn = document.querySelector("[data-stage] path")?.getAttribute("d");
+    if (travel && drawn)
+      event.newDocument.querySelector("[data-solid-box] path")?.setAttribute("d", drawn);
+    if (push || travel || root.lang !== document.documentElement.lang) root.dataset["pushed"] = "";
     if (push) root.dataset["push"] = push;
     if (travel) root.dataset["travel"] = "";
     void event.viewTransition.finished.finally(() => {
