@@ -5,17 +5,20 @@ import "@fontsource/dm-mono/500.css";
 import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/700.css";
 
+import Seo from "@/components/common/seo/Seo.astro";
 import { UI } from "@/data/ui";
-import type { Lang } from "@/lib/i18n/routes";
+import type { Lang, RouteKey } from "@/lib/i18n/routes";
 import "@/styles/global.css";
 
 interface Props {
   lang: Lang;
   title: string;
   description?: string;
+  /** Sin ruta, la página no se indexa. */
+  route?: RouteKey;
 }
 
-const { lang, title, description = UI[lang].description } = Astro.props;
+const { lang, title, description = UI[lang].description, route } = Astro.props;
 ---
 
 <!doctype html>
@@ -23,8 +26,8 @@ const { lang, title, description = UI[lang].description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <Seo lang={lang} title={title} description={description} route={route} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
       document.documentElement.classList.add("js");
     </script>
