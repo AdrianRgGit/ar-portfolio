@@ -38,7 +38,7 @@ const girada = (figura, ang) => (x, y, z) => figura(x * cos(ang) - z * sin(ang),
 export const ESCENAS = {
   1: [cilindro(0, 0.35, 0, 1.25, 0.35), esfera(0, 1.6, 0, 0.9), cilindro(-2, 0.75, 0.3, 0.26, 0.75)],
   2: [girada(aro(0, 1.02, 0, 0.85, 0.2), 0.42), girada(capsula(0, 2.7, 0, 0.21, 0.18), 0.42)], // logo de Chiclin
-  3: [girada(arco(2.1, 0.78, 0.23, 0.22, 1), 0.5)], // la «n» de Neural, en el aire para que su sombra no la cierre
+  3: [girada(arco(1.2, 0.82, 0.24, 0.23, 0), 0.5)], // la «n» de Neural
   // El flujo de n8n, con sus proporciones: dos nodos en línea y una bifurcación a otros dos.
   4: [
     aro(-1.91, 1.3, 0, 0.37, 0.13), ...linea([[-1.5, 1.3], [-1.09, 1.3]], 0.12),
@@ -49,6 +49,9 @@ export const ESCENAS = {
     aro(1.42, 0.58, 0, 0.37, 0.13),
   ].map((figura) => girada(figura, 0.45)),
 };
+
+// Hasta dónde llega la sombra en el suelo. La de la «n» es corta: entera, uniría sus patas.
+const SOMBRA = { 3: 0.45 };
 
 // Cámara ortográfica: 0.46 rad de inclinación y 0.5 rad de giro.
 const ce = cos(0.46), se = sin(0.46), cy = cos(0.5), sy = sin(0.5);
@@ -95,7 +98,7 @@ export function dibujarSolido(id, luz = { x: -0.95, y: 0.95 }, paso = 10) {
   for (const [i, j, x, y, z, a, b, c, toca] of puntos) {
     const nl = a * L[0] + b * L[1] + c * L[2];
     let lit = 1;
-    if (nl > 0) for (let k = 0, t = 0.05; k < 26 && t < 5; k++) {
+    if (nl > 0) for (let k = 0, t = 0.05; k < 26 && t < (toca ? 5 : (SOMBRA[id] ?? 5)); k++) {
       const s = f(x + a * 0.02 + L[0] * t, y + b * 0.02 + L[1] * t, z + c * 0.02 + L[2] * t);
       if (s < 0.004) { lit = 0; break; }
       t += max(s, 0.03);
