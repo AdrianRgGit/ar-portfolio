@@ -20,8 +20,7 @@ const { lang, projects } = Astro.props;
       class="group border-ink border-b"
       data-project
       data-id={id}
-      data-reveal
-      style={`--i:${index};view-transition-name:row-${id};view-transition-class:row`}
+      style={`view-transition-name:row-${id};view-transition-class:row`}
       data-open={index === 0 ? "true" : "false"}
       data-solid={data.solid}
       data-title={data.title[lang]}

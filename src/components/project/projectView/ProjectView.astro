@@ -38,7 +38,11 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
 >
   <div class="flex min-h-dvh flex-col">
     <Header lang={lang} route={id as RouteKey} />
-    <main id="main-content" class="detail:grid-cols-[27.5rem_minmax(0,1fr)] grid grow grid-cols-1">
+    <main
+      id="main-content"
+      data-current-project={id}
+      class="detail:grid-cols-[27.5rem_minmax(0,1fr)] grid grow grid-cols-1"
+    >
       <div class="detail:border-r border-ink min-w-0">
         <div class="detail:sticky detail:top-0 @container p-8">
           <h1
@@ -124,12 +128,3 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
     </main>
   </div>
 </BaseLayout>
-
-<script is:inline define:vars={{ id }}>
-  // Al volver a la portada se abre el proyecto que se estaba viendo.
-  try {
-    sessionStorage.setItem("project", id);
-  } catch {
-    // Sin almacenamiento, la portada abre el primero.
-  }
-</script>

@@ -1,27 +1,18 @@
 ---
+import { ClientRouter } from "astro:transitions";
+
 import { LANGS, pathFor } from "@/lib/i18n/routes";
 
 // Bio está a la derecha de Trabajos en el menú: la página empuja hacia donde va la marca.
-const bioPaths = LANGS.map((lang) => pathFor("about", lang));
+const bioPaths = LANGS.map((lang) => pathFor("about", lang)).join(" ");
 ---
 
-{/* En línea y en la cabecera: tiene que escuchar antes del primer pintado. */}
-<script is:inline define:vars={{ bioPaths }}>
-  const position = (url) => (bioPaths.includes(new URL(url, location.href).pathname) ? 1 : 0);
+{/* Cambia de página sin recargar el documento: no hay parpadeo. */}
+<ClientRouter />
+<meta name="bio-paths" content={bioPaths} />
 
-  const push = (event, from, to) => {
-    if (!event.viewTransition || !from || !to) return;
-    const step = position(to) - position(from);
-    if (!step) return;
-    const root = document.documentElement;
-    root.dataset.push = step > 0 ? "left" : "right";
-    // La página que llega empujando ya viene entera: sin revelados encima.
-    root.dataset.pushed = "";
-    event.viewTransition.finished.finally(() => delete root.dataset.push);
-  };
+<script>
+  import { startPages } from "@/lib/transitions/startPages";
 
-  addEventListener("pageswap", (event) => push(event, location.href, event.activation?.entry?.url));
-  addEventListener("pagereveal", (event) =>
-    push(event, window.navigation?.activation?.from?.url ?? document.referrer, location.href),
-  );
+  startPages();
 </script>

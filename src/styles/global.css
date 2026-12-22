@@ -35,10 +35,6 @@
  * Todo queda fuera si se pide movimiento reducido.
  */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
   ::view-transition-group(*) {
     animation-duration: 0.55s;
     animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
