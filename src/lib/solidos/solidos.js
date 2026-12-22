@@ -50,9 +50,6 @@ export const ESCENAS = {
   ].map((figura) => girada(figura, 0.45)),
 };
 
-// Hasta dónde llega la sombra en el suelo. La de la «n» es corta: entera, uniría sus patas.
-const SOMBRA = { 3: 1.2 };
-
 // Cámara ortográfica: 0.46 rad de inclinación y 0.5 rad de giro.
 const ce = cos(0.46), se = sin(0.46), cy = cos(0.5), sy = sin(0.5);
 const R = [cy, 0, -sy], U = [-se * sy, ce, -se * cy], D = [-ce * sy, -se, -ce * cy];
@@ -98,7 +95,7 @@ export function dibujarSolido(id, luz = { x: -0.95, y: 0.95 }, paso = 10) {
   for (const [i, j, x, y, z, a, b, c, toca] of puntos) {
     const nl = a * L[0] + b * L[1] + c * L[2];
     let lit = 1;
-    if (nl > 0) for (let k = 0, t = 0.05; k < 26 && t < (toca ? 5 : (SOMBRA[id] ?? 5)); k++) {
+    if (nl > 0) for (let k = 0, t = 0.05; k < 26 && t < 5; k++) {
       const s = f(x + a * 0.02 + L[0] * t, y + b * 0.02 + L[1] * t, z + c * 0.02 + L[2] * t);
       if (s < 0.004) { lit = 0; break; }
       t += max(s, 0.03);
