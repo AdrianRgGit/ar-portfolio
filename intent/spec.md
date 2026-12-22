@@ -43,7 +43,7 @@
 
 - **Stack (D1):** Astro estático, TypeScript estricto, Tailwind 4, scripts nativos y Vercel. Sin React, GSAP ni adaptador. Next.js se descarta porque no hay backend ni zona privada.
 - **Contenido:** una colección de Astro con un archivo por proyecto (orden, sólido, rutas, textos es/en, imágenes) y esquema que valida la compilación.
-- **Sólidos:** `solidos.js` se copia sin cambios a `src/lib/`, con sus tipos aparte. La compilación genera el sólido inicial y el navegador calcula los demás al elegirlos, con un `requestAnimationFrame` pendiente como máximo.
+- **Sólidos:** `solidos.js` se copia a `src/lib/`, con sus tipos aparte, y solo cambian las composiciones (cada una sale de la marca de su proyecto). La compilación genera el sólido inicial y el navegador calcula los demás al elegirlos, con un `requestAnimationFrame` pendiente como máximo.
 - **Rutas:**
 
 | Español | Inglés |
