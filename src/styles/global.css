@@ -56,12 +56,76 @@
     object-position: left top;
   }
 
+  /* Entre proyectos, el título nuevo empuja al anterior dentro de su franja. */
+  ::view-transition-group(stage-title) {
+    overflow: clip;
+  }
+
+  ::view-transition-old(stage-title),
+  ::view-transition-new(stage-title) {
+    height: 100%;
+    animation-duration: 0.55s;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    animation-fill-mode: both;
+    mix-blend-mode: normal;
+  }
+
   ::view-transition-old(stage-title) {
-    display: none;
+    animation-name: push-out;
   }
 
   ::view-transition-new(stage-title) {
-    animation: reveal 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-name: push-in;
+  }
+
+  /* Entre secciones la página entera empuja a la anterior; solo el menú se queda. */
+  html[data-push] main,
+  html[data-push] main * {
+    view-transition-name: none !important;
+  }
+
+  html[data-push="left"],
+  html[data-step="left"] {
+    --push-from: 100%;
+    --push-to: -100%;
+  }
+
+  html[data-push="right"],
+  html[data-step="right"] {
+    --push-from: -100%;
+    --push-to: 100%;
+  }
+
+  html[data-push]::view-transition-old(root),
+  html[data-push]::view-transition-new(root) {
+    animation-duration: 0.55s;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    animation-fill-mode: both;
+    mix-blend-mode: normal;
+  }
+
+  html[data-push]::view-transition-old(root) {
+    animation-name: push-out;
+  }
+
+  html[data-push]::view-transition-new(root) {
+    animation-name: push-in;
+  }
+
+  @keyframes push-out {
+    to {
+      translate: var(--push-to);
+    }
+  }
+
+  @keyframes push-in {
+    from {
+      translate: var(--push-from);
+    }
+  }
+
+  html[data-pushed] [data-reveal] {
+    animation: none;
   }
 
   [data-reveal] {
