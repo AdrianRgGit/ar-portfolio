@@ -159,6 +159,56 @@ export function initHomeStage() {
     row.querySelector("button")?.addEventListener("click", () => change(row));
   }
 
+  // La rueda y el dedo pasan de proyecto, salvo que antes quede contenido por desplazar.
+  const main = document.querySelector<HTMLElement>("main");
+  const step = (direction: 1 | -1) => {
+    const current = rows.findIndex((row) => row.dataset["open"] === "true");
+    const next = rows[current + direction];
+    if (next) change(next);
+  };
+  const canScroll = (target: EventTarget | null, direction: 1 | -1) => {
+    let element = target instanceof Element ? target : null;
+    for (; element && element !== main?.parentElement; element = element.parentElement) {
+      const hidden = element.scrollHeight - element.clientHeight;
+      if (hidden <= 1 || !/auto|scroll/.test(getComputedStyle(element).overflowY)) continue;
+      if (direction > 0 ? element.scrollTop < hidden - 1 : element.scrollTop > 0) return true;
+    }
+    return false;
+  };
+
+  // Un gesto es un proyecto: la inercia del panel táctil no salta varios.
+  let last = 0;
+  let changed = 0;
+  main?.addEventListener(
+    "wheel",
+    (event) => {
+      const direction = event.deltaY > 0 ? 1 : -1;
+      if (event.ctrlKey || Math.abs(event.deltaY) < 4 || canScroll(event.target, direction)) return;
+      const now = event.timeStamp;
+      const fresh = now - last > 180 || (now - changed > 900 && Math.abs(event.deltaY) > 50);
+      last = now;
+      if (!fresh || now - changed < 600) return;
+      changed = now;
+      step(direction);
+    },
+    { passive: true },
+  );
+
+  let touch: number | undefined;
+  main?.addEventListener("touchstart", (event) => (touch = event.touches[0]?.clientY), {
+    passive: true,
+  });
+  main?.addEventListener(
+    "touchend",
+    (event) => {
+      const end = event.changedTouches[0]?.clientY;
+      if (touch === undefined || end === undefined || Math.abs(touch - end) < 50) return;
+      const direction = touch > end ? 1 : -1;
+      if (!canScroll(event.target, direction)) step(direction);
+    },
+    { passive: true },
+  );
+
   // Al volver de una ficha se abre el proyecto que se estaba viendo.
   let saved: string | null = null;
   try {
