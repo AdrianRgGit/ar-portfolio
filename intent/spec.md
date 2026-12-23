@@ -21,7 +21,7 @@
 
 ### Bio y navegación
 
-- **R8. Bio:** retrato, una frase, ciudad, contacto (correo, LinkedIn y GitHub) y tres áreas (D6).
+- **R8. Bio:** retrato (solo la cara, en semitono con la trama de los sólidos), una frase, ciudad, contacto (correo, LinkedIn y GitHub) y tres áreas (D6).
 - **R9. Cabecera:** logo AR (también es el favicon y va en la imagen para compartir), `[VALENCIA]` con la hora de `Europe/Madrid`, menú y cambio de idioma. La hora se pinta solo en el navegador.
 - **R10. Español e inglés.** Español sin prefijo e inglés en `/en/`. Aceptación: el cambio lleva a la página equivalente y la compilación falla si falta una traducción.
 

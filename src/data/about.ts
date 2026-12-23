@@ -5,7 +5,7 @@ export const ABOUT = {
     phrase:
       "Me gusta coger una idea, entender para quién es y convertirla en algo que la gente use.",
     city: "Valencia, España",
-    portraitAlt: "Adrián Ramírez, con los brazos cruzados y una camiseta verde.",
+    portraitAlt: "Retrato de Adrián Ramírez en semitono.",
     emailLabel: "Correo",
     cityLabel: "Ciudad",
     areasLabel: "Áreas",
@@ -15,7 +15,7 @@ export const ABOUT = {
     phrase:
       "I like taking an idea, understanding who it is for and turning it into something people use.",
     city: "Valencia, Spain",
-    portraitAlt: "Adrián Ramírez in a green shirt, with his arms crossed.",
+    portraitAlt: "Halftone portrait of Adrián Ramírez.",
     emailLabel: "Email",
     cityLabel: "City",
     areasLabel: "Areas",
