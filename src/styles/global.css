@@ -85,7 +85,6 @@
   a:hover .link-dots,
   a:focus-visible .link-dots {
     --dots: var(--color-ink);
-    --tint: rgb(19 20 18 / 0.1);
     --line: transparent;
   }
 }
@@ -233,17 +232,19 @@
   .link-dots {
     transition:
       --dots 0.4s ease,
-      --tint 0.4s ease,
       --line 0.4s ease;
   }
 
-  /* La trama entra primero y a mitad del fundido el fondo se oscurece. */
+  /* El fondo se oscurece a mitad del fundido y se queda claro. */
   a:hover .link-dots,
   a:focus-visible .link-dots {
-    transition:
-      --dots 0.4s ease,
-      --line 0.4s ease,
-      --tint 0.35s ease 0.25s;
+    animation: link-tint 0.6s ease-in-out;
+  }
+
+  @keyframes link-tint {
+    50% {
+      --tint: rgb(19 20 18 / 0.16);
+    }
   }
 
   html[data-pushed] [data-reveal] {
