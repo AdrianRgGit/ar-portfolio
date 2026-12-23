@@ -159,7 +159,7 @@
     animation-name: enter-left;
   }
 
-  /* En una columna, el título de la portada se hunde en su hueco y vuelve a salir de él. */
+  /* El título de la portada se hunde en su hueco y vuelve a salir de él. */
   ::view-transition-group(stage-title) {
     overflow: clip;
   }
