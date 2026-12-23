@@ -60,9 +60,9 @@ export function startPages() {
     const step = pushStep(event.from, event.to);
     push = step === 0 ? undefined : step > 0 ? "left" : "right";
     const root = document.documentElement;
-    delete root.dataset["pushed"];
     travel = isTravel(event.from, event.to);
     if (travel) root.dataset["travel"] = "";
+    root.dataset["to"] = paths("home-paths").includes(event.to.pathname) ? "home" : "project";
     // En una columna, la ficha copia el alto que tenía el sólido en la portada.
     stage = document.querySelector("[data-stage]")?.clientHeight ?? stage;
     // Antes de capturar la página actual, para que salga entera.
@@ -87,6 +87,7 @@ export function startPages() {
     if (push || travel || root.lang !== document.documentElement.lang) root.dataset["pushed"] = "";
     if (push) root.dataset["push"] = push;
     if (travel) root.dataset["travel"] = "";
+    root.dataset["to"] = document.documentElement.dataset["to"] ?? "";
     void event.viewTransition.finished.finally(() => {
       delete document.documentElement.dataset["push"];
       delete document.documentElement.dataset["travel"];
