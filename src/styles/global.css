@@ -179,22 +179,25 @@
     }
   }
 
-  /* Mientras se señala un enlace, sus letras se ven en la trama de cuadrados. */
+  /* Mientras se señala un enlace, sus letras se ven en una trama fina de cuadrados. La primera
+     capa deja los huecos a media tinta para que la palabra se siga leyendo. */
   a:hover,
   a:focus-visible {
-    --cell: max(4px, 0.25em);
     mask-image:
-      linear-gradient(90deg, #000 var(--dot), #0000 0), linear-gradient(#000 var(--dot), #0000 0);
-    mask-size: var(--cell) var(--cell);
-    mask-composite: intersect;
+      linear-gradient(#0009, #0009), linear-gradient(90deg, #000 var(--dot), #0000 0),
+      linear-gradient(#000 var(--dot), #0000 0);
+    mask-size:
+      auto,
+      3px 3px,
+      3px 3px;
+    mask-composite: add, intersect, add;
     mask-clip: no-clip;
-    -webkit-text-stroke: 0.08em;
     animation: halftone 0.2s ease-out forwards;
   }
 
   @keyframes halftone {
     to {
-      --dot: 78%;
+      --dot: 67%;
     }
   }
 
