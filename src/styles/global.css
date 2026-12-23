@@ -115,20 +115,51 @@
     animation: none;
   }
 
-  /* La lista y los detalles se relevan por la izquierda: primero sale uno y luego entra el otro. */
+  /* La columna y la franja bajo el sólido se relevan: lo nuevo entra pegado a lo que sale, sin
+     hueco ni solape, y nada se borra antes de salir. */
+  ::view-transition-group(index),
+  ::view-transition-group(details),
+  ::view-transition-group(below) {
+    overflow: clip;
+  }
+
+  /* La franja cambia de alto al instante; solo se mueve lo que lleva dentro. */
+  ::view-transition-group(below) {
+    animation: none;
+  }
+
   html[data-travel]::view-transition-old(index),
-  html[data-travel]::view-transition-old(details) {
-    animation: leave-left 0.35s cubic-bezier(0.7, 0, 0.2, 1) both;
-    mix-blend-mode: normal;
-  }
-
+  html[data-travel]::view-transition-old(details),
+  html[data-travel]::view-transition-old(below),
   html[data-travel]::view-transition-new(index),
-  html[data-travel]::view-transition-new(details) {
-    animation: enter-left 0.4s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  html[data-travel]::view-transition-new(details),
+  html[data-travel]::view-transition-new(below) {
+    animation: 0.6s cubic-bezier(0.7, 0, 0.2, 1) both;
     mix-blend-mode: normal;
   }
 
-  /* El título de la portada se hunde en su hueco y vuelve a salir de él. */
+  /* Hacia la ficha, todo avanza hacia la izquierda; de vuelta, hacia la derecha. */
+  html[data-travel][data-to="project"]::view-transition-old(index),
+  html[data-travel][data-to="project"]::view-transition-old(below) {
+    animation-name: leave-left;
+  }
+
+  html[data-travel][data-to="project"]::view-transition-new(details),
+  html[data-travel][data-to="project"]::view-transition-new(below) {
+    animation-name: enter-right;
+  }
+
+  html[data-travel][data-to="home"]::view-transition-old(details),
+  html[data-travel][data-to="home"]::view-transition-old(below) {
+    animation-name: leave-right;
+  }
+
+  html[data-travel][data-to="home"]::view-transition-new(index),
+  html[data-travel][data-to="home"]::view-transition-new(below) {
+    animation-name: enter-left;
+  }
+
+  /* En una columna, el título de la portada se hunde en su hueco y vuelve a salir de él. */
   ::view-transition-group(stage-title) {
     overflow: clip;
   }
@@ -147,9 +178,21 @@
     }
   }
 
+  @keyframes leave-right {
+    to {
+      translate: 100%;
+    }
+  }
+
   @keyframes enter-left {
     from {
       translate: -100%;
+    }
+  }
+
+  @keyframes enter-right {
+    from {
+      translate: 100%;
     }
   }
 
