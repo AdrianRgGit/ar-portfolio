@@ -18,6 +18,19 @@
   --font-mono: "DM Mono", ui-monospace, monospace;
 }
 
+/* Tinta de la trama que sale detrás de un enlace y de su subrayado; se funden al señalarlo. */
+@property --dots {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --line {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
 @layer base {
   html {
     background-color: var(--color-paper);
@@ -29,6 +42,41 @@
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
+  }
+}
+
+/*
+ * Enlaces en semitono: el subrayado es una fila de cuadrados y, al señalarlos, se funde mientras
+ * aparece una trama detrás de las palabras. Va en un span dentro del enlace.
+ */
+@layer components {
+  .link-dots {
+    margin: -0.15em -0.35em -0.45em;
+    padding: 0.15em 0.35em 0.45em;
+    box-decoration-break: clone;
+    background-image:
+      conic-gradient(from 90deg at 1px 1px, #0000 50%, var(--dots) 0 75%, #0000 0),
+      repeating-linear-gradient(90deg, var(--line) 0 2px, #0000 0 5px);
+    background-size:
+      3px 3px,
+      100% 2px;
+    background-position:
+      0 0,
+      0 calc(100% + 5px);
+    background-repeat: repeat, no-repeat;
+    background-origin: border-box, content-box;
+    background-clip: border-box;
+  }
+
+  .link-line,
+  a[aria-current] .link-line-current {
+    --line: var(--color-ink);
+  }
+
+  a:hover .link-dots,
+  a:focus-visible .link-dots {
+    --dots: var(--color-ink);
+    --line: transparent;
   }
 }
 
@@ -170,6 +218,12 @@
     from {
       translate: var(--push-from);
     }
+  }
+
+  .link-dots {
+    transition:
+      --dots 0.4s ease,
+      --line 0.4s ease;
   }
 
   html[data-pushed] [data-reveal] {

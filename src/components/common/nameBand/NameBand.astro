@@ -18,10 +18,7 @@ const t = UI[lang];
   <Name class="font-bold">
     {FULL_NAME}. <span class="font-medium">{t.role}.</span>
   </Name>
-  <a
-    href={mailtoHref(lang)}
-    class="inline-flex min-h-11 items-center font-bold underline underline-offset-4"
-  >
-    {t.write}
+  <a href={mailtoHref(lang)} class="inline-flex min-h-11 items-center font-bold">
+    <span class="link-dots link-line">{t.write}</span>
   </a>
 </div>

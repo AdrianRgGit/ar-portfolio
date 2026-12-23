@@ -63,18 +63,17 @@ const contacts = [
               >
                 <dt class="font-bold">{contact.label}</dt>
                 <dd class="min-w-0 font-mono text-sm">
-                  <a
-                    href={contact.href}
-                    class="flex min-h-11 items-center wrap-anywhere underline underline-offset-4"
-                  >
+                  <a href={contact.href} class="flex min-h-11 items-center wrap-anywhere">
                     {/* El correo solo se parte por la arroba. */}
                     <span>
-                      {contact.text[0]}
-                      {contact.text[1] && (
-                        <>
-                          <wbr />@{contact.text[1]}
-                        </>
-                      )}
+                      <span class="link-dots link-line">
+                        {contact.text[0]}
+                        {contact.text[1] && (
+                          <>
+                            <wbr />@{contact.text[1]}
+                          </>
+                        )}
+                      </span>
                     </span>
                   </a>
                 </dd>

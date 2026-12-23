@@ -26,7 +26,7 @@ const facts = [
   [t.service, data.service[lang]],
   [t.technology, data.technology.join(", ")],
 ].filter(([, value]) => value);
-const linkClass = "inline-flex min-h-11 items-center font-bold underline underline-offset-4";
+const linkClass = "inline-flex min-h-11 items-center font-bold";
 ---
 
 <BaseLayout
@@ -90,10 +90,10 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
             )}
             <div class="wide:mt-6 short:mt-0 mt-2 flex flex-wrap gap-x-8">
               <a href={pathFor("home", lang)} class={linkClass}>
-                {t.allWork}
+                <span class="link-dots link-line">{t.allWork}</span>
               </a>
               <a href={mailtoHref(lang)} class={linkClass}>
-                {t.write}
+                <span class="link-dots link-line">{t.write}</span>
               </a>
             </div>
           </div>

@@ -2,7 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { pathFor } from "@/lib/i18n/routes";
 
-const linkClass = "inline-flex min-h-11 items-center font-bold underline underline-offset-4";
+const linkClass = "inline-flex min-h-11 items-center font-bold";
 ---
 
 <BaseLayout lang="es" title="404 · Adrián Ramírez">
@@ -11,13 +11,13 @@ const linkClass = "inline-flex min-h-11 items-center font-bold underline underli
     <div class="border-ink border-t pt-4">
       <p class="text-xl">Esta página no existe.</p>
       <a href={pathFor("home", "es")} class={linkClass}>
-        Todos los trabajos
+        <span class="link-dots link-line">Todos los trabajos</span>
       </a>
     </div>
     <div class="border-ink border-t pt-4" lang="en">
       <p class="text-xl">This page does not exist.</p>
       <a href={pathFor("home", "en")} class={linkClass}>
-        All work
+        <span class="link-dots link-line">All work</span>
       </a>
     </div>
   </main>
