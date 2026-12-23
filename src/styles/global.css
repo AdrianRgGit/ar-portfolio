@@ -25,6 +25,12 @@
   initial-value: transparent;
 }
 
+@property --tint {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
 @property --line {
   syntax: "<color>";
   inherits: false;
@@ -56,15 +62,18 @@
     box-decoration-break: clone;
     background-image:
       conic-gradient(from 90deg at 1px 1px, #0000 50%, var(--dots) 0 75%, #0000 0),
-      repeating-linear-gradient(90deg, var(--line) 0 2px, #0000 0 5px);
+      repeating-linear-gradient(90deg, var(--line) 0 2px, #0000 0 5px),
+      linear-gradient(var(--tint), var(--tint));
     background-size:
       3px 3px,
-      100% 2px;
+      100% 2px,
+      auto;
     background-position:
       0 0,
-      0 calc(100% + 5px);
-    background-repeat: repeat, no-repeat;
-    background-origin: border-box, content-box;
+      0 calc(100% + 5px),
+      0 0;
+    background-repeat: repeat, no-repeat, repeat;
+    background-origin: border-box, content-box, border-box;
     background-clip: border-box;
   }
 
@@ -76,6 +85,7 @@
   a:hover .link-dots,
   a:focus-visible .link-dots {
     --dots: var(--color-ink);
+    --tint: rgb(19 20 18 / 0.1);
     --line: transparent;
   }
 }
@@ -223,6 +233,7 @@
   .link-dots {
     transition:
       --dots 0.4s ease,
+      --tint 0.4s ease,
       --line 0.4s ease;
   }
 
