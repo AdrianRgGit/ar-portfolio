@@ -18,6 +18,13 @@
   --font-mono: "DM Mono", ui-monospace, monospace;
 }
 
+/* Lado visible de cada cuadro de la trama de los enlaces. */
+@property --dot {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
 @layer base {
   html {
     background-color: var(--color-paper);
@@ -169,6 +176,25 @@
   @keyframes push-in {
     from {
       translate: var(--push-from);
+    }
+  }
+
+  /* Al señalar un enlace sus letras se deshacen en la trama de cuadrados y vuelven. */
+  a:hover,
+  a:focus-visible {
+    --cell: max(3px, 0.22em);
+    mask-image:
+      linear-gradient(90deg, #000 var(--dot), #0000 0), linear-gradient(#000 var(--dot), #0000 0);
+    mask-size: var(--cell) var(--cell);
+    mask-composite: intersect;
+    mask-clip: no-clip;
+    animation: halftone 0.55s ease-in-out;
+  }
+
+  @keyframes halftone {
+    40%,
+    55% {
+      --dot: 45%;
     }
   }
 
