@@ -23,7 +23,9 @@ const menu = [
     aria-label={FULL_NAME}
     class="flex min-h-11 min-w-11 items-center"
   >
-    <Logo class="h-7 w-auto" />
+    <span class="link-dots">
+      <Logo class="h-7 w-auto" />
+    </span>
   </a>
   <p class="font-mono text-sm sm:text-base">
     [VALENCIA]<span data-clock class="inline-block min-w-[10ch]"></span>
@@ -36,12 +38,12 @@ const menu = [
           href={pathFor(item.key, lang)}
           aria-current={route === item.key ? "page" : section === item.key ? "true" : undefined}
           class:list={[
-            "group flex min-h-11 items-center gap-2 underline-offset-4 hover:underline",
+            "group flex min-h-11 items-center gap-2",
             item.key === "home" ? "w-24" : "w-14",
           ]}
         >
           <span class="bg-accent invisible size-3 shrink-0 group-[[aria-current]]:visible group-[[aria-current]]:[view-transition-name:menu-mark]" />
-          {item.label}
+          <span class="link-dots link-line-hover">{item.label}</span>
         </a>
       ))}
     </nav>
@@ -52,9 +54,9 @@ const menu = [
           hreflang={option}
           lang={option}
           aria-current={option === lang ? "true" : undefined}
-          class="flex min-h-11 min-w-11 items-center justify-center uppercase underline-offset-4 aria-current:underline"
+          class="flex min-h-11 min-w-11 items-center justify-center uppercase"
         >
-          {option}
+          <span class="link-dots link-line-current">{option}</span>
         </a>
       ))}
     </nav>

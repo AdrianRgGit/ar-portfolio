@@ -18,18 +18,11 @@
   --font-mono: "DM Mono", ui-monospace, monospace;
 }
 
-/* Lado visible de cada cuadro de la trama de los enlaces. */
-@property --dot {
-  syntax: "<percentage>";
+/* Lado de cada cuadro de la trama que sale detrás de un enlace. */
+@property --s {
+  syntax: "<length>";
   inherits: false;
-  initial-value: 100%;
-}
-
-/* Tinta que queda en los huecos de esa trama. */
-@property --gap {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
+  initial-value: 0px;
 }
 
 @layer base {
@@ -43,6 +36,46 @@
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
+  }
+}
+
+/*
+ * Enlaces en semitono: al señalarlos sale una trama de cuadrados detrás de las palabras, y el
+ * subrayado son dos filas de cuadrados. Va en un span dentro del enlace.
+ */
+@layer components {
+  .link-dots {
+    --line: transparent;
+    margin: -0.15em -0.35em -0.45em;
+    padding: 0.15em 0.35em 0.45em;
+    box-decoration-break: clone;
+    background-image:
+      conic-gradient(from 90deg at var(--s) var(--s), #0000 50%, currentColor 0 75%, #0000 0),
+      repeating-linear-gradient(90deg, var(--line) 0 3px, #0000 0 4px),
+      repeating-linear-gradient(90deg, #0000 0 1px, var(--line) 0 2px, #0000 0 4px);
+    background-size:
+      3px 3px,
+      100% 3px,
+      100% 1px;
+    background-position:
+      0 0,
+      0 calc(100% + 4px),
+      0 calc(100% + 6px);
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-origin: border-box, content-box, content-box;
+    background-clip: border-box;
+  }
+
+  .link-line,
+  a:hover .link-line-hover,
+  a:focus-visible .link-line-hover,
+  a[aria-current] .link-line-current {
+    --line: currentColor;
+  }
+
+  a:hover .link-dots,
+  a:focus-visible .link-dots {
+    --s: 1px;
   }
 }
 
@@ -186,31 +219,41 @@
     }
   }
 
-  /* Al señalar un enlace sus letras se deshacen en cuadrados y se recomponen; mientras se señala
-     queda la trama, con los huecos a media tinta para que la palabra se siga leyendo. */
-  a:hover,
-  a:focus-visible {
-    mask-image:
-      linear-gradient(rgb(0 0 0 / var(--gap)), rgb(0 0 0 / var(--gap))),
-      linear-gradient(90deg, #000 var(--dot), #0000 0), linear-gradient(#000 var(--dot), #0000 0);
-    mask-size:
-      auto,
-      4px 4px,
-      4px 4px;
-    mask-composite: add, intersect, add;
-    mask-clip: no-clip;
-    animation: halftone 0.6s ease-in-out forwards;
+  /* Los cuadros crecen de golpe, se asientan y no dejan de correr mientras se señala el enlace. */
+  a:hover .link-dots,
+  a:focus-visible .link-dots {
+    background-size:
+      3px 3px,
+      calc(100% + 4px) 3px,
+      calc(100% + 4px) 1px;
+    animation:
+      link-grow 0.55s ease-out,
+      link-march 0.6s linear infinite;
   }
 
-  @keyframes halftone {
-    40% {
-      --dot: 40%;
-      --gap: 0;
+  @keyframes link-grow {
+    0% {
+      --s: 0px;
+    }
+
+    55% {
+      --s: 2.2px;
+    }
+  }
+
+  @keyframes link-march {
+    from {
+      background-position:
+        0 0,
+        -4px calc(100% + 4px),
+        -4px calc(100% + 6px);
     }
 
     to {
-      --dot: 75%;
-      --gap: 0.45;
+      background-position:
+        3px 3px,
+        0 calc(100% + 4px),
+        0 calc(100% + 6px);
     }
   }
 
