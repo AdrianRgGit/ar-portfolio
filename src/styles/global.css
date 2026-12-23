@@ -115,17 +115,16 @@
     animation: none;
   }
 
-  /* La lista y los detalles se relevan sin hueco: lo nuevo entra por la izquierda tapando lo que
-     había, que se queda quieto debajo. */
+  /* La lista y los detalles se relevan por la izquierda: primero sale uno y luego entra el otro. */
   html[data-travel]::view-transition-old(index),
   html[data-travel]::view-transition-old(details) {
-    animation: none;
+    animation: leave-left 0.35s cubic-bezier(0.7, 0, 0.2, 1) both;
     mix-blend-mode: normal;
   }
 
   html[data-travel]::view-transition-new(index),
   html[data-travel]::view-transition-new(details) {
-    animation: enter-left 0.45s cubic-bezier(0.7, 0, 0.2, 1) both;
+    animation: enter-left 0.4s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     mix-blend-mode: normal;
   }
 
@@ -139,7 +138,13 @@
   }
 
   html[data-travel]::view-transition-new(stage-title) {
-    animation: enter-down 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: enter-down 0.4s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes leave-left {
+    to {
+      translate: -100%;
+    }
   }
 
   @keyframes enter-left {
