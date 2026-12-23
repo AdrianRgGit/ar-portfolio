@@ -237,6 +237,15 @@
       --line 0.4s ease;
   }
 
+  /* La trama entra primero y a mitad del fundido el fondo se oscurece. */
+  a:hover .link-dots,
+  a:focus-visible .link-dots {
+    transition:
+      --dots 0.4s ease,
+      --line 0.4s ease,
+      --tint 0.35s ease 0.25s;
+  }
+
   html[data-pushed] [data-reveal] {
     animation: none;
   }
