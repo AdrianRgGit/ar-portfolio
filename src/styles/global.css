@@ -115,61 +115,59 @@
     animation: none;
   }
 
-  /* La columna y la franja bajo el sólido se relevan: lo nuevo entra pegado a lo que sale, sin
-     hueco ni solape, y nada se borra antes de salir. */
+  /* La columna se releva: lo nuevo entra pegado a lo que sale, sin hueco ni solape. */
   ::view-transition-group(index),
   ::view-transition-group(details),
-  ::view-transition-group(below) {
+  ::view-transition-group(band) {
     overflow: clip;
-  }
-
-  /* La franja cambia de alto al instante; solo se mueve lo que lleva dentro. */
-  ::view-transition-group(below) {
-    animation: none;
   }
 
   html[data-travel]::view-transition-old(index),
   html[data-travel]::view-transition-old(details),
-  html[data-travel]::view-transition-old(below),
+  html[data-travel]::view-transition-old(band),
   html[data-travel]::view-transition-new(index),
   html[data-travel]::view-transition-new(details),
-  html[data-travel]::view-transition-new(below) {
+  html[data-travel]::view-transition-new(band) {
     animation: 0.6s cubic-bezier(0.7, 0, 0.2, 1) both;
     mix-blend-mode: normal;
   }
 
-  /* Hacia la ficha, todo avanza hacia la izquierda; de vuelta, hacia la derecha. */
-  html[data-travel][data-to="project"]::view-transition-old(index),
-  html[data-travel][data-to="project"]::view-transition-old(below) {
+  /* Hacia la ficha, la columna avanza hacia la izquierda; de vuelta, hacia la derecha. */
+  html[data-travel][data-to="project"]::view-transition-old(index) {
     animation-name: leave-left;
   }
 
-  html[data-travel][data-to="project"]::view-transition-new(details),
-  html[data-travel][data-to="project"]::view-transition-new(below) {
+  html[data-travel][data-to="project"]::view-transition-new(details) {
     animation-name: enter-right;
   }
 
-  html[data-travel][data-to="home"]::view-transition-old(details),
-  html[data-travel][data-to="home"]::view-transition-old(below) {
+  html[data-travel][data-to="home"]::view-transition-old(details) {
     animation-name: leave-right;
   }
 
-  html[data-travel][data-to="home"]::view-transition-new(index),
-  html[data-travel][data-to="home"]::view-transition-new(below) {
+  html[data-travel][data-to="home"]::view-transition-new(index) {
     animation-name: enter-left;
   }
 
-  /* El título de la portada se hunde en su hueco y vuelve a salir de él. */
-  ::view-transition-group(stage-title) {
-    overflow: clip;
+  /* La franja del título se hunde entera en su hueco, o sale de él. */
+  ::view-transition-group(band) {
+    z-index: 1;
   }
 
-  html[data-travel]::view-transition-old(stage-title) {
-    animation: leave-down 0.35s cubic-bezier(0.7, 0, 0.2, 1) both;
+  html[data-travel]::view-transition-old(band) {
+    animation-name: leave-down;
   }
 
-  html[data-travel]::view-transition-new(stage-title) {
-    animation: enter-down 0.4s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  html[data-travel]::view-transition-new(band) {
+    animation-name: enter-down;
+  }
+
+  /* Las imágenes de la ficha no se mueven: la franja las destapa o las tapa. */
+  ::view-transition-group(below),
+  html[data-travel]::view-transition-old(below),
+  html[data-travel]::view-transition-new(below) {
+    animation: none;
+    mix-blend-mode: normal;
   }
 
   @keyframes leave-left {
