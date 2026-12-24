@@ -8,7 +8,7 @@ const paintClock = () => {
 
 const setUpPage = () => {
   paintClock();
-  // Al volver de una ficha, la portada abre el proyecto que se estaba viendo.
+  // La portada abre después el proyecto de la última ficha vista.
   const project = document.querySelector<HTMLElement>("[data-current-project]");
   try {
     if (project) sessionStorage.setItem("project", project.dataset["currentProject"] ?? "");
