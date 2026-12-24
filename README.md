@@ -27,4 +27,4 @@ npm run dev
 
 ## Despliegue
 
-Vercel. `main` es producción y su compilación exige la variable `SITE_URL` con el dominio público (p. ej. `https://midominio.es`); sin ella falla a propósito. En las vistas previas se usa la dirección que da Vercel.
+Vercel. `main` es producción. La dirección pública sale de la variable `SITE_URL` (p. ej. `https://midominio.es`), que hay que definir al poner un dominio propio; sin ella se usa la dirección de producción que da Vercel. En las vistas previas se usa la de cada despliegue.

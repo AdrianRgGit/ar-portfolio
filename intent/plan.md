@@ -32,7 +32,7 @@ Una plantilla para las cuatro fichas en ambos idiomas; ficha fija desde 1040 px;
 Bio (retrato, frase, ciudad, correo, LinkedIn, GitHub, tres áreas) y 404 bilingüe.
 
 ### PR 6 · `feature/publicacion` (R11–R14) · necesita 4 y 5
-Metadatos, `hreflang`, Open Graph, sitemap y robots en `src/lib/seo/`; `SITE_URL` obligatorio en la compilación de producción.
+Metadatos, `hreflang`, Open Graph, sitemap y robots en `src/lib/seo/`; `SITE_URL` para el dominio propio.
 
 ### Pasos manuales
 1. Antes de PR 1: conectar el repo al proyecto `ar-portfolio` de Vercel (rama de producción `main`), para tener vista previa en cada PR.
@@ -59,7 +59,7 @@ Solo datos profesionales de Adrián, publicados a propósito. No se recogen dato
 - Descartado: Next.js (sin backend), GSAP y React (el diseño no los necesita).
 
 ## 7. Bloqueos de publicación
-- Dominio elegido (C6): la compilación de producción falla sin `SITE_URL`.
+- Dominio elegido (C6), definido en `SITE_URL`.
 - Permisos de terceros confirmados (C8).
 - Sin huecos del tipo `[CLIENTE]`: test que falla si queda un texto entre corchetes de ese tipo en el contenido.
 - Imágenes sin EXIF: test sobre `src/assets/`.

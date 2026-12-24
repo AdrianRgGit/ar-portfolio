@@ -6,8 +6,13 @@ import { sitemapXml } from "../src/lib/seo/sitemap.ts";
 
 const site = "https://ejemplo.test";
 
-test("producción no compila sin SITE_URL", () => {
-  assert.throws(() => resolveSiteUrl({ VERCEL_ENV: "production" }), /SITE_URL/);
+test("la dirección sale de SITE_URL o, si falta, de la que da Vercel", () => {
+  const production = { VERCEL_ENV: "production", VERCEL_URL: "despliegue.vercel.app" };
+  assert.throws(() => resolveSiteUrl(production), /SITE_URL/);
+  assert.equal(
+    resolveSiteUrl({ ...production, VERCEL_PROJECT_PRODUCTION_URL: "web.vercel.app" }),
+    "https://web.vercel.app",
+  );
   assert.equal(resolveSiteUrl({ SITE_URL: `${site}/` }), site);
   assert.equal(resolveSiteUrl({ VERCEL_URL: "vista.vercel.app" }), "https://vista.vercel.app");
   assert.equal(resolveSiteUrl({}), "http://localhost:4321");
