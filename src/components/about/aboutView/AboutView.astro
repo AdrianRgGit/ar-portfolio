@@ -65,6 +65,7 @@ const contacts = [
                 <dd class="min-w-0 font-mono text-sm max-sm:text-xs">
                   <a
                     href={contact.href}
+                    {...(contact.href.startsWith("http") && { target: "_blank", rel: "noopener" })}
                     class="flex min-h-11 items-center wrap-anywhere max-sm:leading-6"
                   >
                     {/* El correo solo se parte por la arroba. */}
