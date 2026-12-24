@@ -32,6 +32,12 @@ export function initHomeStage() {
     title.parentElement?.style.setProperty("--chars", String(title.textContent.length));
     // Dentro de una transición el dibujo tiene que cambiar ya, no en el siguiente fotograma.
     path.setAttribute("d", dibujarSolido(solid, light));
+    // La portada vuelve a abrir este proyecto al regresar desde otra página.
+    try {
+      sessionStorage.setItem("project", row.dataset["id"] ?? "");
+    } catch {
+      // Sin almacenamiento, abre el primero.
+    }
   };
 
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -209,7 +215,7 @@ export function initHomeStage() {
     { passive: true },
   );
 
-  // Al volver de una ficha se abre el proyecto que se estaba viendo.
+  // Al volver a la portada se abre el último proyecto elegido o visto.
   let saved: string | null = null;
   try {
     saved = sessionStorage.getItem("project");
