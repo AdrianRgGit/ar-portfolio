@@ -59,7 +59,7 @@ const linkClass = "inline-flex min-h-11 items-center font-bold";
                 <div
                   data-reveal
                   style={`--i:${index}`}
-                  class="border-ink grid grid-cols-[8rem_minmax(0,1fr)] gap-4 border-b py-2 wide:py-3 short:py-1"
+                  class="border-ink grid grid-cols-[8rem_minmax(0,1fr)] gap-4 border-b py-2 max-sm:grid-cols-[6rem_minmax(0,1fr)] wide:py-3 short:py-1"
                 >
                   <dt class="font-bold">{label}</dt>
                   <dd class="font-mono text-sm">{value}</dd>
@@ -114,7 +114,7 @@ const linkClass = "inline-flex min-h-11 items-center font-bold";
                 alt={main.alt[lang]}
                 widths={[640, 1040, 1600]}
                 sizes="(min-width: 60rem) calc(100vw - 25rem), 100vw"
-                class="border-ink aspect-[16/10] w-full border-b object-cover"
+                class="border-ink aspect-[16/10] w-full border-b object-cover max-sm:aspect-auto"
               />
             )}
             {rest.length > 0 && (
