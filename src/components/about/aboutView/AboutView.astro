@@ -51,19 +51,22 @@ const contacts = [
             {copy.phrase}
           </p>
           <dl class="border-ink border-t">
-            <div class="border-ink grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 border-b py-2 short:py-1">
+            <div class="border-ink grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 border-b max-sm:grid-cols-[4.5rem_minmax(0,1fr)] max-sm:gap-3 py-2 short:py-1">
               <dt class="font-bold">{copy.cityLabel}</dt>
-              <dd class="font-mono text-sm">{copy.city}</dd>
+              <dd class="font-mono text-sm max-sm:text-xs">{copy.city}</dd>
             </div>
             {contacts.map((contact, index) => (
               <div
                 data-reveal
                 style={`--i:${index + 2}`}
-                class="border-ink grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 border-b"
+                class="border-ink grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 border-b max-sm:grid-cols-[4.5rem_minmax(0,1fr)] max-sm:gap-3"
               >
                 <dt class="font-bold">{contact.label}</dt>
-                <dd class="min-w-0 font-mono text-sm">
-                  <a href={contact.href} class="flex min-h-11 items-center wrap-anywhere">
+                <dd class="min-w-0 font-mono text-sm max-sm:text-xs">
+                  <a
+                    href={contact.href}
+                    class="flex min-h-11 items-center wrap-anywhere max-sm:leading-6"
+                  >
                     {/* El correo solo se parte por la arroba. */}
                     <span>
                       <span class="link-dots link-line">
