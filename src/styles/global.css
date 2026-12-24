@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+/* Pantallas bajas: se aprieta el contenido para que la vista quepa sin desplazar la página. */
+@custom-variant short (@media (max-height: 48rem));
+@custom-variant tiny (@media (max-height: 38rem));
+
+@theme {
+  --color-paper: #dde0d8;
+  --color-ink: #131412;
+  --color-accent: #ee4b1f;
+  --color-slot: #c6cabf;
+
+  --breakpoint-wide: 60rem;
+  --breakpoint-detail: 65rem;
+
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+}
+
+/* Tinta de la trama que sale detrás de un enlace y de su subrayado; se funden al señalarlo. */
+@property --dots {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --line {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Enlaces en semitono: el subrayado es una fila de cuadrados y, al señalarlos, se funde mientras
+ * aparece una trama detrás de las palabras. Va en un span dentro del enlace.
+ */
+@layer components {
+  .link-dots {
+    margin: -0.15em -0.35em -0.45em;
+    padding: 0.15em 0.35em 0.45em;
+    box-decoration-break: clone;
+    background-image:
+      conic-gradient(from 90deg at 1px 1px, #0000 50%, var(--dots) 0 75%, #0000 0),
+      repeating-linear-gradient(90deg, var(--line) 0 2px, #0000 0 5px);
+    background-size:
+      3px 3px,
+      100% 2px;
+    background-position:
+      0 0,
+      0 calc(100% + 5px);
+    background-repeat: repeat, no-repeat;
+    background-origin: border-box, content-box;
+    background-clip: border-box;
+  }
+
+  .link-line,
+  a[aria-current] .link-line-current {
+    --line: var(--color-ink);
+  }
+
+  a:hover .link-dots,
+  a:focus-visible .link-dots {
+    --dots: var(--color-ink);
+    --line: transparent;
+  }
+}
+
+/*
+ * Movimiento: transiciones de vista nativas y revelados por máscara, sin librerías.
+ * Todo queda fuera si se pide movimiento reducido.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) {
+    animation-duration: 0.55s;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.4s;
+  }
+
+  /* La cabecera no se anima: se ve siempre la de la página nueva, en su sitio. */
+  ::view-transition-group(site-header),
+  ::view-transition-new(site-header) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+
+  /* De portada a ficha viajan sólido y título; el resto cambia de golpe, sin transparentarse. */
+  html[data-travel]::view-transition-old(root) {
+    display: none;
+  }
+
+  html[data-travel]::view-transition-new(root) {
+    animation: none;
+  }
+
+  /* La columna se releva: lo nuevo entra pegado a lo que sale, sin hueco ni solape. */
+  ::view-transition-group(index),
+  ::view-transition-group(details),
+  ::view-transition-group(band) {
+    overflow: clip;
+  }
+
+  html[data-travel]::view-transition-old(index),
+  html[data-travel]::view-transition-old(details),
+  html[data-travel]::view-transition-old(band),
+  html[data-travel]::view-transition-new(index),
+  html[data-travel]::view-transition-new(details),
+  html[data-travel]::view-transition-new(band) {
+    animation: 0.6s cubic-bezier(0.7, 0, 0.2, 1) both;
+    mix-blend-mode: normal;
+  }
+
+  /* Hacia la ficha, la columna avanza hacia la izquierda; de vuelta, hacia la derecha. */
+  html[data-travel][data-to="project"]::view-transition-old(index) {
+    animation-name: leave-left;
+  }
+
+  html[data-travel][data-to="project"]::view-transition-new(details) {
+    animation-name: enter-right;
+  }
+
+  html[data-travel][data-to="home"]::view-transition-old(details) {
+    animation-name: leave-right;
+  }
+
+  html[data-travel][data-to="home"]::view-transition-new(index) {
+    animation-name: enter-left;
+  }
+
+  /* La franja del título se hunde entera en su hueco, o sale de él. */
+  ::view-transition-group(band) {
+    z-index: 2;
+  }
+
+  html[data-travel]::view-transition-old(band) {
+    animation-name: leave-down;
+  }
+
+  html[data-travel]::view-transition-new(band) {
+    animation-name: enter-down;
+  }
+
+  /* Las imágenes de la ficha no se mueven: la franja las destapa o las tapa. */
+  ::view-transition-group(below),
+  html[data-travel]::view-transition-old(below),
+  html[data-travel]::view-transition-new(below) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  @keyframes leave-left {
+    to {
+      translate: -100%;
+    }
+  }
+
+  @keyframes leave-right {
+    to {
+      translate: 100%;
+    }
+  }
+
+  @keyframes enter-left {
+    from {
+      translate: -100%;
+    }
+  }
+
+  @keyframes enter-right {
+    from {
+      translate: 100%;
+    }
+  }
+
+  @keyframes leave-down {
+    to {
+      translate: 0 100%;
+    }
+  }
+
+  @keyframes enter-down {
+    from {
+      translate: 0 100%;
+    }
+  }
+
+  /* Si la caja del sólido cambia al redimensionar, se rellena sin deformarlo. */
+  /* Va por encima de las imágenes de la ficha: al encoger las destapa y al crecer las tapa. */
+  ::view-transition-group(solid) {
+    z-index: 1;
+    overflow: clip;
+  }
+
+  ::view-transition-old(solid),
+  ::view-transition-new(solid) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Entre Trabajos y Bio la página entera empuja a la anterior; solo la cabecera se queda. */
+  html[data-push] main,
+  html[data-push] main * {
+    view-transition-name: none !important;
+  }
+
+  html[data-push="left"] {
+    --push-from: 100%;
+    --push-to: -100%;
+  }
+
+  html[data-push="right"] {
+    --push-from: -100%;
+    --push-to: 100%;
+  }
+
+  html[data-push]::view-transition-old(root),
+  html[data-push]::view-transition-new(root) {
+    animation-duration: 0.55s;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+    animation-fill-mode: both;
+    mix-blend-mode: normal;
+  }
+
+  html[data-push]::view-transition-old(root) {
+    animation-name: push-out;
+  }
+
+  html[data-push]::view-transition-new(root) {
+    animation-name: push-in;
+  }
+
+  @keyframes push-out {
+    to {
+      translate: var(--push-to);
+    }
+  }
+
+  @keyframes push-in {
+    from {
+      translate: var(--push-from);
+    }
+  }
+
+  .link-dots {
+    transition:
+      --dots 0.4s ease,
+      --line 0.4s ease;
+  }
+
+  html[data-pushed] [data-reveal] {
+    animation: none;
+  }
+
+  [data-reveal] {
+    animation: reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(0.12s + var(--i, 0) * 0.06s);
+  }
+
+  @keyframes reveal {
+    from {
+      clip-path: inset(0 0 100% 0);
+      translate: 0 0.75rem;
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+}

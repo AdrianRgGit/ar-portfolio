@@ -1,0 +1,31 @@
+{
+  "order": 2,
+  "solid": 2,
+  "title": {
+    "es": "Chiclin.",
+    "en": "Chiclin."
+  },
+  "tag": {
+    "es": "Finanzas",
+    "en": "Finance"
+  },
+  "year": 2026,
+  "service": {
+    "es": "Diseño de producto y desarrollo",
+    "en": "Product design and development"
+  },
+  "technology": ["Next.js", "React", "Tailwind", "Supabase", "PostgreSQL", "Gemini"],
+  "summary": {
+    "es": "Chiclin reúne movimientos, gastos, ahorro y objetivos para entender el día a día de tu dinero y decidir el siguiente paso. Un asesor conversacional orienta con los datos registrados.",
+    "en": "Chiclin brings transactions, spending, savings and goals together so you can understand your everyday finances and decide what to do next. A conversational adviser helps using the recorded data."
+  },
+  "images": [
+    {
+      "src": "../../assets/projects/chiclin/chiclin-home.webp",
+      "alt": {
+        "es": "Pantalla de inicio de Chiclin con una pista para hoy y tarjetas de dinero disponible, gastos y ahorro del mes.",
+        "en": "Chiclin home screen with a daily insight and cards for available money, monthly spending and savings."
+      }
+    }
+  ]
+}

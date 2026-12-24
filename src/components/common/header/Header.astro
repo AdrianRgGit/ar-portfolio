@@ -1,0 +1,64 @@
+---
+import Logo from "@/components/common/logo/Logo.astro";
+import { FULL_NAME, UI } from "@/data/ui";
+import { LANGS, alternatePath, pathFor, type Lang, type RouteKey } from "@/lib/i18n/routes";
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+}
+
+const { lang, route } = Astro.props;
+const t = UI[lang];
+const section = route === "about" ? "about" : "home";
+const menu = [
+  { key: "home", label: t.works },
+  { key: "about", label: t.bio },
+] as const;
+---
+
+<header class="[view-transition-name:site-header] border-ink flex flex-wrap items-center justify-between gap-x-6 border-b px-8 py-2 sm:min-h-18">
+  <a
+    href={pathFor("home", lang)}
+    aria-label={FULL_NAME}
+    class="flex min-h-11 min-w-11 items-center"
+  >
+    <span class="link-dots">
+      <Logo class="h-7 w-auto" />
+    </span>
+  </a>
+  <p class="font-mono text-sm sm:text-base">
+    [VALENCIA]<span data-clock class="inline-block min-w-[10ch]"></span>
+  </p>
+  <div class="flex w-full items-center sm:w-auto sm:gap-x-8">
+    <nav aria-label={t.mainNav} class="flex gap-3 font-bold sm:gap-6">
+      {/* Ancho fijo y hueco para la marca siempre: nada se desplaza entre vistas ni idiomas. */}
+      {menu.map((item) => (
+        <a
+          href={pathFor(item.key, lang)}
+          aria-current={route === item.key ? "page" : section === item.key ? "true" : undefined}
+          class:list={[
+            "group flex min-h-11 items-center gap-2",
+            item.key === "home" ? "w-24" : "w-14",
+          ]}
+        >
+          <span class="bg-accent invisible size-3 shrink-0 group-[[aria-current]]:visible group-[[aria-current]]:[view-transition-name:menu-mark]" />
+          <span class="link-dots">{item.label}</span>
+        </a>
+      ))}
+    </nav>
+    <nav aria-label={t.langNav} class="ml-auto flex font-mono text-sm sm:ml-0 sm:gap-1">
+      {LANGS.map((option) => (
+        <a
+          href={option === lang ? pathFor(route, lang) : alternatePath(route, lang)}
+          hreflang={option}
+          lang={option}
+          aria-current={option === lang ? "true" : undefined}
+          class="flex min-h-11 min-w-11 items-center justify-center uppercase"
+        >
+          <span class="link-dots link-line-current">{option}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

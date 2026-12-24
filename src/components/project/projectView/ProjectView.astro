@@ -1,0 +1,139 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+import Header from "@/components/common/header/Header.astro";
+import NameBand from "@/components/common/nameBand/NameBand.astro";
+import Solid from "@/components/common/solid/Solid.astro";
+import { mailtoHref } from "@/data/contact";
+import { FULL_NAME, UI } from "@/data/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { pathFor, type Lang, type RouteKey } from "@/lib/i18n/routes";
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<"projects">;
+}
+
+const { lang, project } = Astro.props;
+const { id, data } = project;
+const t = UI[lang];
+const title = data.title[lang];
+const [main, ...rest] = data.images;
+const facts = [
+  [t.client, data.client],
+  [t.year, data.year],
+  [t.service, data.service[lang]],
+  [t.technology, data.technology.join(", ")],
+].filter(([, value]) => value);
+const linkClass = "inline-flex min-h-11 items-center font-bold";
+---
+
+<BaseLayout
+  lang={lang}
+  route={id as RouteKey}
+  title={`${title.replace(/\.$/, "")} · ${FULL_NAME}`}
+  description={
+    data.summary?.[lang] ?? data.description?.[lang] ?? data.cases?.[0]?.[lang] ?? t.description
+  }
+>
+  <div class="flex h-dvh flex-col overflow-hidden">
+    <Header lang={lang} route={id as RouteKey} />
+    <main
+      id="main-content"
+      data-current-project={id}
+      class="relative flex min-h-0 flex-1 flex-col overflow-y-auto"
+    >
+      <NameBand lang={lang} />
+      <div class="wide:grid wide:min-h-0 wide:flex-1 wide:shrink wide:grid-cols-[25rem_minmax(0,1fr)] wide:grid-rows-[minmax(0,1fr)] flex shrink-0 flex-col">
+        <div class="wide:col-start-1 wide:row-start-1 wide:min-h-0 wide:overflow-y-auto wide:border-r border-ink order-2 min-w-0 [view-transition-name:details]">
+          <div class="short:py-3 wide:py-8 @container px-8 py-4">
+            <h1
+              class="font-display w-fit text-[min(5rem,calc(100cqw/(var(--chars)*0.68)),9dvh)] leading-none tracking-[-0.045em] whitespace-nowrap"
+              style={`--chars:${title.length}`}
+            >
+              {title}
+            </h1>
+            <dl class="border-ink wide:mt-8 short:mt-2 mt-4 border-t">
+              {facts.map(([label, value], index) => (
+                <div
+                  data-reveal
+                  style={`--i:${index}`}
+                  class="border-ink grid grid-cols-[8rem_minmax(0,1fr)] gap-4 border-b py-2 wide:py-3 short:py-1"
+                >
+                  <dt class="font-bold">{label}</dt>
+                  <dd class="font-mono text-sm">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {data.cases ? (
+              <ol class="wide:mt-8 short:mt-2 mt-4">
+                {data.cases.map((item, index) => (
+                  <li
+                    data-reveal
+                    style={`--i:${facts.length + index}`}
+                    class="border-ink short:py-1 flex gap-4 border-b py-2 first:pt-0"
+                  >
+                    <span class="font-mono text-sm">{String(index + 1).padStart(2, "0")}</span>
+                    <p class="wide:text-lg short:text-sm">{item[lang]}</p>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p
+                data-reveal
+                style={`--i:${facts.length}`}
+                class="wide:mt-8 wide:text-lg short:mt-2 short:text-sm mt-4"
+              >
+                {data.summary?.[lang]}
+              </p>
+            )}
+            <div class="wide:mt-6 short:mt-0 mt-2 flex flex-wrap gap-x-8">
+              <a href={pathFor("home", lang)} class={linkClass}>
+                <span class="link-dots link-line">{t.allWork}</span>
+              </a>
+              <a href={mailtoHref(lang)} class={linkClass}>
+                <span class="link-dots link-line">{t.write}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="wide:@container wide:col-start-2 wide:row-start-1 wide:block wide:min-h-0 wide:min-w-0 wide:overflow-y-auto wide:[scrollbar-width:none] contents">
+          {/* El mismo hueco que en la portada: allí quita a la columna el alto de la banda del título. */}
+          <div
+            data-solid-box
+            class="bg-accent border-ink wide:h-[calc(100%-min(8.5rem,31cqw,12dvh)-2rem)] tiny:wide:h-full relative order-1 h-[var(--stage,40dvh)] shrink-0 overflow-hidden border-b [view-transition-name:solid]"
+          >
+            <Solid id={data.solid} class="absolute inset-0 size-full" />
+          </div>
+          <div class="bg-paper wide:[view-transition-name:below] order-3">
+            {main && (
+              <Image
+                src={main.src}
+                data-reveal
+                alt={main.alt[lang]}
+                widths={[640, 1040, 1600]}
+                sizes="(min-width: 60rem) calc(100vw - 25rem), 100vw"
+                class="border-ink aspect-[16/10] w-full border-b object-cover"
+              />
+            )}
+            {rest.length > 0 && (
+              <div class="grid grid-cols-2">
+                {rest.map((image) => (
+                  <Image
+                    src={image.src}
+                    data-reveal
+                    alt={image.alt[lang]}
+                    widths={[360, 720, 1040]}
+                    sizes="(min-width: 60rem) 35vw, 50vw"
+                    class="border-ink aspect-[4/3] size-full border-b object-cover odd:border-r"
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</BaseLayout>

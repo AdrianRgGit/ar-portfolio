@@ -1,0 +1,48 @@
+---
+import "@fontsource/archivo-black/400.css";
+import "@fontsource/dm-mono/400.css";
+import "@fontsource/dm-mono/500.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/700.css";
+
+import PageTransition from "@/components/common/pageTransition/PageTransition.astro";
+import Seo from "@/components/common/seo/Seo.astro";
+import { UI } from "@/data/ui";
+import type { Lang, RouteKey } from "@/lib/i18n/routes";
+import "@/styles/global.css";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** Sin ruta, la página no se indexa. */
+  route?: RouteKey;
+}
+
+const { lang, title, description = UI[lang].description, route } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo lang={lang} title={title} description={description} route={route} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <PageTransition />
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="bg-ink text-paper sr-only p-3 focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:min-h-11 focus:p-3"
+    >
+      {UI[lang].skip}
+    </a>
+    <slot />
+  </body>
+</html>

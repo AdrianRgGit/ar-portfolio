@@ -1,0 +1,31 @@
+{
+  "order": 1,
+  "solid": 1,
+  "title": {
+    "es": "Ombra.",
+    "en": "Ombra."
+  },
+  "tag": {
+    "es": "Producto",
+    "en": "Product"
+  },
+  "year": 2026,
+  "service": {
+    "es": "Diseño de producto y desarrollo",
+    "en": "Product design and development"
+  },
+  "technology": ["Next.js", "React", "TypeScript", "PostgreSQL", "n8n", "Docker"],
+  "summary": {
+    "es": "Electricistas, fontaneros e instaladores pierden horas en presupuestos, partes y facturas. Ombra hace ese papeleo en el programa que ya usan: mandan un audio y queda hecho.",
+    "en": "Electricians, plumbers and installers lose hours to quotes, work orders and invoices. Ombra does that paperwork in the software they already use: they send a voice note and it gets done."
+  },
+  "images": [
+    {
+      "src": "../../assets/projects/ombra/ombra-cover.svg",
+      "alt": {
+        "es": "El círculo de luz de Ombra con la sombra de una mano que hace un perro.",
+        "en": "Ombra’s circle of light with the shadow of a hand making a dog."
+      }
+    }
+  ]
+}
