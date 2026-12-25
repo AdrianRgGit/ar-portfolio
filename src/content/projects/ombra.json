@@ -9,23 +9,75 @@
     "es": "Producto",
     "en": "Product"
   },
-  "year": 2026,
-  "service": {
-    "es": "Diseño de producto y desarrollo",
-    "en": "Product design and development"
-  },
-  "technology": ["Next.js", "React", "TypeScript", "PostgreSQL", "n8n", "Docker"],
+  "technology": ["Next.js", "TypeScript", "PostgreSQL", "n8n", "Claude"],
   "summary": {
-    "es": "Electricistas, fontaneros e instaladores pierden horas en presupuestos, partes y facturas. Ombra hace ese papeleo en el programa que ya usan: mandan un audio y queda hecho.",
-    "en": "Electricians, plumbers and installers lose hours to quotes, work orders and invoices. Ombra does that paperwork in the software they already use: they send a voice note and it gets done."
+    "es": "Los autónomos de oficios hacen el papeleo cuando pueden. Con Ombra mandan un audio, revisan el presupuesto y, si dicen que sí, queda guardado en su programa.",
+    "en": "Self-employed tradespeople do their paperwork whenever they can. With Ombra they send a voice note, check the quote and, if they say yes, it is saved in their software."
   },
-  "images": [
-    {
-      "src": "../../assets/projects/ombra/ombra-cover.svg",
-      "alt": {
-        "es": "El círculo de luz de Ombra con la sombra de una mano que hace un perro.",
-        "en": "Ombra’s circle of light with the shadow of a hand making a dog."
+  "role": {
+    "es": "Todo el código; producto diseñado con un técnico",
+    "en": "All the code; product designed with a technician"
+  },
+  "status": {
+    "es": "Piloto de un mes en una empresa real, en pausa",
+    "en": "One-month pilot at a real company, on hold"
+  },
+  "story": {
+    "video": {
+      "src": "/media/ombra-presupuesto.mp4",
+      "poster": "../../assets/projects/ombra/video-poster.webp",
+      "label": {
+        "es": "Un audio acaba en un presupuesto guardado",
+        "en": "A voice note ends up as a saved quote (app in Spanish)"
       }
+    },
+    "highlights": [
+      {
+        "title": {
+          "es": "Resultado",
+          "en": "Outcome"
+        },
+        "text": {
+          "es": "«Mi amigo dejaba los domingos para gestionar la semana. Ahora lo hace entre semana, en minutos».",
+          "en": "“My friend used to set Sundays aside to manage the week. Now he does it on weekdays, in minutes.”"
+        }
+      },
+      {
+        "title": {
+          "es": "La IA interpreta, pero no decide qué se guarda.",
+          "en": "The AI interprets, but does not decide what gets saved."
+        },
+        "text": {
+          "es": "Claude entiende lo que se pide; el código prepara el documento y espera un «sí».",
+          "en": "Claude understands the request; the code prepares the document and waits for a “yes”."
+        }
+      },
+      {
+        "title": {
+          "es": "Nadie ve datos de otro cliente.",
+          "en": "Nobody sees another client’s data."
+        },
+        "text": {
+          "es": "De qué empresa es cada petición lo decide el servidor, nunca el móvil.",
+          "en": "The server, never the phone, decides which company each request belongs to."
+        }
+      }
+    ],
+    "panel": {
+      "title": {
+        "es": "También hice el panel para gestionar clientes, accesos y costes de IA.",
+        "en": "I also built the panel to manage clients, access and AI costs."
+      },
+      "image": "../../assets/projects/ombra/portal.webp",
+      "narrow": "../../assets/projects/ombra/portal-narrow.webp",
+      "alt": {
+        "es": "Portal de Ombra: uso y costes de IA, con el gasto por día.",
+        "en": "Ombra’s admin portal: AI usage and costs, with daily spend."
+      }
+    },
+    "note": {
+      "es": "Pantallas reales con datos de ejemplo; respuestas del vídeo simuladas.",
+      "en": "Real screens with sample data; the replies in the video are simulated."
     }
-  ]
+  }
 }

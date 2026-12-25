@@ -6,6 +6,17 @@ const paintClock = () => {
   if (clock) clock.textContent = `[${formatClock(new Date())}]`;
 };
 
+/** Los vídeos de las fichas se reproducen solos, sin sonido, salvo con movimiento reducido. */
+const playVideos = () => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const video of document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]")) {
+    // Al cambiar de página, el atributo no basta para que el navegador lo dé por silenciado.
+    video.muted = true;
+    // Si el navegador no deja, quedan los controles.
+    void video.play().catch(() => undefined);
+  }
+};
+
 const setUpPage = () => {
   paintClock();
   // La portada abre después el proyecto de la última ficha vista.
@@ -16,6 +27,7 @@ const setUpPage = () => {
     // Sin almacenamiento, la portada abre el primero.
   }
   initHomeStage();
+  playVideos();
 };
 
 const paths = (name: string) =>
