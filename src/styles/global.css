@@ -165,6 +165,20 @@
     animation-name: enter-down;
   }
 
+  /* En una columna no hay franja: el título se queda y va de un sitio a otro, como el sólido. */
+  ::view-transition-group(title) {
+    z-index: 2;
+  }
+
+  html[data-travel]::view-transition-old(title) {
+    display: none;
+  }
+
+  html[data-travel]::view-transition-new(title) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
   /* Las imágenes de la ficha no se mueven: la franja las destapa o las tapa. */
   ::view-transition-group(below),
   html[data-travel]::view-transition-old(below),
