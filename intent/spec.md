@@ -15,7 +15,7 @@
 
 ### Proyecto
 
-- **R5. Una página por proyecto** con titular, ficha (cliente, año, servicio, papel, estado, tecnología), dos frases e imágenes. Una fila de la ficha sin dato no se pinta. Ombra cuenta además un vídeo, tres puntos y su panel; el vídeo se reproduce solo y sin sonido, salvo con movimiento reducido. Aceptación: desde 960 px la ficha queda fija, con el sólido en el mismo hueco que en la portada y lo demás debajo; en una columna van titular, ficha y texto, el sólido con el alto que tenía en la portada y después lo demás.
+- **R5. Una página por proyecto** con titular, ficha (cliente, año, servicio, papel, estado, tecnología), dos frases e imágenes. Una fila de la ficha sin dato no se pinta y cada valor acaba en punto. Ombra cuenta además un vídeo, tres puntos y su panel; el vídeo se reproduce solo, sin sonido ni controles; con movimiento reducido se queda en su último fotograma. Aceptación: desde 960 px la ficha queda fija, con el sólido en el mismo hueco que en la portada y lo demás debajo; en una columna van titular, ficha y texto, el sólido con el alto que tenía en la portada y después lo demás.
 - **R6. Imágenes:** la ficha se ve completa con las que haya (D3), sin huecos vacíos y sin metadatos EXIF. Ninguna muestra caras (salvo la portada de Neural).
 - **R7. Automatizaciones** usa la misma página, con tres casos de una o dos frases en lugar de las dos frases. Donde los demás llevan imagen, usa su sólido.
 

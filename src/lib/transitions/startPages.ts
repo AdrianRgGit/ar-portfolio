@@ -12,7 +12,7 @@ const playVideos = () => {
   for (const video of document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]")) {
     // Al cambiar de página, el atributo no basta para que el navegador lo dé por silenciado.
     video.muted = true;
-    // Si el navegador no deja, quedan los controles.
+    // Si el navegador no deja, se queda en el póster.
     void video.play().catch(() => undefined);
   }
 };

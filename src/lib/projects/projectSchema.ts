@@ -9,13 +9,11 @@ const story = <Image extends z.ZodType>(image: () => Image) =>
     video: z.strictObject({ src: z.string().startsWith("/"), poster: image(), label: localized }),
     highlights: z.array(z.strictObject({ title: localized, text: localized })).min(1),
     panel: z.strictObject({
-      title: localized,
       image: image(),
       /** Recorte para pantallas estrechas. */
       narrow: image(),
       alt: localized,
     }),
-    note: localized,
   });
 
 export function projectSchema<Image extends z.ZodType>(image: () => Image) {
