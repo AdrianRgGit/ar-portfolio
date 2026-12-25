@@ -61,7 +61,7 @@ El diseño de referencia, con los cambios de R3, R4, R9 y R15.
 
 | Proyecto | Cliente | Año | Tecnología | Imágenes disponibles |
 |---|---|---|---|---|
-| Ombra | Por confirmar | 2026 | Next.js, TypeScript, PostgreSQL, n8n | Vídeo y panel, con datos de ejemplo |
+| Ombra | Por confirmar | 2026 | Next.js, TypeScript, PostgreSQL, n8n, Claude | Vídeo y panel, con datos de ejemplo |
 | Chiclin | Producto propio | 2026 | Next.js, React, Tailwind, Supabase, PostgreSQL, Gemini | Pantalla de inicio |
 | Neural | Neural | 2025 | Next.js, Salesforce (leads) | Fotografías; sin capturas de la web |
 | Automatizaciones | Por confirmar | Por confirmar | n8n, Power Automate | Ninguna |

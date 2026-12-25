@@ -9,18 +9,18 @@
     "es": "Producto",
     "en": "Product"
   },
-  "technology": ["Next.js", "TypeScript", "PostgreSQL", "n8n"],
+  "technology": ["Next.js", "TypeScript", "PostgreSQL", "n8n", "Claude"],
   "summary": {
-    "es": "Los autónomos de oficios hacen el papeleo cuando pueden. Con Ombra mandan un audio, revisan el presupuesto y queda guardado en su programa.",
-    "en": "Self-employed tradespeople do their paperwork whenever they can. With Ombra they send a voice note, check the quote and it is saved in their software."
+    "es": "Los autónomos de oficios hacen el papeleo cuando pueden. Con Ombra mandan un audio, revisan el presupuesto y queda guardado en su ERP, una conexión que facilita integrarlo con cualquier cliente.",
+    "en": "Self-employed tradespeople do their paperwork whenever they can. With Ombra they send a voice note, check the quote and it is saved in their ERP, a connection that makes it easy to integrate with any client."
   },
   "role": {
     "es": "Todo el código; producto diseñado con un técnico",
     "en": "All the code; product designed with a technician"
   },
   "status": {
-    "es": "Piloto de un mes en una empresa real, en pausa",
-    "en": "One-month pilot at a real company, on hold"
+    "es": "Actualmente en funcionamiento en dos empresas",
+    "en": "Currently running at two companies"
   },
   "story": {
     "video": {
