@@ -1,0 +1,75 @@
+---
+import { getImage } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+import type { Lang } from "@/lib/i18n/routes";
+
+interface Props {
+  lang: Lang;
+  story: NonNullable<CollectionEntry<"projects">["data"]["story"]>;
+}
+
+const { lang, story } = Astro.props;
+const { video, highlights, panel, note } = story;
+const [wide, narrow, poster] = await Promise.all([
+  getImage({ src: panel.image }),
+  getImage({ src: panel.narrow }),
+  getImage({ src: video.poster }),
+]);
+const number = (index: number) => String(index + 1).padStart(2, "0");
+---
+
+<div class="@container">
+  <div class="border-ink grid border-b @2xl:grid-cols-[21.75rem_minmax(0,1fr)] @4xl:grid-cols-[26.5rem_minmax(0,1fr)]">
+    <div class="bg-slot border-ink flex justify-center border-b p-6 @2xl:border-r @2xl:border-b-0 @4xl:p-8">
+      {/* Arranca en startPages, salvo con movimiento reducido. */}
+      <video
+        src={video.src}
+        poster={poster.src}
+        aria-label={video.label[lang]}
+        data-autoplay
+        muted
+        loop
+        playsinline
+        controls
+        preload="metadata"
+        class="border-ink aspect-[412/839] h-auto w-full max-w-75 self-start border object-cover @4xl:max-w-90"
+      ></video>
+    </div>
+    <ol class="flex flex-col">
+      {highlights.map((item, index) => (
+        <li class="border-ink flex flex-1 flex-col justify-center gap-2 border-b px-8 py-4 last:border-b-0">
+          <span aria-hidden="true" class="font-mono text-sm">
+            {number(index)}
+          </span>
+          <h2 class="font-bold @4xl:text-xl">{item.title[lang]}</h2>
+          <p class="@4xl:text-lg">{item.text[lang]}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="border-ink flex flex-col gap-2 border-b px-8 py-4 @2xl:py-6">
+    <span aria-hidden="true" class="font-mono text-sm">
+      {number(highlights.length)}
+    </span>
+    <h2 class="font-bold @4xl:text-lg">{panel.title[lang]}</h2>
+  </div>
+  <picture>
+    <source
+      media="(max-width: 39.99rem)"
+      srcset={narrow.src}
+      width={narrow.attributes.width}
+      height={narrow.attributes.height}
+    />
+    <img
+      src={wide.src}
+      width={wide.attributes.width}
+      height={wide.attributes.height}
+      alt={panel.alt[lang]}
+      loading="lazy"
+      decoding="async"
+      class="border-ink h-auto w-full border-b"
+    />
+  </picture>
+  <p class="border-ink border-b px-8 py-3 font-mono text-xs">{note[lang]}</p>
+</div>
