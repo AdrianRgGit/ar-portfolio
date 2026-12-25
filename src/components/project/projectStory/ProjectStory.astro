@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { lang, story } = Astro.props;
-const { video, highlights, panel, note } = story;
+const { video, highlights, panel } = story;
 const [wide, narrow, poster] = await Promise.all([
   getImage({ src: panel.image }),
   getImage({ src: panel.narrow }),
@@ -31,7 +31,6 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
         muted
         loop
         playsinline
-        controls
         preload="metadata"
         class="border-ink aspect-[412/839] h-auto w-full max-w-75 self-start border object-cover @4xl:max-w-90"
       ></video>
@@ -47,12 +46,6 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
         </li>
       ))}
     </ol>
-  </div>
-  <div class="border-ink flex flex-col gap-2 border-b px-8 py-4 @2xl:py-6">
-    <span aria-hidden="true" class="font-mono text-sm">
-      {number(highlights.length)}
-    </span>
-    <h2 class="font-bold @4xl:text-lg">{panel.title[lang]}</h2>
   </div>
   <picture>
     <source
@@ -71,5 +64,4 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
       class="border-ink h-auto w-full border-b"
     />
   </picture>
-  <p class="border-ink border-b px-8 py-3 font-mono text-xs">{note[lang]}</p>
 </div>

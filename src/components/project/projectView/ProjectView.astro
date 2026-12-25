@@ -28,7 +28,7 @@ const facts = [
   [t.ownRole, data.role?.[lang]],
   [t.status, data.status?.[lang]],
   [t.technology, data.technology.join(", ")],
-].filter(([, value]) => value);
+].flatMap(([label, value]) => (value ? [[label, `${value}.`]] : []));
 const linkClass = "inline-flex min-h-11 items-center font-bold";
 ---
 

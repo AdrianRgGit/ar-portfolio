@@ -9,10 +9,10 @@
     "es": "Producto",
     "en": "Product"
   },
-  "technology": ["Next.js", "TypeScript", "PostgreSQL", "n8n", "Claude"],
+  "technology": ["Next.js", "TypeScript", "PostgreSQL", "n8n"],
   "summary": {
-    "es": "Los autónomos de oficios hacen el papeleo cuando pueden. Con Ombra mandan un audio, revisan el presupuesto y, si dicen que sí, queda guardado en su programa.",
-    "en": "Self-employed tradespeople do their paperwork whenever they can. With Ombra they send a voice note, check the quote and, if they say yes, it is saved in their software."
+    "es": "Los autónomos de oficios hacen el papeleo cuando pueden. Con Ombra mandan un audio, revisan el presupuesto y queda guardado en su programa.",
+    "en": "Self-employed tradespeople do their paperwork whenever they can. With Ombra they send a voice note, check the quote and it is saved in their software."
   },
   "role": {
     "es": "Todo el código; producto diseñado con un técnico",
@@ -44,12 +44,12 @@
       },
       {
         "title": {
-          "es": "La IA interpreta, pero no decide qué se guarda.",
-          "en": "The AI interprets, but does not decide what gets saved."
+          "es": "La IA interpreta, pero no decide.",
+          "en": "The AI interprets, but does not decide."
         },
         "text": {
-          "es": "Claude entiende lo que se pide; el código prepara el documento y espera un «sí».",
-          "en": "Claude understands the request; the code prepares the document and waits for a “yes”."
+          "es": "Entiende lo que se pide; el código prepara el documento y espera un «sí».",
+          "en": "It understands the request; the code prepares the document and waits for a “yes”."
         }
       },
       {
@@ -64,20 +64,12 @@
       }
     ],
     "panel": {
-      "title": {
-        "es": "También hice el panel para gestionar clientes, accesos y costes de IA.",
-        "en": "I also built the panel to manage clients, access and AI costs."
-      },
       "image": "../../assets/projects/ombra/portal.webp",
       "narrow": "../../assets/projects/ombra/portal-narrow.webp",
       "alt": {
         "es": "Portal de Ombra: uso y costes de IA, con el gasto por día.",
         "en": "Ombra’s admin portal: AI usage and costs, with daily spend."
       }
-    },
-    "note": {
-      "es": "Pantallas reales con datos de ejemplo; respuestas del vídeo simuladas.",
-      "en": "Real screens with sample data; the replies in the video are simulated."
     }
   }
 }
