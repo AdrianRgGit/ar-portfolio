@@ -22,18 +22,18 @@
   "highlights": [
     {
       "title": {
-        "es": "Las cifras las calcula el servidor.",
-        "en": "The server works out the figures."
+        "es": "Servidor.",
+        "en": "Server."
       },
       "text": {
-        "es": "La lógica financiera va aparte del asesor: Gemini conversa a partir de los datos registrados.",
-        "en": "The financial logic is separate from the adviser: Gemini converses using the recorded data."
+        "es": "Calcula las cifras. Gemini solo conversa con los datos registrados.",
+        "en": "It works out the figures. Gemini only converses using the recorded data."
       }
     },
     {
       "title": {
-        "es": "Cada cuenta, por separado.",
-        "en": "Every account kept separate."
+        "es": "Cuentas.",
+        "en": "Accounts."
       },
       "text": {
         "es": "Supabase Auth y PostgreSQL separan los datos de cada persona.",
@@ -41,27 +41,11 @@
       }
     }
   ],
-  "images": [
-    {
-      "src": "../../assets/projects/chiclin/chiclin-home.webp",
-      "alt": {
-        "es": "Pantalla de inicio de Chiclin con una pista para hoy y tarjetas de dinero disponible, gastos y ahorro del mes.",
-        "en": "Chiclin home screen with a daily insight and cards for available money, monthly spending and savings."
-      }
-    },
-    {
-      "src": "../../assets/projects/chiclin/chiclin-login.webp",
-      "alt": {
-        "es": "Pantalla de acceso de Chiclin, con el formulario de inicio de sesión y su identidad naranja.",
-        "en": "Chiclin sign-in screen, with its login form and orange brand identity."
-      }
-    },
-    {
-      "src": "../../assets/projects/chiclin/chiclin-pattern.webp",
-      "alt": {
-        "es": "Trama con el símbolo naranja de Chiclin repetido.",
-        "en": "Pattern of Chiclin’s orange symbol, repeated."
-      }
+  "image": {
+    "src": "../../assets/projects/chiclin/chiclin-home.webp",
+    "alt": {
+      "es": "Pantalla de inicio de Chiclin con una pista para hoy y tarjetas de dinero disponible, gastos y ahorro del mes.",
+      "en": "Chiclin home screen with a daily insight and cards for available money, monthly spending and savings."
     }
-  ]
+  }
 }

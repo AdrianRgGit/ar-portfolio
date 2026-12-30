@@ -7,52 +7,62 @@ import type { Lang } from "@/lib/i18n/routes";
 
 interface Props {
   lang: Lang;
-  story: NonNullable<CollectionEntry<"projects">["data"]["story"]>;
-  highlights: NonNullable<CollectionEntry<"projects">["data"]["highlights"]>;
+  project: CollectionEntry<"projects">["data"];
 }
 
-const { lang, story, highlights } = Astro.props;
-const { video, panel } = story;
-const [wide, narrow, poster] = await Promise.all([
-  getImage({ src: panel.image }),
-  getImage({ src: panel.narrow }),
-  getImage({ src: video.poster }),
-]);
+const { lang, project } = Astro.props;
+const { phone, highlights, image } = project;
+const phoneImage = phone && (await getImage({ src: phone.src }));
+const wide = image && (await getImage({ src: image.src }));
+const narrow = image?.narrow && (await getImage({ src: image.narrow }));
+// En tinta sobre el papel: las capturas no traen sus colores a la ficha.
+const ink = "h-auto w-full mix-blend-multiply brightness-110 grayscale";
 ---
 
 <div class="@container">
-  <div class="border-ink grid border-b @2xl:grid-cols-[21.75rem_minmax(0,1fr)] @4xl:grid-cols-[26.5rem_minmax(0,1fr)]">
-    <div class="bg-slot border-ink flex justify-center border-b p-6 @2xl:border-r @2xl:border-b-0 @4xl:p-8">
-      {/* Arranca en startPages, salvo con movimiento reducido. */}
-      <video
-        src={video.src}
-        poster={poster.src}
-        aria-label={video.label[lang]}
-        data-autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        class="border-ink aspect-[412/839] h-auto w-full max-w-75 self-start border object-cover @4xl:max-w-90"
-      ></video>
+  {phone && phoneImage ? (
+    <div class="border-ink grid border-b @2xl:grid-cols-[21.75rem_minmax(0,1fr)] @4xl:grid-cols-[26.5rem_minmax(0,1fr)]">
+      <div class="dots-ground border-ink flex justify-center border-b p-6 @2xl:border-r @2xl:border-b-0 @4xl:p-8">
+        <div class="border-ink bg-paper isolate w-full max-w-75 self-start border @4xl:max-w-90">
+          <img
+            src={phoneImage.src}
+            width={phoneImage.attributes.width}
+            height={phoneImage.attributes.height}
+            alt={phone.alt[lang]}
+            loading="lazy"
+            decoding="async"
+            class={ink}
+          />
+        </div>
+      </div>
+      <ProjectHighlights lang={lang} highlights={highlights} stacked />
     </div>
-    <ProjectHighlights lang={lang} highlights={highlights} />
-  </div>
-  <picture>
-    <source
-      media="(max-width: 39.99rem)"
-      srcset={narrow.src}
-      width={narrow.attributes.width}
-      height={narrow.attributes.height}
-    />
-    <img
-      src={wide.src}
-      width={wide.attributes.width}
-      height={wide.attributes.height}
-      alt={panel.alt[lang]}
-      loading="lazy"
-      decoding="async"
-      class="border-ink h-auto w-full border-b"
-    />
-  </picture>
+  ) : (
+    <div class="border-ink border-b">
+      <ProjectHighlights lang={lang} highlights={highlights} />
+    </div>
+  )}
+  {image && wide && (
+    <div class="dots-ground border-ink flex justify-center border-b p-6 @2xl:p-14">
+      <picture class="border-ink bg-paper isolate block w-full max-w-3xl border">
+        {narrow && (
+          <source
+            media="(max-width: 39.99rem)"
+            srcset={narrow.src}
+            width={narrow.attributes.width}
+            height={narrow.attributes.height}
+          />
+        )}
+        <img
+          src={wide.src}
+          width={wide.attributes.width}
+          height={wide.attributes.height}
+          alt={image.alt[lang]}
+          loading="lazy"
+          decoding="async"
+          class={ink}
+        />
+      </picture>
+    </div>
+  )}
 </div>

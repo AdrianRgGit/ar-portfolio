@@ -15,9 +15,9 @@
 
 ### Proyecto
 
-- **R5. Una página por proyecto** con titular, ficha (cliente, año, servicio, papel, estado, tecnología), dos frases e imágenes. Una fila de la ficha sin dato no se pinta y cada valor acaba en punto. Las fichas cuentan además decisiones o resultados en puntos numerados y, si el proyecto tiene web pública, la enlazan. Ombra añade un vídeo y su panel; el vídeo se reproduce solo, sin sonido ni controles; con movimiento reducido se queda en su último fotograma. Aceptación: desde 960 px la ficha queda fija, con el sólido en el mismo hueco que en la portada y lo demás debajo; en una columna van titular, ficha y texto, el sólido con el alto que tenía en la portada y después lo demás.
-- **R6. Imágenes:** la ficha se ve completa con las que haya (D3), sin huecos vacíos y sin metadatos EXIF. Ninguna muestra caras (salvo la portada de Neural).
-- **R7. Automatizaciones** usa la misma página, con tres casos de una o dos frases en lugar de las dos frases. Donde los demás llevan imagen, usa su sólido.
+- **R5. Una página por proyecto** con titular, ficha (cliente, año, servicio, papel, estado, tecnología), dos frases y, debajo del sólido, dos o tres datos en grande: una cifra o una palabra y una frase que la explica. Una fila de la ficha sin dato no se pinta y cada valor acaba en punto. Si el proyecto tiene web pública, se enlaza. Aceptación: desde 960 px la ficha queda fija, con el sólido en el mismo hueco que en la portada y lo demás debajo; en una columna van titular, ficha y texto, el sólido con el alto que tenía en la portada y después lo demás.
+- **R6. Imágenes:** como mucho una captura de móvil y una de escritorio por proyecto, enmarcadas sobre el fondo de puntos y en tinta, sin sus colores. La ficha se ve completa sin ella y ninguna lleva metadatos EXIF ni muestra caras.
+- **R7. Automatizaciones** usa la misma página, con un caso en cada dato en grande y sin captura.
 
 ### Bio y navegación
 
@@ -61,8 +61,8 @@ El diseño de referencia, con los cambios de R3, R4, R9 y R15.
 
 | Proyecto | Cliente | Año | Tecnología | Imágenes disponibles |
 |---|---|---|---|---|
-| Ombra | Por confirmar | 2026 | Next.js, TypeScript, PostgreSQL, n8n, Claude | Vídeo y panel, con datos de ejemplo |
-| Chiclin | Producto propio | 2026 | Next.js, React, Tailwind, Supabase, PostgreSQL, Gemini | Pantalla de inicio, acceso y trama de la marca |
+| Ombra | Por confirmar | 2026 | Next.js, TypeScript, PostgreSQL, n8n, Claude | Conversación en el móvil y panel, con datos de ejemplo |
+| Chiclin | Producto propio | 2026 | Next.js, React, Tailwind, Supabase, PostgreSQL, Gemini | Pantalla de inicio |
 | Neural | Neural | 2025 | Next.js, Salesforce (leads) | Fotografías; sin capturas de la web |
 | Automatizaciones | Por confirmar | Por confirmar | n8n, Power Automate | Ninguna |
 

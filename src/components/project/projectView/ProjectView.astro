@@ -1,11 +1,9 @@
 ---
-import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
 import Header from "@/components/common/header/Header.astro";
 import NameBand from "@/components/common/nameBand/NameBand.astro";
 import Solid from "@/components/common/solid/Solid.astro";
-import ProjectHighlights from "@/components/project/projectHighlights/ProjectHighlights.astro";
 import ProjectStory from "@/components/project/projectStory/ProjectStory.astro";
 import { mailtoHref } from "@/data/contact";
 import { FULL_NAME, UI } from "@/data/ui";
@@ -21,7 +19,6 @@ const { lang, project } = Astro.props;
 const { id, data } = project;
 const t = UI[lang];
 const title = data.title[lang];
-const [main, ...rest] = data.images;
 const facts = [
   [t.client, data.client],
   [t.year, data.year],
@@ -37,9 +34,7 @@ const linkClass = "inline-flex min-h-11 items-center font-bold";
   lang={lang}
   route={id as RouteKey}
   title={`${title.replace(/\.$/, "")} · ${FULL_NAME}`}
-  description={
-    data.summary?.[lang] ?? data.description?.[lang] ?? data.cases?.[0]?.[lang] ?? t.description
-  }
+  description={data.description?.[lang] ?? data.summary[lang]}
 >
   <div class="flex h-dvh flex-col overflow-hidden">
     <Header lang={lang} route={id as RouteKey} />
@@ -72,28 +67,13 @@ const linkClass = "inline-flex min-h-11 items-center font-bold";
                 ))}
               </dl>
               <div>
-                {data.cases ? (
-                  <ol class="wide:mt-8 short:mt-2 mt-4">
-                    {data.cases.map((item, index) => (
-                      <li
-                        data-reveal
-                        style={`--i:${facts.length + index}`}
-                        class="border-ink short:py-1 flex gap-4 border-b py-2 first:pt-0"
-                      >
-                        <span class="font-mono text-sm">{String(index + 1).padStart(2, "0")}</span>
-                        <p class="wide:text-lg short:text-sm">{item[lang]}</p>
-                      </li>
-                    ))}
-                  </ol>
-                ) : (
-                  <p
-                    data-reveal
-                    style={`--i:${facts.length}`}
-                    class="wide:mt-8 wide:text-lg short:mt-2 short:text-sm mt-4"
-                  >
-                    {data.summary?.[lang]}
-                  </p>
-                )}
+                <p
+                  data-reveal
+                  style={`--i:${facts.length}`}
+                  class="wide:mt-8 wide:text-lg short:mt-2 short:text-sm mt-4"
+                >
+                  {data.summary[lang]}
+                </p>
                 <div class="wide:mt-6 short:mt-0 mt-2 flex flex-wrap gap-x-8">
                   <a href={pathFor("home", lang)} class={linkClass}>
                     <span class="link-dots link-line">{t.allWork}</span>
@@ -120,38 +100,7 @@ const linkClass = "inline-flex min-h-11 items-center font-bold";
             <Solid id={data.solid} class="absolute inset-0 size-full" />
           </div>
           <div class="bg-paper wide:[view-transition-name:below] order-3">
-            {data.story && data.highlights && (
-              <ProjectStory lang={lang} story={data.story} highlights={data.highlights} />
-            )}
-            {main && (
-              <Image
-                src={main.src}
-                data-reveal
-                alt={main.alt[lang]}
-                widths={[640, 1040, 1600]}
-                sizes="(min-width: 60rem) calc(100vw - 25rem), 100vw"
-                class="border-ink wide:aspect-[16/10] w-full border-b object-cover"
-              />
-            )}
-            {!data.story && data.highlights && (
-              <div class="border-ink @container border-b">
-                <ProjectHighlights lang={lang} highlights={data.highlights} />
-              </div>
-            )}
-            {rest.length > 0 && (
-              <div class="grid grid-cols-2">
-                {rest.map((image) => (
-                  <Image
-                    src={image.src}
-                    data-reveal
-                    alt={image.alt[lang]}
-                    widths={[360, 720, 1040]}
-                    sizes="(min-width: 60rem) 35vw, 50vw"
-                    class="border-ink aspect-[4/3] size-full border-b object-cover odd:border-r"
-                  />
-                ))}
-              </div>
-            )}
+            <ProjectStory lang={lang} project={data} />
           </div>
         </div>
       </div>
