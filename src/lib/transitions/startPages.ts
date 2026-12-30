@@ -32,6 +32,16 @@ const isTravel = (from: URL, to: URL) =>
   pushStep(from, to) === 0 &&
   paths("home-paths").includes(from.pathname) !== paths("home-paths").includes(to.pathname);
 
+/**
+ * Cómo salir de una ficha desplazada: en dos columnas se desplaza solo la derecha; en una, la
+ * página entera, y entonces se empuja como entre Trabajos y Bio.
+ */
+const scrolledPart = () => {
+  if (!document.querySelector("[data-current-project]")) return undefined;
+  if (document.querySelector("[data-below-scroll]")?.scrollTop) return "column";
+  return document.querySelector("main")?.scrollTop ? "page" : undefined;
+};
+
 /** Espera a las imágenes de la página que llega (como mucho 1,5 s) para que no aparezcan tarde. */
 const decodeImages = async (page: Document) => {
   const images = [...page.querySelectorAll<HTMLImageElement>("main img")].map((image) => {
@@ -72,6 +82,15 @@ export function startPages() {
     event.loader = async () => {
       await load();
       await decodeImages(event.newDocument);
+      // Lo último antes de capturar: mientras carga aún se puede desplazar.
+      const scrolled = push ? undefined : scrolledPart();
+      if (scrolled) root.dataset["scrolled"] = scrolled;
+      if (scrolled === "page" && travel) {
+        travel = false;
+        delete root.dataset["travel"];
+        push = "right";
+        root.dataset["push"] = push;
+      }
     };
   });
 
@@ -87,10 +106,13 @@ export function startPages() {
     if (push || travel || root.lang !== document.documentElement.lang) root.dataset["pushed"] = "";
     if (push) root.dataset["push"] = push;
     if (travel) root.dataset["travel"] = "";
+    const { scrolled } = document.documentElement.dataset;
+    if (scrolled) root.dataset["scrolled"] = scrolled;
     root.dataset["to"] = document.documentElement.dataset["to"] ?? "";
     void event.viewTransition.finished.finally(() => {
       delete document.documentElement.dataset["push"];
       delete document.documentElement.dataset["travel"];
+      delete document.documentElement.dataset["scrolled"];
     });
   });
 
