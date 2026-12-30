@@ -36,7 +36,7 @@ Metadatos, `hreflang`, Open Graph, sitemap y robots en `src/lib/seo/`; `SITE_URL
 
 ### Pasos manuales
 1. Antes de PR 1: conectar el repo al proyecto `ar-portfolio` de Vercel (rama de producción `main`), para tener vista previa en cada PR.
-2. Aportar capturas de Neural, datos de 2.4 del spec.
+2. Aportar los datos de 2.4 del spec.
 3. Comprar el dominio y asignarlo en Vercel.
 4. Proteger `main` y `dev` en GitHub, si no está hecho.
 5. Aprobar el paso de `dev` a `main`.

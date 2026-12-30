@@ -3,10 +3,10 @@ import type { GetStaticPaths } from "astro";
 
 import ProjectView from "@/components/project/projectView/ProjectView.astro";
 import { slugFor, type RouteKey } from "@/lib/i18n/routes";
-import { getProjects } from "@/lib/projects/getProjects";
+import { getOpenProjects } from "@/lib/projects/getProjects";
 
 export const getStaticPaths = (async () =>
-  (await getProjects()).map((project) => ({
+  (await getOpenProjects()).map((project) => ({
     params: { slug: slugFor(project.id as RouteKey, "en") },
     props: { project },
   }))) satisfies GetStaticPaths;
