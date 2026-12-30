@@ -5,7 +5,7 @@ import type { Lang } from "@/lib/i18n/routes";
 
 interface Props {
   lang: Lang;
-  highlights: CollectionEntry<"projects">["data"]["highlights"];
+  highlights: NonNullable<CollectionEntry<"projects">["data"]["highlights"]>;
   /** Uno debajo de otro, para ir junto a una captura de móvil. */
   stacked?: boolean;
 }

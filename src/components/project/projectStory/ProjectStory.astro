@@ -2,6 +2,7 @@
 import { getImage } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
+import ProjectCase from "@/components/project/projectCase/ProjectCase.astro";
 import ProjectHighlights from "@/components/project/projectHighlights/ProjectHighlights.astro";
 import type { Lang } from "@/lib/i18n/routes";
 
@@ -11,7 +12,7 @@ interface Props {
 }
 
 const { lang, project } = Astro.props;
-const { phone, highlights, image } = project;
+const { phone, highlights, story, image } = project;
 const phoneImage = phone && (await getImage({ src: phone.src }));
 const wide = image && (await getImage({ src: image.src }));
 const narrow = image?.narrow && (await getImage({ src: image.narrow }));
@@ -35,11 +36,13 @@ const mono = "h-auto w-full grayscale";
           />
         </div>
       </div>
-      <ProjectHighlights lang={lang} highlights={highlights} stacked />
+      {story && <ProjectCase lang={lang} story={story} />}
+      {highlights && <ProjectHighlights lang={lang} highlights={highlights} stacked />}
     </div>
   ) : (
     <div class="border-ink border-b">
-      <ProjectHighlights lang={lang} highlights={highlights} />
+      {story && <ProjectCase lang={lang} story={story} />}
+      {highlights && <ProjectHighlights lang={lang} highlights={highlights} />}
     </div>
   )}
   {image && wide && (
