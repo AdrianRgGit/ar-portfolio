@@ -8,7 +8,7 @@
 
 ### Portada
 
-- **R1. Índice de cuatro proyectos** (Ombra, Chiclin, Neural, Automatizaciones), con uno siempre abierto. Aceptación: cada fila es un botón con `aria-expanded`, funciona con teclado y al abrirla cambian el sólido y el titular. El desplegable lleva solo las tecnologías entre corchetes y «Ver proyecto».
+- **R1. Índice de cuatro proyectos** (Ombra, Chiclin, Neural, Automatizaciones), con uno siempre abierto. Aceptación: cada fila es un botón con `aria-expanded`, funciona con teclado y al abrirla cambian el sólido y el titular. El desplegable lleva solo las tecnologías entre corchetes y «Ver proyecto», o «Próximamente» sin enlace si el proyecto aún no tiene página.
 - **R2. Sólido en matriz de puntos,** uno por proyecto, con la luz siguiendo al cursor. Aceptación: el sólido inicial llega en el HTML y se ve entero, con el fondo de puntos hasta los bordes; la luz solo se mueve con ratón y sin movimiento reducido.
 - **R3. Identidad y contacto a la vista** (D5): nombre completo, rol, «Escríbeme» y cambio de idioma. «Escríbeme» es un enlace de correo con asunto prefijado en el idioma de la página. Aceptación: se ven sin desplazarse a 1440 y a 390 px.
 - **R4. Una columna (por debajo de 960 px):** titular, índice y sólido, con el sólido ocupando el alto que sobre. En tablet, las tecnologías y «Ver proyecto» van en una línea.
@@ -17,7 +17,7 @@
 
 - **R5. Una página por proyecto** con titular, ficha (cliente, año, servicio, papel, estado, tecnología), dos frases y, debajo del sólido, dos o tres datos en grande: una cifra o una palabra y una frase que la explica. Chiclin lleva en su lugar tres filas: problema, solución y resultado; Neural, el índice de sus webs y el recorrido de un contacto hasta Salesforce. Una fila de la ficha sin dato no se pinta y cada valor acaba en punto. Si el proyecto tiene web pública, se enlaza. Aceptación: desde 960 px la ficha queda fija, con el sólido en el mismo hueco que en la portada y lo demás debajo; en una columna van titular, ficha y texto, el sólido con el alto que tenía en la portada y después lo demás.
 - **R6. Imágenes:** como mucho una captura de móvil y una de escritorio por proyecto, enmarcadas con filete sobre el fondo liso y en blanco y negro. La ficha se ve completa sin ella y ninguna lleva metadatos EXIF ni muestra caras.
-- **R7. Automatizaciones** usa la misma página, con un caso en cada dato en grande y sin captura.
+- **R7. Automatizaciones** sale en la portada como «Próximamente», sin página ni entrada en el sitemap (`comingSoon`), hasta que lleguen sus casos. Después usa la misma página, con un caso en cada dato en grande y sin captura.
 
 ### Bio y navegación
 

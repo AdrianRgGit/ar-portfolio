@@ -51,13 +51,19 @@ const { lang, projects } = Astro.props;
             <span>[{name}]</span>
           ))}
         </p>
-        <a
-          href={pathFor(id as RouteKey, lang)}
-          class="sm:max-wide:mt-0 sm:max-wide:shrink-0 sm:max-wide:self-center mt-auto inline-flex min-h-11 items-center self-end font-bold"
-        >
-          <span class="link-dots link-line">{UI[lang].view}</span>
-          <span class="sr-only">: {data.title[lang]}</span>
-        </a>
+        {data.comingSoon ? (
+          <span class="sm:max-wide:mt-0 sm:max-wide:shrink-0 sm:max-wide:self-center mt-auto inline-flex min-h-11 items-center self-end font-bold opacity-60">
+            {UI[lang].soon}
+          </span>
+        ) : (
+          <a
+            href={pathFor(id as RouteKey, lang)}
+            class="sm:max-wide:mt-0 sm:max-wide:shrink-0 sm:max-wide:self-center mt-auto inline-flex min-h-11 items-center self-end font-bold"
+          >
+            <span class="link-dots link-line">{UI[lang].view}</span>
+            <span class="sr-only">: {data.title[lang]}</span>
+          </a>
+        )}
       </div>
     </li>
   ))}

@@ -1,6 +1,7 @@
 {
   "order": 4,
   "solid": 4,
+  "comingSoon": true,
   "title": {
     "es": "Automatizaciones.",
     "en": "Automations."

@@ -8,6 +8,8 @@ export function projectSchema<Image extends z.ZodType>(image: () => Image) {
       id: z.string().optional(),
       order: z.number().int().positive(),
       solid: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+      /** Sale en la portada, pero todavía sin página. */
+      comingSoon: z.boolean().default(false),
       title: localized,
       tag: localized,
       client: z.string().optional(),
