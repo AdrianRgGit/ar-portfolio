@@ -33,3 +33,9 @@ test("el sitemap lista las doce páginas", () => {
   assert.equal(xml.match(/<loc>/g).length, 12);
   assert.match(xml, /hreflang="en" href="https:\/\/ejemplo\.test\/en\/neural\/"/);
 });
+
+test("un proyecto sin página no sale en el sitemap", () => {
+  const xml = sitemapXml(site, ["automations"]);
+  assert.equal(xml.match(/<loc>/g).length, 10);
+  assert.doesNotMatch(xml, /automat/);
+});

@@ -31,17 +31,20 @@ test("falta una traducción y el esquema falla", () => {
   assert.equal(schema.safeParse(project).success, false);
 });
 
-test("cada proyecto tiene dos frases o sus casos", () => {
-  const project = read("ombra.json");
-  delete project.summary;
-  assert.equal(schema.safeParse(project).success, false);
+test("cada proyecto tiene resumen y datos en grande", () => {
+  for (const field of ["summary", "highlights"]) {
+    const project = read("ombra.json");
+    delete project[field];
+    assert.equal(schema.safeParse(project).success, false, field);
+  }
 });
 
 test("el contenido no tiene huecos entre corchetes y sus imágenes existen", () => {
   for (const file of readdirSync(dir)) {
     assert.doesNotMatch(readFileSync(`${dir}/${file}`, "utf8"), /\[[A-ZÁÉÍÓÚÑ ]{3,}\]/);
-    for (const image of (read(file).images ?? []).map((item) => item.src))
-      if (image) assert.ok(existsSync(`${dir}/${image}`), `${file}: ${image}`);
+    const { image, phone } = read(file);
+    for (const path of [image?.src, image?.narrow, phone?.src])
+      if (path) assert.ok(existsSync(`${dir}/${path}`), `${file}: ${path}`);
   }
 });
 
@@ -55,9 +58,4 @@ test("las imágenes del repo no llevan metadatos", async () => {
     const { exif, xmp, iptc } = await sharp(file).metadata();
     assert.equal(exif ?? xmp ?? iptc, undefined, file);
   }
-});
-
-test("los proyectos con casos tienen su propia descripción", () => {
-  for (const project of projects().filter((item) => item.cases))
-    assert.ok(project.description?.es && project.description?.en, project.id);
 });

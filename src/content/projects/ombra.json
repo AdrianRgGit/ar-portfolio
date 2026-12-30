@@ -22,54 +22,51 @@
     "es": "Actualmente en funcionamiento en dos empresas",
     "en": "Currently running at two companies"
   },
-  "story": {
-    "video": {
-      "src": "/media/ombra-presupuesto.mp4",
-      "poster": "../../assets/projects/ombra/video-poster.webp",
-      "label": {
-        "es": "Un audio acaba en un presupuesto guardado",
-        "en": "A voice note ends up as a saved quote (app in Spanish)"
+  "highlights": [
+    {
+      "title": {
+        "es": "Minutos.",
+        "en": "Minutes."
+      },
+      "text": {
+        "es": "«Mi amigo dejaba los domingos para gestionar la semana. Ahora lo hace entre semana, en minutos».",
+        "en": "“My friend used to set Sundays aside to manage the week. Now he does it on weekdays, in minutes.”"
       }
     },
-    "highlights": [
-      {
-        "title": {
-          "es": "Resultado",
-          "en": "Outcome"
-        },
-        "text": {
-          "es": "«Mi amigo dejaba los domingos para gestionar la semana. Ahora lo hace entre semana, en minutos».",
-          "en": "“My friend used to set Sundays aside to manage the week. Now he does it on weekdays, in minutes.”"
-        }
+    {
+      "title": {
+        "es": "Un «sí».",
+        "en": "One “yes”."
       },
-      {
-        "title": {
-          "es": "La IA interpreta, pero no decide.",
-          "en": "The AI interprets, but does not decide."
-        },
-        "text": {
-          "es": "Entiende lo que se pide; el código prepara el documento y espera un «sí».",
-          "en": "It understands the request; the code prepares the document and waits for a “yes”."
-        }
+      "text": {
+        "es": "La IA interpreta, pero no decide: el código prepara el documento y espera.",
+        "en": "The AI interprets, but does not decide: the code prepares the document and waits."
+      }
+    },
+    {
+      "title": {
+        "es": "2 empresas.",
+        "en": "2 companies."
       },
-      {
-        "title": {
-          "es": "Nadie ve datos de otro cliente.",
-          "en": "Nobody sees another client’s data."
-        },
-        "text": {
-          "es": "De qué empresa es cada petición lo decide el servidor, nunca el móvil.",
-          "en": "The server, never the phone, decides which company each request belongs to."
-        }
+      "text": {
+        "es": "Ninguna ve datos de la otra: lo decide el servidor, nunca el móvil.",
+        "en": "Neither sees the other’s data: the server decides, never the phone."
       }
-    ],
-    "panel": {
-      "image": "../../assets/projects/ombra/portal.webp",
-      "narrow": "../../assets/projects/ombra/portal-narrow.webp",
-      "alt": {
-        "es": "Portal de Ombra: uso y costes de IA, con el gasto por día.",
-        "en": "Ombra’s admin portal: AI usage and costs, with daily spend."
-      }
+    }
+  ],
+  "phone": {
+    "src": "../../assets/projects/ombra/phone.webp",
+    "alt": {
+      "es": "Conversación en Ombra: se pide un presupuesto, se confirma con un «sí» y queda guardado.",
+      "en": "Ombra chat (in Spanish): a quote is requested, confirmed with a “yes” and saved."
+    }
+  },
+  "image": {
+    "src": "../../assets/projects/ombra/portal.webp",
+    "narrow": "../../assets/projects/ombra/portal-narrow.webp",
+    "alt": {
+      "es": "Portal de Ombra: uso y costes de IA, con el gasto por día.",
+      "en": "Ombra’s admin portal: AI usage and costs, with daily spend."
     }
   }
 }
