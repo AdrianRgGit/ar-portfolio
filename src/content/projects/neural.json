@@ -11,13 +11,40 @@
   },
   "client": "Neural",
   "year": 2025,
-  "service": {
+  "role": {
     "es": "Diseño y desarrollo web",
     "en": "Web design and development"
+  },
+  "status": {
+    "es": "Publicada",
+    "en": "Live"
   },
   "technology": ["Next.js", "Salesforce"],
   "summary": {
     "es": "Neural reúne atención a la salud cerebral en cada etapa de la vida. Diseñé y desarrollé su web corporativa, con información clara y los contactos conectados a Salesforce.",
     "en": "Neural brings together brain health care at every stage of life. I designed and developed its corporate website, with clear information and leads connected to Salesforce."
-  }
+  },
+  "highlights": [
+    {
+      "title": {
+        "es": "El recorrido empieza en la persona.",
+        "en": "The journey starts with the person."
+      },
+      "text": {
+        "es": "Primero, qué necesita; después, cómo trabaja el equipo y cuál es el siguiente paso. El orden es el mismo en escritorio y en móvil.",
+        "en": "First, what they need; then, how the team works and what the next step is. The order is the same on desktop and mobile."
+      }
+    },
+    {
+      "title": {
+        "es": "Cuatro webs, una misma forma de cuidar.",
+        "en": "Four websites, one way of caring."
+      },
+      "text": {
+        "es": "Neural es el punto de partida; Kids, Mentalia e Intensive tienen su propia web para necesidades distintas.",
+        "en": "Neural is the starting point; Kids, Mentalia and Intensive each have their own website for a different need."
+      }
+    }
+  ],
+  "url": "https://www.neural.es/"
 }

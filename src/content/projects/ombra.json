@@ -22,6 +22,38 @@
     "es": "Actualmente en funcionamiento en dos empresas",
     "en": "Currently running at two companies"
   },
+  "highlights": [
+    {
+      "title": {
+        "es": "Resultado",
+        "en": "Outcome"
+      },
+      "text": {
+        "es": "«Mi amigo dejaba los domingos para gestionar la semana. Ahora lo hace entre semana, en minutos».",
+        "en": "“My friend used to set Sundays aside to manage the week. Now he does it on weekdays, in minutes.”"
+      }
+    },
+    {
+      "title": {
+        "es": "La IA interpreta, pero no decide.",
+        "en": "The AI interprets, but does not decide."
+      },
+      "text": {
+        "es": "Entiende lo que se pide; el código prepara el documento y espera un «sí».",
+        "en": "It understands the request; the code prepares the document and waits for a “yes”."
+      }
+    },
+    {
+      "title": {
+        "es": "Nadie ve datos de otro cliente.",
+        "en": "Nobody sees another client’s data."
+      },
+      "text": {
+        "es": "De qué empresa es cada petición lo decide el servidor, nunca el móvil.",
+        "en": "The server, never the phone, decides which company each request belongs to."
+      }
+    }
+  ],
   "story": {
     "video": {
       "src": "/media/ombra-presupuesto.mp4",
@@ -31,38 +63,6 @@
         "en": "A voice note ends up as a saved quote (app in Spanish)"
       }
     },
-    "highlights": [
-      {
-        "title": {
-          "es": "Resultado",
-          "en": "Outcome"
-        },
-        "text": {
-          "es": "«Mi amigo dejaba los domingos para gestionar la semana. Ahora lo hace entre semana, en minutos».",
-          "en": "“My friend used to set Sundays aside to manage the week. Now he does it on weekdays, in minutes.”"
-        }
-      },
-      {
-        "title": {
-          "es": "La IA interpreta, pero no decide.",
-          "en": "The AI interprets, but does not decide."
-        },
-        "text": {
-          "es": "Entiende lo que se pide; el código prepara el documento y espera un «sí».",
-          "en": "It understands the request; the code prepares the document and waits for a “yes”."
-        }
-      },
-      {
-        "title": {
-          "es": "Nadie ve datos de otro cliente.",
-          "en": "Nobody sees another client’s data."
-        },
-        "text": {
-          "es": "De qué empresa es cada petición lo decide el servidor, nunca el móvil.",
-          "en": "The server, never the phone, decides which company each request belongs to."
-        }
-      }
-    ],
     "panel": {
       "image": "../../assets/projects/ombra/portal.webp",
       "narrow": "../../assets/projects/ombra/portal-narrow.webp",

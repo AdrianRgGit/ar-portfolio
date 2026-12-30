@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import type { Lang } from "@/lib/i18n/routes";
+
+interface Props {
+  lang: Lang;
+  highlights: NonNullable<CollectionEntry<"projects">["data"]["highlights"]>;
+}
+
+const { lang, highlights } = Astro.props;
+const number = (index: number) => String(index + 1).padStart(2, "0");
+---
+
+<ol class="flex flex-col">
+  {highlights.map((item, index) => (
+    <li class="border-ink flex flex-1 flex-col justify-center gap-2 border-b px-8 py-4 last:border-b-0">
+      <span aria-hidden="true" class="font-mono text-sm">
+        {number(index)}
+      </span>
+      <h2 class="font-bold @4xl:text-xl">{item.title[lang]}</h2>
+      <p class="@4xl:text-lg">{item.text[lang]}</p>
+    </li>
+  ))}
+</ol>

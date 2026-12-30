@@ -2,21 +2,22 @@
 import { getImage } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
+import ProjectHighlights from "@/components/project/projectHighlights/ProjectHighlights.astro";
 import type { Lang } from "@/lib/i18n/routes";
 
 interface Props {
   lang: Lang;
   story: NonNullable<CollectionEntry<"projects">["data"]["story"]>;
+  highlights: NonNullable<CollectionEntry<"projects">["data"]["highlights"]>;
 }
 
-const { lang, story } = Astro.props;
-const { video, highlights, panel } = story;
+const { lang, story, highlights } = Astro.props;
+const { video, panel } = story;
 const [wide, narrow, poster] = await Promise.all([
   getImage({ src: panel.image }),
   getImage({ src: panel.narrow }),
   getImage({ src: video.poster }),
 ]);
-const number = (index: number) => String(index + 1).padStart(2, "0");
 ---
 
 <div class="@container">
@@ -35,17 +36,7 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
         class="border-ink aspect-[412/839] h-auto w-full max-w-75 self-start border object-cover @4xl:max-w-90"
       ></video>
     </div>
-    <ol class="flex flex-col">
-      {highlights.map((item, index) => (
-        <li class="border-ink flex flex-1 flex-col justify-center gap-2 border-b px-8 py-4 last:border-b-0">
-          <span aria-hidden="true" class="font-mono text-sm">
-            {number(index)}
-          </span>
-          <h2 class="font-bold @4xl:text-xl">{item.title[lang]}</h2>
-          <p class="@4xl:text-lg">{item.text[lang]}</p>
-        </li>
-      ))}
-    </ol>
+    <ProjectHighlights lang={lang} highlights={highlights} />
   </div>
   <picture>
     <source

@@ -5,6 +5,7 @@ import type { CollectionEntry } from "astro:content";
 import Header from "@/components/common/header/Header.astro";
 import NameBand from "@/components/common/nameBand/NameBand.astro";
 import Solid from "@/components/common/solid/Solid.astro";
+import ProjectHighlights from "@/components/project/projectHighlights/ProjectHighlights.astro";
 import ProjectStory from "@/components/project/projectStory/ProjectStory.astro";
 import { mailtoHref } from "@/data/contact";
 import { FULL_NAME, UI } from "@/data/ui";
@@ -97,6 +98,11 @@ const linkClass = "inline-flex min-h-11 items-center font-bold";
                   <a href={pathFor("home", lang)} class={linkClass}>
                     <span class="link-dots link-line">{t.allWork}</span>
                   </a>
+                  {data.url && (
+                    <a href={data.url} target="_blank" rel="noopener" class={linkClass}>
+                      <span class="link-dots link-line">{t.visit}</span>
+                    </a>
+                  )}
                   <a href={mailtoHref(lang)} class={linkClass}>
                     <span class="link-dots link-line">{t.write}</span>
                   </a>
@@ -114,7 +120,9 @@ const linkClass = "inline-flex min-h-11 items-center font-bold";
             <Solid id={data.solid} class="absolute inset-0 size-full" />
           </div>
           <div class="bg-paper wide:[view-transition-name:below] order-3">
-            {data.story && <ProjectStory lang={lang} story={data.story} />}
+            {data.story && data.highlights && (
+              <ProjectStory lang={lang} story={data.story} highlights={data.highlights} />
+            )}
             {main && (
               <Image
                 src={main.src}
@@ -124,6 +132,11 @@ const linkClass = "inline-flex min-h-11 items-center font-bold";
                 sizes="(min-width: 60rem) calc(100vw - 25rem), 100vw"
                 class="border-ink wide:aspect-[16/10] w-full border-b object-cover"
               />
+            )}
+            {!data.story && data.highlights && (
+              <div class="border-ink @container border-b">
+                <ProjectHighlights lang={lang} highlights={data.highlights} />
+              </div>
             )}
             {rest.length > 0 && (
               <div class="grid grid-cols-2">
