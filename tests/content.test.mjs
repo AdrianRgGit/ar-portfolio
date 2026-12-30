@@ -31,12 +31,13 @@ test("falta una traducción y el esquema falla", () => {
   assert.equal(schema.safeParse(project).success, false);
 });
 
-test("cada proyecto tiene resumen y datos en grande", () => {
-  for (const field of ["summary", "highlights"]) {
-    const project = read("ombra.json");
-    delete project[field];
-    assert.equal(schema.safeParse(project).success, false, field);
-  }
+test("cada proyecto tiene resumen y algo debajo del sólido", () => {
+  const noSummary = read("ombra.json");
+  delete noSummary.summary;
+  assert.equal(schema.safeParse(noSummary).success, false);
+  const empty = read("automations.json");
+  delete empty.highlights;
+  assert.equal(schema.safeParse(empty).success, false);
 });
 
 test("el contenido no tiene huecos entre corchetes y sus imágenes existen", () => {
