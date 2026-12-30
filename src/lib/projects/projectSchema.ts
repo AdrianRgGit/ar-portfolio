@@ -46,17 +46,24 @@ export function projectSchema<Image extends z.ZodType>(image: () => Image) {
         .array(z.strictObject({ title: localized, text: localized }))
         .length(4)
         .optional(),
-      /** Captura de móvil, junto a los datos en grande. */
-      phone: z.strictObject({ src: image(), alt: localized }).optional(),
-      /** Captura de escritorio, debajo; narrow es su recorte para pantallas estrechas. */
+      /** Captura de móvil, al lado de la de escritorio. */
+      phone: z
+        .strictObject({ src: image(), alt: localized, caption: localized.optional() })
+        .optional(),
+      /** Captura de escritorio; narrow es su recorte para pantallas estrechas. */
       image: z
-        .strictObject({ src: image(), narrow: image().optional(), alt: localized })
+        .strictObject({
+          src: image(),
+          narrow: image().optional(),
+          alt: localized,
+          caption: localized.optional(),
+        })
         .optional(),
       /** Web pública del proyecto. */
       url: z.url({ protocol: /^https$/ }).optional(),
     })
     .refine(
-      (project) => project.highlights || project.story || project.sites,
-      "Falta highlights, story o sites",
+      (project) => project.highlights || project.story || project.sites || project.phone,
+      "Falta highlights, story, sites o phone",
     );
 }

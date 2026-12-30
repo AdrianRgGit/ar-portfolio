@@ -91,7 +91,10 @@ const linkClass = "inline-flex min-h-11 items-center font-bold";
             </div>
           </div>
         </div>
-        <div class="wide:@container wide:col-start-2 wide:row-start-1 wide:block wide:min-h-0 wide:min-w-0 wide:overflow-y-auto wide:[scrollbar-width:none] contents">
+        <div
+          data-below-scroll
+          class="wide:@container wide:col-start-2 wide:row-start-1 wide:block wide:min-h-0 wide:min-w-0 wide:overflow-y-auto wide:[scrollbar-width:none] contents"
+        >
           {/* El mismo hueco que en la portada: allí quita a la columna el alto de la banda del título. */}
           <div
             data-solid-box
