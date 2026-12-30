@@ -64,55 +64,61 @@ const decodeImages = async (page: Document) => {
 export function startPages() {
   let push: string | undefined;
   let travel = false;
+  let scrolled: string | undefined;
+  let to = "";
   let stage: number | undefined;
+  let latest: object | undefined;
+
+  /** Deja en la raíz lo que pide esta transición y quita lo de una anterior sin terminar. */
+  const mark = (root: HTMLElement) => {
+    const marks = { push, travel: travel ? "" : undefined, scrolled, to };
+    for (const [name, value] of Object.entries(marks)) {
+      if (value === undefined) delete root.dataset[name];
+      else root.dataset[name] = value;
+    }
+  };
 
   document.addEventListener("astro:before-preparation", (event) => {
-    const step = pushStep(event.from, event.to);
-    push = step === 0 ? undefined : step > 0 ? "left" : "right";
-    const root = document.documentElement;
-    travel = isTravel(event.from, event.to);
-    if (travel) root.dataset["travel"] = "";
-    root.dataset["to"] = paths("home-paths").includes(event.to.pathname) ? "home" : "project";
-    // En una columna, la ficha copia el alto que tenía el sólido en la portada.
-    stage = document.querySelector("[data-stage]")?.clientHeight ?? stage;
-    // Antes de capturar la página actual, para que salga entera.
-    if (push) root.dataset["push"] = push;
-
     const load = event.loader;
     event.loader = async () => {
       await load();
       await decodeImages(event.newDocument);
+
       // Lo último antes de capturar: mientras carga aún se puede desplazar.
-      const scrolled = push ? undefined : scrolledPart();
-      if (scrolled) root.dataset["scrolled"] = scrolled;
+      const step = pushStep(event.from, event.to);
+      push = step === 0 ? undefined : step > 0 ? "left" : "right";
+      travel = isTravel(event.from, event.to);
+      scrolled = push ? undefined : scrolledPart();
       if (scrolled === "page" && travel) {
         travel = false;
-        delete root.dataset["travel"];
         push = "right";
-        root.dataset["push"] = push;
       }
+      to = paths("home-paths").includes(event.to.pathname) ? "home" : "project";
+      // En una columna, la ficha copia el alto que tenía el sólido en la portada.
+      stage = document.querySelector("[data-stage]")?.clientHeight ?? stage;
+      latest = event;
+      mark(document.documentElement);
     };
   });
 
   document.addEventListener("astro:before-swap", (event) => {
     const root = event.newDocument.documentElement;
     root.classList.add("js");
-    // Si la página llega empujando, o es la misma en otro idioma, viene entera: sin revelados.
     if (stage) root.style.setProperty("--stage", `${stage}px`);
     // El sólido llega con la luz que tenía: al abrir la ficha solo cambia el color.
     const drawn = document.querySelector("[data-stage] path")?.getAttribute("d");
     if (travel && drawn)
       event.newDocument.querySelector("[data-solid-box] path")?.setAttribute("d", drawn);
+    // Si la página llega empujando, o es la misma en otro idioma, viene entera: sin revelados.
     if (push || travel || root.lang !== document.documentElement.lang) root.dataset["pushed"] = "";
-    if (push) root.dataset["push"] = push;
-    if (travel) root.dataset["travel"] = "";
-    const { scrolled } = document.documentElement.dataset;
-    if (scrolled) root.dataset["scrolled"] = scrolled;
-    root.dataset["to"] = document.documentElement.dataset["to"] ?? "";
+    mark(root);
+    const current = latest;
     void event.viewTransition.finished.finally(() => {
-      delete document.documentElement.dataset["push"];
-      delete document.documentElement.dataset["travel"];
-      delete document.documentElement.dataset["scrolled"];
+      // Si ya ha empezado otra, las marcas son suyas.
+      if (current !== latest) return;
+      push = scrolled = undefined;
+      travel = false;
+      mark(document.documentElement);
     });
   });
 
