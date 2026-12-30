@@ -16,7 +16,7 @@
 ### Proyecto
 
 - **R5. Una página por proyecto** con titular, ficha (cliente, año, servicio, papel, estado, tecnología), dos frases y, debajo del sólido, dos o tres datos en grande: una cifra o una palabra y una frase que la explica. Una fila de la ficha sin dato no se pinta y cada valor acaba en punto. Si el proyecto tiene web pública, se enlaza. Aceptación: desde 960 px la ficha queda fija, con el sólido en el mismo hueco que en la portada y lo demás debajo; en una columna van titular, ficha y texto, el sólido con el alto que tenía en la portada y después lo demás.
-- **R6. Imágenes:** como mucho una captura de móvil y una de escritorio por proyecto, enmarcadas sobre el fondo de puntos y en tinta, sin sus colores. La ficha se ve completa sin ella y ninguna lleva metadatos EXIF ni muestra caras.
+- **R6. Imágenes:** como mucho una captura de móvil y una de escritorio por proyecto, enmarcadas con filete sobre el fondo liso y en blanco y negro. La ficha se ve completa sin ella y ninguna lleva metadatos EXIF ni muestra caras.
 - **R7. Automatizaciones** usa la misma página, con un caso en cada dato en grande y sin captura.
 
 ### Bio y navegación

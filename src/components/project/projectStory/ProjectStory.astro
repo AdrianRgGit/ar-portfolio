@@ -15,15 +15,15 @@ const { phone, highlights, image } = project;
 const phoneImage = phone && (await getImage({ src: phone.src }));
 const wide = image && (await getImage({ src: image.src }));
 const narrow = image?.narrow && (await getImage({ src: image.narrow }));
-// En tinta sobre el papel: las capturas no traen sus colores a la ficha.
-const ink = "h-auto w-full mix-blend-multiply brightness-110 grayscale";
+// En blanco y negro: las capturas no traen sus colores a la ficha.
+const mono = "h-auto w-full grayscale";
 ---
 
 <div class="@container">
   {phone && phoneImage ? (
     <div class="border-ink grid border-b @2xl:grid-cols-[21.75rem_minmax(0,1fr)] @4xl:grid-cols-[26.5rem_minmax(0,1fr)]">
-      <div class="dots-ground border-ink flex justify-center border-b p-6 @2xl:border-r @2xl:border-b-0 @4xl:p-8">
-        <div class="border-ink bg-paper isolate w-full max-w-75 self-start border @4xl:max-w-90">
+      <div class="border-ink flex justify-center border-b p-6 @2xl:border-r @2xl:border-b-0 @4xl:p-8">
+        <div class="border-ink w-full max-w-75 self-start border @4xl:max-w-90">
           <img
             src={phoneImage.src}
             width={phoneImage.attributes.width}
@@ -31,7 +31,7 @@ const ink = "h-auto w-full mix-blend-multiply brightness-110 grayscale";
             alt={phone.alt[lang]}
             loading="lazy"
             decoding="async"
-            class={ink}
+            class={mono}
           />
         </div>
       </div>
@@ -43,8 +43,8 @@ const ink = "h-auto w-full mix-blend-multiply brightness-110 grayscale";
     </div>
   )}
   {image && wide && (
-    <div class="dots-ground border-ink flex justify-center border-b p-6 @2xl:p-14">
-      <picture class="border-ink bg-paper isolate block w-full max-w-3xl border">
+    <div class="border-ink flex justify-center border-b p-6 @2xl:p-14">
+      <picture class="border-ink block w-full max-w-3xl border">
         {narrow && (
           <source
             media="(max-width: 39.99rem)"
@@ -60,7 +60,7 @@ const ink = "h-auto w-full mix-blend-multiply brightness-110 grayscale";
           alt={image.alt[lang]}
           loading="lazy"
           decoding="async"
-          class={ink}
+          class={mono}
         />
       </picture>
     </div>

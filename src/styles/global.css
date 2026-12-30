@@ -18,17 +18,6 @@
   --font-mono: "DM Mono", ui-monospace, monospace;
 }
 
-/* Fondo de puntos de los sólidos, para apoyar las capturas. */
-@utility dots-ground {
-  background-image: conic-gradient(
-    from 90deg at 2px 2px,
-    #0000 50%,
-    var(--color-ink) 0 75%,
-    #0000 0
-  );
-  background-size: 11px 11px;
-}
-
 /* Tinta de la trama que sale detrás de un enlace y de su subrayado; se funden al señalarlo. */
 @property --dots {
   syntax: "<color>";
