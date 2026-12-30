@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import type { Lang } from "@/lib/i18n/routes";
+
+interface Props {
+  lang: Lang;
+  sites: NonNullable<CollectionEntry<"projects">["data"]["sites"]>;
+}
+
+const { lang, sites } = Astro.props;
+---
+
+<ol>
+  {sites.map(({ name, focus, url }, index) => (
+    <li class="border-ink border-b last:border-b-0">
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener"
+        class="group hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-x-4 px-8 py-5 @2xl:grid-cols-[2rem_12rem_minmax(0,1fr)_auto] @2xl:py-6"
+      >
+        <span class="font-mono text-sm">{String(index + 1).padStart(2, "0")}</span>
+        <span class="text-lg font-bold">{name}</span>
+        <span class="col-start-2 @2xl:col-start-auto @2xl:text-lg">{focus[lang]}</span>
+        <span class="col-start-2 font-mono text-sm @2xl:col-start-auto">
+          {new URL(url).hostname.replace("www.", "")}
+        </span>
+      </a>
+    </li>
+  ))}
+</ol>

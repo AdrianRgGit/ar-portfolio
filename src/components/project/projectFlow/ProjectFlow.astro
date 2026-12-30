@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import type { Lang } from "@/lib/i18n/routes";
+
+interface Props {
+  lang: Lang;
+  flow: NonNullable<CollectionEntry<"projects">["data"]["flow"]>;
+}
+
+const { lang, flow } = Astro.props;
+---
+
+<ol class="bg-ink grid gap-px @2xl:grid-cols-2 @4xl:grid-cols-4">
+  {flow.map(({ title, text }) => (
+    <li class="bg-paper px-8 py-5 @2xl:py-8">
+      <p class="font-bold @2xl:text-lg">{title[lang]}</p>
+      <p class="mt-1 max-w-[32ch]">{text[lang]}</p>
+    </li>
+  ))}
+</ol>

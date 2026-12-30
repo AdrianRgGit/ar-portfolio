@@ -28,6 +28,22 @@ export function projectSchema<Image extends z.ZodType>(image: () => Image) {
       story: z
         .strictObject({ problem: localized, solution: localized, result: localized })
         .optional(),
+      /** Las webs del proyecto, en un índice con enlace. */
+      sites: z
+        .array(
+          z.strictObject({
+            name: z.string().min(1),
+            focus: localized,
+            url: z.url({ protocol: /^https$/ }),
+          }),
+        )
+        .min(1)
+        .optional(),
+      /** El recorrido de un dato, paso a paso, y su resultado: cuatro casillas. */
+      flow: z
+        .array(z.strictObject({ title: localized, text: localized }))
+        .length(4)
+        .optional(),
       /** Captura de móvil, junto a los datos en grande. */
       phone: z.strictObject({ src: image(), alt: localized }).optional(),
       /** Captura de escritorio, debajo; narrow es su recorte para pantallas estrechas. */
@@ -37,5 +53,8 @@ export function projectSchema<Image extends z.ZodType>(image: () => Image) {
       /** Web pública del proyecto. */
       url: z.url({ protocol: /^https$/ }).optional(),
     })
-    .refine((project) => project.highlights || project.story, "Falta highlights o story");
+    .refine(
+      (project) => project.highlights || project.story || project.sites,
+      "Falta highlights, story o sites",
+    );
 }

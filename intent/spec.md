@@ -15,7 +15,7 @@
 
 ### Proyecto
 
-- **R5. Una página por proyecto** con titular, ficha (cliente, año, servicio, papel, estado, tecnología), dos frases y, debajo del sólido, dos o tres datos en grande: una cifra o una palabra y una frase que la explica. Chiclin lleva en su lugar tres filas: problema, solución y resultado. Una fila de la ficha sin dato no se pinta y cada valor acaba en punto. Si el proyecto tiene web pública, se enlaza. Aceptación: desde 960 px la ficha queda fija, con el sólido en el mismo hueco que en la portada y lo demás debajo; en una columna van titular, ficha y texto, el sólido con el alto que tenía en la portada y después lo demás.
+- **R5. Una página por proyecto** con titular, ficha (cliente, año, servicio, papel, estado, tecnología), dos frases y, debajo del sólido, dos o tres datos en grande: una cifra o una palabra y una frase que la explica. Chiclin lleva en su lugar tres filas: problema, solución y resultado; Neural, el índice de sus webs y el recorrido de un contacto hasta Salesforce. Una fila de la ficha sin dato no se pinta y cada valor acaba en punto. Si el proyecto tiene web pública, se enlaza. Aceptación: desde 960 px la ficha queda fija, con el sólido en el mismo hueco que en la portada y lo demás debajo; en una columna van titular, ficha y texto, el sólido con el alto que tenía en la portada y después lo demás.
 - **R6. Imágenes:** como mucho una captura de móvil y una de escritorio por proyecto, enmarcadas con filete sobre el fondo liso y en blanco y negro. La ficha se ve completa sin ella y ninguna lleva metadatos EXIF ni muestra caras.
 - **R7. Automatizaciones** usa la misma página, con un caso en cada dato en grande y sin captura.
 
@@ -63,7 +63,7 @@ El diseño de referencia, con los cambios de R3, R4, R9 y R15.
 |---|---|---|---|---|
 | Ombra | Por confirmar | 2026 | Next.js, TypeScript, PostgreSQL, n8n, Claude | Conversación en el móvil y panel, con datos de ejemplo |
 | Chiclin | Producto propio | 2026 | Next.js, React, Tailwind, Supabase, PostgreSQL, Gemini | Pantalla de inicio |
-| Neural | Neural | 2025 | Next.js, Salesforce (leads) | Fotografías; sin capturas de la web |
+| Neural | Neural | 2025 | Next.js, Salesforce (leads) | Ninguna |
 | Automatizaciones | Por confirmar | Por confirmar | n8n, Power Automate | Ninguna |
 
 Automatizaciones:
@@ -98,13 +98,13 @@ Automatizaciones:
 | C5 | Sin analítica no se sabe qué mensajes llegan del portfolio | Asunto prefijado en el enlace de correo | No |
 | C6 | No está elegido el dominio propio | Elegirlo y comprarlo antes de poner el enlace en el CV | Sí |
 | C7 | No está confirmado si Ombra es producto propio o de un cliente | No mostrar cliente hasta saberlo | No |
-| C8 | Se publican trabajos de terceros: fotos de Neural y automatizaciones de una escuela | Confirmar que se pueden mostrar antes de subir las imágenes | Sí |
+| C8 | Se publican trabajos de terceros: automatizaciones de una escuela | Confirmar que se pueden mostrar antes de subir las imágenes | Sí |
 
 ## 5. Decisiones
 
 - **D1** (2026-12-22): el stack de 2.1.
 - **D2** (2026-12-22): el enlace del CV es un dominio propio.
-- **D3** (2026-12-22): capturas reales de Neural, y fichas con menos de cuatro imágenes si faltan.
+- **D3** (2026-12-22): fichas con menos de cuatro imágenes si faltan.
 - **D5** (2026-12-22): la portada añade nombre completo, rol, «Escríbeme» y ES/EN.
 - **D6** (2026-12-22): Bio con tres áreas (producto y diseño, desarrollo, automatizaciones) y correo, LinkedIn y GitHub.
 

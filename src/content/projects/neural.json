@@ -12,39 +12,92 @@
   "client": "Neural",
   "year": 2025,
   "role": {
-    "es": "Diseño y desarrollo web",
-    "en": "Web design and development"
+    "es": "Desarrollo web; diseño con el equipo de marketing",
+    "en": "Web development; design with the marketing team"
   },
   "status": {
-    "es": "Publicada",
+    "es": "Publicadas",
     "en": "Live"
   },
   "technology": ["Next.js", "Salesforce"],
   "summary": {
-    "es": "Neural reúne atención a la salud cerebral en cada etapa de la vida. Diseñé y desarrollé su web corporativa, con información clara y los contactos conectados a Salesforce.",
-    "en": "Neural brings together brain health care at every stage of life. I designed and developed its corporate website, with clear information and leads connected to Salesforce."
+    "es": "Neural reúne atención a la salud cerebral en cada etapa de la vida. Desarrollé sus webs, las diseñé con el equipo de marketing y monté la conexión con Salesforce.",
+    "en": "Neural brings together brain health care at every stage of life. I developed its websites, designed them with the marketing team and built the Salesforce integration."
   },
-  "highlights": [
+  "sites": [
+    {
+      "name": "Neural",
+      "focus": {
+        "es": "Salud cerebral.",
+        "en": "Brain health."
+      },
+      "url": "https://www.neural.es/"
+    },
+    {
+      "name": "Neural Kids",
+      "focus": {
+        "es": "Neurodesarrollo y psicología infantil.",
+        "en": "Neurodevelopment and child psychology."
+      },
+      "url": "https://www.neuralkids.es/"
+    },
+    {
+      "name": "Neural Mentalia",
+      "focus": {
+        "es": "Salud mental.",
+        "en": "Mental health."
+      },
+      "url": "https://www.neuralmentalia.es/"
+    },
+    {
+      "name": "Neural Intensive",
+      "focus": {
+        "es": "Neurorrehabilitación intensiva.",
+        "en": "Intensive neurorehabilitation."
+      },
+      "url": "https://www.neuralintensive.es/"
+    }
+  ],
+  "flow": [
     {
       "title": {
-        "es": "4 webs.",
-        "en": "4 websites."
+        "es": "Formulario.",
+        "en": "Form."
       },
       "text": {
-        "es": "Neural, Kids, Mentalia e Intensive. Una por necesidad.",
-        "en": "Neural, Kids, Mentalia and Intensive. One for each need."
+        "es": "Alguien deja sus datos en una de las webs.",
+        "en": "Someone leaves their details on one of the websites."
       }
     },
     {
       "title": {
-        "es": "3 pasos.",
-        "en": "3 steps."
+        "es": "Origen.",
+        "en": "Source."
       },
       "text": {
-        "es": "Qué necesita la persona, cómo trabaja el equipo y qué hacer después.",
-        "en": "What the person needs, how the team works and what to do next."
+        "es": "El contacto lleva anotada la web de la que viene.",
+        "en": "The lead is tagged with the website it came from."
+      }
+    },
+    {
+      "title": {
+        "es": "Salesforce.",
+        "en": "Salesforce."
+      },
+      "text": {
+        "es": "Entra como lead, ya identificado.",
+        "en": "It arrives as a lead, already identified."
+      }
+    },
+    {
+      "title": {
+        "es": "Resultado.",
+        "en": "Result."
+      },
+      "text": {
+        "es": "Más visitas y más leads.",
+        "en": "More visits and more leads."
       }
     }
-  ],
-  "url": "https://www.neural.es/"
+  ]
 }
