@@ -11,54 +11,22 @@
   },
   "technology": ["Next.js", "TypeScript", "PostgreSQL", "n8n", "Claude"],
   "summary": {
-    "es": "Los autónomos de oficios hacen el papeleo cuando pueden. Con Ombra mandan un audio, revisan el presupuesto y queda guardado en su ERP, una conexión que facilita integrarlo con cualquier cliente.",
-    "en": "Self-employed tradespeople do their paperwork whenever they can. With Ombra they send a voice note, check the quote and it is saved in their ERP, a connection that makes it easy to integrate with any client."
+    "es": "Llevar las facturas y los presupuestos al día quita horas a cualquier autónomo. Ombra es un chat con IA: le mandas un audio, prepara el documento y, cuando lo confirmas, lo apunta en tu ERP.",
+    "en": "Keeping invoices and quotes up to date takes hours from anyone who is self-employed. Ombra is an AI chat: you send a voice note, it prepares the document and, once you confirm, it records it in your ERP."
   },
   "role": {
-    "es": "Todo el código; producto diseñado con un técnico",
-    "en": "All the code; product designed with a technician"
+    "es": "Producto y desarrollo, en solitario. Diseñado con un técnico del sector",
+    "en": "Product and development, on my own. Designed with a technician from the trade"
   },
-  "status": {
-    "es": "Actualmente en funcionamiento en dos empresas",
-    "en": "Currently running at two companies"
-  },
-  "highlights": [
-    {
-      "title": {
-        "es": "Minutos.",
-        "en": "Minutes."
-      },
-      "text": {
-        "es": "«Mi amigo dejaba los domingos para gestionar la semana. Ahora lo hace entre semana, en minutos».",
-        "en": "“My friend used to set Sundays aside to manage the week. Now he does it on weekdays, in minutes.”"
-      }
-    },
-    {
-      "title": {
-        "es": "Un «sí».",
-        "en": "One “yes”."
-      },
-      "text": {
-        "es": "La IA interpreta, pero no decide: el código prepara el documento y espera.",
-        "en": "The AI interprets, but does not decide: the code prepares the document and waits."
-      }
-    },
-    {
-      "title": {
-        "es": "2 empresas.",
-        "en": "2 companies."
-      },
-      "text": {
-        "es": "Ninguna ve datos de la otra: lo decide el servidor, nunca el móvil.",
-        "en": "Neither sees the other’s data: the server decides, never the phone."
-      }
-    }
-  ],
   "phone": {
     "src": "../../assets/projects/ombra/phone.webp",
     "alt": {
       "es": "Conversación en Ombra: se pide un presupuesto, se confirma con un «sí» y queda guardado.",
       "en": "Ombra chat (in Spanish): a quote is requested, confirmed with a “yes” and saved."
+    },
+    "caption": {
+      "es": "Nada se guarda sin tu confirmación. Conexión estándar, pensada para funcionar con la mayoría de ERP.",
+      "en": "Nothing is saved without your confirmation. Standard connection, designed to work with most ERPs."
     }
   },
   "image": {
@@ -67,6 +35,10 @@
     "alt": {
       "es": "Portal de Ombra: uso y costes de IA, con el gasto por día.",
       "en": "Ombra’s admin portal: AI usage and costs, with daily spend."
+    },
+    "caption": {
+      "es": "El gasto de IA, controlado día a día.",
+      "en": "AI spending, tracked day by day."
     }
   }
 }

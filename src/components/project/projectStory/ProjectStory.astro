@@ -20,28 +20,11 @@ const wide = image && (await getImage({ src: image.src }));
 const narrow = image?.narrow && (await getImage({ src: image.narrow }));
 // En blanco y negro: las capturas no traen sus colores a la ficha.
 const mono = "h-auto w-full grayscale";
+const captionClass = "mt-4 max-w-[52ch] text-lg";
 ---
 
 <div class="@container">
-  {phone && phoneImage ? (
-    <div class="border-ink grid border-b @2xl:grid-cols-[21.75rem_minmax(0,1fr)] @4xl:grid-cols-[26.5rem_minmax(0,1fr)]">
-      <div class="border-ink flex justify-center border-b p-6 @2xl:border-r @2xl:border-b-0 @4xl:p-8">
-        <div class="border-ink w-full max-w-75 self-start border @4xl:max-w-90">
-          <img
-            src={phoneImage.src}
-            width={phoneImage.attributes.width}
-            height={phoneImage.attributes.height}
-            alt={phone.alt[lang]}
-            loading="lazy"
-            decoding="async"
-            class={mono}
-          />
-        </div>
-      </div>
-      {story && <ProjectCase lang={lang} story={story} />}
-      {highlights && <ProjectHighlights lang={lang} highlights={highlights} stacked />}
-    </div>
-  ) : (
+  {(story || highlights || sites) && (
     <div class="border-ink border-b">
       {story && <ProjectCase lang={lang} story={story} />}
       {highlights && <ProjectHighlights lang={lang} highlights={highlights} />}
@@ -53,27 +36,53 @@ const mono = "h-auto w-full grayscale";
       <ProjectFlow lang={lang} flow={flow} />
     </div>
   )}
-  {image && wide && (
-    <div class="border-ink flex justify-center border-b p-6 @2xl:p-14">
-      <picture class="border-ink block w-full max-w-3xl border">
-        {narrow && (
-          <source
-            media="(max-width: 39.99rem)"
-            srcset={narrow.src}
-            width={narrow.attributes.width}
-            height={narrow.attributes.height}
+  <div
+    class:list={[
+      "border-ink",
+      phone && image && "@4xl:grid @4xl:grid-cols-[26.5rem_minmax(0,1fr)] @4xl:border-b",
+    ]}
+  >
+    {phone && phoneImage && (
+      <div class="border-ink border-b p-6 @2xl:p-14 @4xl:border-r @4xl:border-b-0 @4xl:p-8">
+        <figure class="mx-auto max-w-90">
+          <img
+            src={phoneImage.src}
+            width={phoneImage.attributes.width}
+            height={phoneImage.attributes.height}
+            alt={phone.alt[lang]}
+            loading="lazy"
+            decoding="async"
+            class={`border-ink border ${mono}`}
           />
-        )}
-        <img
-          src={wide.src}
-          width={wide.attributes.width}
-          height={wide.attributes.height}
-          alt={image.alt[lang]}
-          loading="lazy"
-          decoding="async"
-          class={mono}
-        />
-      </picture>
-    </div>
-  )}
+          {phone.caption && <figcaption class={captionClass}>{phone.caption[lang]}</figcaption>}
+        </figure>
+      </div>
+    )}
+    {image && wide && (
+      <div class:list={["border-ink border-b p-6 @2xl:p-14", phone && "@4xl:border-b-0 @4xl:p-8"]}>
+        <figure class="mx-auto max-w-3xl">
+          <picture class="border-ink block border">
+            {narrow && (
+              <source
+                media="(max-width: 39.99rem)"
+                srcset={narrow.src}
+                width={narrow.attributes.width}
+                height={narrow.attributes.height}
+              />
+            )}
+            <img
+              src={wide.src}
+              width={wide.attributes.width}
+              height={wide.attributes.height}
+              alt={image.alt[lang]}
+              loading="lazy"
+              decoding="async"
+              class={mono}
+            />
+          </picture>
+          {image.caption && <figcaption class={captionClass}>{image.caption[lang]}</figcaption>}
+        </figure>
+      </div>
+    )}
+  </div>
 </div>
